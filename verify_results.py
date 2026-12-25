@@ -114,6 +114,13 @@ def main():
     require("const data=" + embedded + ";" in (headroom / "index.html").read_text(encoding="utf8"),
             "interactive pairs differ")
     print("headroom", check_headroom()["total"])
+    from veritas.width_audit import verify as check_width
+    width = ROOT / "width"
+    rows = read(width / "pairs.json")
+    encoded = json.dumps(rows, separators=(",", ":")).replace("<", r"\u003c")
+    require("const data=" + encoded + ";" in (width / "index.html").read_text(encoding="utf8"),
+            "width page does not match data")
+    print("width", check_width()["total"])
 
 
 if __name__ == "__main__":

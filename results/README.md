@@ -1,5 +1,7 @@
 # At the edge of a context slot
 
+[Fixed-length follow-up · answer tokenization](width/README.md) · [120 interactive pairs](https://zaki-zzz.github.io/Veritas-Context-Lab/results/width/)
+
 [Interactive results](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Study protocol](../STUDY.md) · [Separate pilot](../PILOT.md)
 
 A CPU-only probe of a single llama.cpp build. Each request asked for one exact code. Under this protocol, a flag and a matching input count can occur together. The observations do not prove silent input loss.

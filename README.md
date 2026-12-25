@@ -1,6 +1,10 @@
 # Veritas Context Lab
 
-[New · 300 paired requests](https://zaki-zzz.github.io/Veritas-Context-Lab/results/headroom/) · [Protocol and data](results/headroom/README.md)
+[Does a 12-character code fit in ten tokens?](https://zaki-zzz.github.io/Veritas-Context-Lab/results/width/) · [240 requests and replay](results/width/README.md)
+
+With 246 input tokens, 30 of 107 flagged outputs still answered correctly. In 21 of those 30 the generated token sequence even included a newline. Explore 120 matched prompts at two slot sizes.
+
+[300 paired requests](https://zaki-zzz.github.io/Veritas-Context-Lab/results/headroom/) · [Protocol and data](results/headroom/README.md)
 
 In a follow-up at two slot sizes, 19 of 100 flagged responses returned the exact answer. All 150 pairs matched through the shorter output sequence. These counts describe one server build and task.
 
