@@ -104,6 +104,16 @@ def main():
     summary = summarize(rows)
     require(summary == json.loads((matched / "summary.json").read_text()), "matched count mismatch")
     print("matched", len(rows), summary)
+    from veritas.headroom_audit import verify as check_headroom
+    from veritas.headroom_audit import read
+    headroom = ROOT / "headroom"
+    require(read(headroom / "protocol.json")["binary"] == original["server_sha256"],
+            "headroom server differs")
+    data = read(headroom / "pairs.json")
+    embedded = json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
+    require("const data=" + embedded + ";" in (headroom / "index.html").read_text(encoding="utf8"),
+            "interactive pairs differ")
+    print("headroom", check_headroom()["total"])
 
 
 if __name__ == "__main__":

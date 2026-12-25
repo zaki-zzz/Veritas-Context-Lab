@@ -4,6 +4,10 @@
 
 A CPU-only probe of a single llama.cpp build. Each request asked for one exact code. Under this protocol, a flag and a matching input count can occur together. The observations do not prove silent input loss.
 
+## Generation space
+
+[Explore the 150 pairs](headroom/) · [Counts and limitations](headroom/README.md). This separate 300-request diagnostic scores all responses. Nineteen correct answers also carried a truncation flag.
+
 ## Matched controls
 
 [Hold 4,095 tokens fixed](matched/README.md) across four settings. This additional 60-request study keeps the same 15 prompts and varies slot size and output budget. Its counts are separate from the two grids below.

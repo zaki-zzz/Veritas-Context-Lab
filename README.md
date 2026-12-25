@@ -1,6 +1,10 @@
 # Veritas Context Lab
 
-[New · 60 fixed-input controls](https://zaki-zzz.github.io/Veritas-Context-Lab/results/matched/) · [Protocol and offline replay](results/matched/README.md)
+[New · 300 paired requests](https://zaki-zzz.github.io/Veritas-Context-Lab/results/headroom/) · [Protocol and data](results/headroom/README.md)
+
+In a follow-up at two slot sizes, 19 of 100 flagged responses returned the exact answer. All 150 pairs matched through the shorter output sequence. These counts describe one server build and task.
+
+[60 fixed-input controls](https://zaki-zzz.github.io/Veritas-Context-Lab/results/matched/) · [Protocol and offline replay](results/matched/README.md)
 
 [Interactive expanded study](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Results and release data](results/README.md)
 
