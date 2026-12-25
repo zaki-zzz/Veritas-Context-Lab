@@ -1,6 +1,6 @@
 # Same text, two token sequences · 相同文字，两种编码
 
-[Plan committed before inference / 推理前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/191240aac62df970387c871458761a3036fd257b/results/replay/SEGMENT-PLAN.md) · [Collector / 采集](../../../veritas/segment_run.py) · [Audit / 核查](../../../veritas/segment_audit.py)
+[Comparison with earlier work / 与已有工作的区别](RELATED.md) · [Plan committed before inference / 推理前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/191240aac62df970387c871458761a3036fd257b/results/replay/SEGMENT-PLAN.md) · [Collector / 采集](../../../veritas/segment_run.py) · [Audit / 核查](../../../veritas/segment_audit.py)
 
 [Inspect each prediction](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?en&set=development&row=1) · [对照每次预测](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=development&row=1)
 
