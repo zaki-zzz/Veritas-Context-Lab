@@ -145,6 +145,9 @@ def main():
     print("Space example", check_space())
     from veritas.replay_horizon import verify as check_horizon
     print("Pairs continuing both ways", check_horizon())
+    from veritas.format_view import check_view as check_format
+    check_format()
+    print("Canonical spellings and character boundaries verified")
     from veritas.family_view import check_view
     check_view()
     from veritas.window_audit import verify as check_windows

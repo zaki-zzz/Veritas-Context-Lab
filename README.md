@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[**Does one space change the next choice?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/) Supplying a leading space raised disagreement between full and split prefill from 3.801% to 4.751% on Qwen. On SmolLM2 the entire change came from [prompt 90](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?row=90). [960 conditional paths and the analysis](results/replay/format/README.md).
+
 [**Can one token restore an answer?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/) After swapping the first differing token, Qwen followed the rest of the reference exactly in **55/130** directions and SmolLM2 in **63/86**. These counts require a further prediction. [Explore all 292 directions and the 76 immediate stops](results/replay/README.md).
 
 [**How long does agreement last?**](results/replay/HORIZON.md) On the same 29 Qwen prompts, both directions matched the next token on 22 prompts. Only 11 matched through eight tokens.

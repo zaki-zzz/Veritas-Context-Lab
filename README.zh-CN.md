@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**答案前加个空格有影响吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh) 给定正确前缀，Qwen 整段与分段输入的下一步分歧率从 3.801% 升至 4.751%。SmolLM2 的全部变化来自[第 90 条提示](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh&row=90)。[960 条条件预测轨迹与复算方法](results/replay/format/README.md)。
+
 [**换完能一致多久？**](results/replay/HORIZON.md) 固定同一批 29 条 Qwen 提示，22 条在两个方向上都跟对了下一步，连续八步都跟对的有 11 条。
 
 [**只换一个 token，后面能自己恢复吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/?zh) 换入对方第一个不同的 token 后，在仍需继续预测的方向中，Qwen 有 **55/130** 完整复现参考序列，SmolLM2 有 **63/86**。[查看全部 292 个方向和 76 次直接停止](results/replay/README.md)。

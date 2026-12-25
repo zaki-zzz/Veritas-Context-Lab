@@ -1,6 +1,8 @@
 # Can one forced choice restore the rest of an answer?
 # 只换一步，后面能自行恢复吗？
 
+[A leading space across 120 prompts · 120 条提示的前导空格实验](format/README.md)
+
 [Walk through each swap](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/) · [交互逐步查看](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/?zh) · [Counts / 汇总](summary.json) · [Qwen](qwen.jsonl) · [SmolLM2](smol.jsonl)
 
 **A stop can look like a recovery.** One substitution reproduced the reference sequence in 101/176 Qwen directions. In 46 of these, the substitution itself ended the answer. When the model had to predict at least one more token it followed the reference to the end in **55/130 (42%)**. SmolLM2 did so in **63/86 (73%)**. The sets of divergent prompts differ between exports.

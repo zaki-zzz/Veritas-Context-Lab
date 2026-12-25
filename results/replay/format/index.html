@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One space · Veritas Context Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ee;color:#142e30;font:16px/1.55 system-ui,sans-serif}
+main{max-width:940px;padding:1.4rem clamp(14px,4vw,44px) 3rem;margin:auto}
+nav,.controls,.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{border-bottom:2px solid;padding-bottom:1rem}
+a{color:#005850;text-underline-offset:.2rem}
+button,select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #839590;color:inherit;background:white;cursor:pointer}
+button:hover,select:hover{border-color:#00534e}
+:focus-visible{outline:3px solid #bf5200;outline-offset:3px}
+h1{font:600 clamp(2rem,6vw,3.5rem)/1.12 Georgia,serif;letter-spacing:-.03em;margin:1.7rem 0 .9rem}
+p{max-width:78ch;margin:.6rem 0 1.15rem}
+#scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0}
+article{background:#123a39;color:white;padding:16px;border-radius:10px}
+article b{display:block;color:#ffdc93;font-size:clamp(1rem,3.5vw,1.8rem);font-variant-numeric:tabular-nums}
+small,.meta{font-size:.9rem}
+section{padding:20px 0 0;border-top:1px solid #a1aeaa;margin-top:1.5rem}
+h2{font-size:1.22rem;margin:0}
+#row{max-width:100%}
+#axis{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin:.9rem 0}
+#axis button{padding:0;min-height:4.5rem;font-size:.84rem}
+#axis b{display:block;font:600 1.25rem/1.55 monospace}
+#axis [disabled]{opacity:.56;background:transparent;cursor:default;border-style:dashed}
+#axis [aria-pressed=true]{box-shadow:0 0 0 3px #003c37 inset}
+#axis .diff,.diff{background:#ffe0c0;color:#752e08}
+#axis button:not(:disabled):not(.diff){background:#d2eae3}
+code{font:600 1.05rem ui-monospace,monospace}
+#detail{background:#fff;border-radius:10px;padding:clamp(10px,2vw,20px)}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem}
+th:first-child{text-align:left}td,th{border-bottom:1px solid #dfdfd9;padding:7px 4px}
+th{font-weight:550;font-size:.9rem}
+td.diff{font-weight:700}
+.token{display:inline-block;background:#edf1ed;margin:1px;padding:1px 3px;border-radius:4px}
+#parts{margin:12px 0}#parts>div{margin:.6rem 0}
+#parts small{display:inline-block;min-width:6em}
+#how{color:#435757}
+@media(max-width:580px){article{padding:10px}article b{font-size:1rem}small,.meta{font-size:.83rem}#scores{gap:6px}button,select{padding:8px}#axis{gap:2px}table,th{font-size:12px}th,td{padding:6px 2px}#parts small{display:inline-block;min-width:3.5em}#parts code{font-size:.85rem}}
+</style></head>
+<body><main>
+<nav><a href="../" id="back">Veritas / Replay</a><button id="lang">简体中文</button></nav>
+<h1 id="headline"></h1><p id="intro"></p><div id="scores"></div><small id="metric"></small>
+<section><div class="controls"><label for="row" id="choose"></label><select id="row"></select><button id="next"></button></div>
+<p class="meta" id="meta"></p>
+<div class="flex"><h2 id="pick"></h2><code id="answer"></code></div>
+<div id="axis"></div><p class="meta" id="key"></p>
+<div id="detail" aria-live="polite"><h2 id="prefix"></h2><div id="parts"></div>
+<table><thead><tr id="columns"></tr></thead><tbody id="values"></tbody></table>
+</div><p class="meta" id="how"></p></section>
+<a id="report" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/replay/format"></a>
+</main>
+<script src="measured.js"></script>
+<script>
+const $=id=>document.getElementById(id),{rows,stats}=measured
+const models=['qwen','smol'],names={qwen:'Qwen',smol:'SmolLM2'},forms=['bare','space']
+const params=new URLSearchParams(location.search)
+const initial=Number(params.get('row'))
+let zh=params.has('zh'),i=Number.isInteger(initial)&&initial>0&&initial<=rows.length?initial-1:1,p
+const t=(en,cn)=>zh?cn:en
+const val=s=>{const [a,b=1]=s.split('/');return (100*a/b).toFixed(2)+'%'}
+function differs(r,n){
+ return models.some(m=>forms.some(f=>{const d=r[m][f][n];return d && d[2]!==d[3]}))
+}
+function select(j,n){
+ i=j
+ const r=rows[j]
+ p=n??r.offsets.find(x=>differs(r,x))??r.offsets[0]
+ $('row').value=j
+ $('answer').textContent=r.code
+ $('meta').textContent=t('Seed ','种子 ')+r.seed+t(' · Width ',' · 宽度 ')+r.width+t(' · Position ',' · 位置 ')+r.position+'% · '+r.offsets.length+t(' shared boundaries',' 个共同边界')
+ $('axis').replaceChildren()
+ for(let k=1;k<=11;k++){
+  const el=document.createElement('button')
+  el.disabled=!r.offsets.includes(k)
+  el.innerHTML='<b>'+r.code[k-1]+'</b>'+k+(differs(r,k)?'!':'')
+  el.className=differs(r,k)?'diff':''
+  el.setAttribute('aria-pressed',String(p===k))
+  el.onclick=()=>{select(i,k);$('axis').children[k-1].focus()}
+  $('axis').append(el)
+ }
+ $('prefix').textContent=t('After ','已给前缀 ')+r.code.slice(0,p)
+ let lines='',tokens=''
+ for(const m of models){
+  tokens+='<div><strong>'+names[m]+'</strong>'
+  for(const [j,parts] of r[m].parts.entries()){
+   tokens+='<div><small>'+(j?t('Space','空格'):t('Bare','原样'))+'</small>'
+   tokens+='<code>'+parts.map(x=>'<span class="token">'+x.replace(' ','␠')+'</span>').join('')+'</code></div>'
+  }
+  tokens+='</div>'
+  for(const f of forms){
+   const [piece,id,a,b]=r[m][f][p]
+   const label=f==='bare'?t('bare','原样'):t('space','空格')
+   lines+='<tr><th scope="row">'+names[m]+' · '+label+'</th><td>'+piece+' / '+id+'</td><td>'+a+'</td><td class="'+(a===b?'':'diff')+'">'+b+(a===b?'':'!')+'</td></tr>'
+  }
+ }
+ $('parts').innerHTML=t('Target tokens · ␠ marks a space','目标分词 · ␠ 代表空格')+tokens
+ $('values').innerHTML=lines
+}
+function render(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ $('lang').textContent=zh?'English':'简体中文'
+ $('back').textContent=t('Veritas / Token replay','Veritas / 替换实验')
+ $('headline').textContent=t('What changes with one space?','一个空格的影响')
+ $('intro').textContent=t('Give a model the correct code one token at a time. Compare its next choice after reading the prompt all at once or reading the last input token separately. How often do these two schedules disagree?', '逐个给模型喂入正确答案，记录它每次原本想选的下一个 token。把提示一次读完，或把最后一个输入 token 单独读，两种方式有多常选出不同结果？')
+ $('scores').innerHTML=models.map(m=>'<article>'+names[m]+'<b>'+val(stats[m].bare)+' → '+val(stats[m].space)+'</b><small>'+t('Bare → leading space','原样 → 前导空格')+'</small></article>').join('')
+ $('metric').textContent=t('Mean disagreement rate over 120 prompts per export. Each prompt has equal weight. Lower means more agreement, even if both choices are wrong.','每个导出各 120 条提示，先计算每条的分歧率，再等权平均。数值更低代表两种方式更一致，两者仍可能同时答错。')
+ $('choose').textContent=t('Inspect a prompt','选择提示')
+ $('row').innerHTML=rows.map((r,k)=>'<option value="'+k+'">#'+(k+1)+' · '+r.code+' · '+r.position+'%</option>').join('')
+ $('next').textContent=t('Next disagreement →','下一条有分歧的提示 →')
+ $('pick').textContent=t('Pick a prefix length','选择已给字符数')
+ $('key').textContent=t('! marks a disagreement in at least one row below. Green means all four comparisons agree. Dashed lengths fall inside a token in at least one spelling and are excluded.','! 表示下表至少一行有分歧，绿色表示四行分别一致。虚线位置在至少一种分词中落在 token 内部，不计入比较。')
+ $('columns').innerHTML=[t('Export','导出'),t('Target / ID','目标 / ID'),t('Full','整段'),t('Split','分段')].map(x=>'<th scope="col">'+x+'</th>').join('')
+ $('how').textContent=t('Compare IDs within each row. Vocabularies differ. The target is supplied after recording each choice. These 960 paths measure conditional preferences, not free-answer accuracy.','每行单独比较两个预测 ID。不同模型的词表不同。记录预测后再提供目标 token。960 条轨迹反映给定前缀时的偏好，无法用于计算自由作答准确率。')
+ $('report').textContent=t('Method, data and verification →','实验方法、数据与核验 →')
+ select(i,p)
+}
+$('row').onchange=e=>select(+e.target.value)
+$('next').onclick=()=>{for(let j=1;j<=rows.length;j++){const k=(i+j)%rows.length;if(rows[k].offsets.some(n=>differs(rows[k],n))){select(k);break}}}
+$('lang').onclick=()=>{zh=!zh;render()}
+render()
+</script></body></html>
