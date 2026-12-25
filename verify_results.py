@@ -139,6 +139,8 @@ def main():
     print("whole seeds", compute())
     from veritas.family_view import check_view
     check_view()
+    from veritas.window_audit import verify as check_windows
+    print("SmolLM2 prefix", check_windows()["prefix"])
 
 
 if __name__ == "__main__":

@@ -21,13 +21,24 @@ def weight_fingerprint(graph):
 def rewrite(source):
     """Only accept the pinned, prequantized model. Do not overwrite its file."""
     import onnx
-    from onnx import TensorProto, helper
-
     if sha(source) != ARTIFACTS["q"][1]:
         raise ValueError("wrong source weights")
-    m = onnx.load(str(source), load_external_data=False)
+    return replace_sites(onnx.load(str(source), load_external_data=False), 96, {"": 14})
+
+
+def rewrite_smol(source):
+    import onnx
+    from .family import FILES
+    if sha(source) != FILES["model_quantized.onnx"]:
+        raise ValueError("wrong source weights")
+    return replace_sites(onnx.load(str(source), load_external_data=False), 128, {"": 14, "com.microsoft": 1})
+
+
+def replace_sites(m, expected, opsets):
+    import onnx
+    from onnx import TensorProto, helper
     g = m.graph
-    if len(m.opset_import) != 1 or m.opset_import[0].version != 14:
+    if {x.domain: x.version for x in m.opset_import} != opsets:
         raise ValueError("expected opset 14")
     before = weight_fingerprint(g)
     info = {x.name: x.type.tensor_type for x in g.value_info}
@@ -56,13 +67,25 @@ def rewrite(source):
             helper.make_node("QuantizeLinear", [x, scale, zero], [q], name=name+"apply"),
         ])
         count += 1
-    if count != 96:
+    if count != expected:
         raise ValueError("unexpected number of sites")
     del g.node[:]
     g.node.extend(nodes)
     if before != weight_fingerprint(g):
         raise ValueError("initializer bytes changed")
-    onnx.checker.check_model(m)
+    if "com.microsoft" in opsets:
+        # This pinned ORT export uses a nonstandard op in the default domain.
+        # Check the inserted ops against opset 14. ORT validates the full graph on load.
+        ctx = onnx.checker.C.CheckerContext()
+        ctx.ir_version = m.ir_version
+        ctx.opset_imports = opsets
+        inserted = [n for n in g.node if n.name.startswith("probe_")]
+        if len(inserted) != 2 + 3*expected:
+            raise ValueError("unexpected edit count")
+        for node in inserted:
+            onnx.checker.check_node(node, ctx)
+    else:
+        onnx.checker.check_model(m)
     return m
 
 

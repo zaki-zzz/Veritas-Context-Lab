@@ -1,0 +1,38 @@
+{
+  "original": {
+    "n": 120,
+    "changed": 10,
+    "nonzero": 120,
+    "median_delta": 3.765807271003723,
+    "max_delta": 7.83382511138916
+  },
+  "full": {
+    "n": 120,
+    "changed": 10,
+    "nonzero": 120,
+    "median_delta": 3.765807271003723,
+    "max_delta": 7.83382511138916
+  },
+  "prefix": {
+    "n": 120,
+    "changed": 0,
+    "nonzero": 0,
+    "median_delta": 0.0,
+    "max_delta": 0.0
+  },
+  "shift": {
+    "n": 120,
+    "changed": 10,
+    "nonzero": 120,
+    "median_delta": 3.707434296607971,
+    "max_delta": 7.2508440017700195
+  },
+  "control": {
+    "n": 240,
+    "changed": 0,
+    "nonzero": 0,
+    "median_delta": 0.0,
+    "max_delta": 0.0
+  },
+  "both_top_changes": 5
+}
