@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Where answers diverge · Veritas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#172e2b;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:22px clamp(16px,5vw,55px) 48px}
+nav,header,.line,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:14px;border-bottom:1px solid #b4bcb0}
+nav b,small,.caps{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+a{color:#16564d;text-underline-offset:3px}
+button,select{font:inherit;background:#fffdf7;color:inherit;border:1px solid #8e9e92;border-radius:6px;padding:6px 11px;cursor:pointer}
+h1{font:500 clamp(37px,5.1vw,66px)/1.06 Georgia,serif;letter-spacing:-.045em;max-width:800px;margin:31px 0 13px}
+html[lang=zh-CN] h1{font:650 clamp(32px,4.4vw,54px)/1.22 system-ui;letter-spacing:-.02em}
+p{margin:.5rem 0 1.3rem;max-width:78ch}
+#description{color:#435950;font-size:17px}
+.card{background:#fffef9;border:1px solid #bac5b8;border-radius:12px;overflow:hidden}
+.panels{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d5dace;border-bottom:1px solid #d5dace}
+.controls,.panel,.figure{padding:20px clamp(14px,3vw,28px)}
+.panel+.panel{border-left:1px solid #d5dace}
+strong{font-variant-numeric:tabular-nums}
+output{font:550 30px/1 ui-monospace,monospace;color:#135448}
+input[type=range]{width:100%;margin:17px 0 0;accent-color:#125347;cursor:pointer}
+.metric{font:550 clamp(29px,5vw,51px)/1.25 ui-monospace,monospace;letter-spacing:-.07em;display:block}
+#miss{color:#983c20}
+#grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin:17px 0 15px}
+.cell{height:20px;border-radius:3px;display:grid;place-content:center;font:bold 14px/1 system-ui}
+.hit{background:#125347;color:white}
+.lost{background:#ad4225;color:white}
+.extra{background:#b7cfc5;color:#142d29}
+.quiet{background:#e8e8df;color:#48524b}
+.legend{justify-content:flex-start;column-gap:20px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .cell{width:19px;height:19px}
+#readout{font-weight:550;margin-bottom:0}
+aside{margin:20px 0 22px;border-left:3px solid #ae6844;padding-left:16px;color:#3c5048}
+footer{border-top:1px solid #b4bcb0;padding-top:16px;display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:580px){#grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.cell{height:15px;font-size:11px}.caps{font-size:11px}.panel{padding:14px 11px}.legend{gap:9px;font-size:13px}.controls .line{align-items:baseline}p{font-size:15px}nav b{letter-spacing:0}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>Veritas &nbsp; / &nbsp; 08</b><button id="lang">简体中文</button></nav>
+<h1 id="heading">When do two answers diverge?</h1>
+<p id="description"></p>
+<div class="card">
+<div class="controls">
+<div class="line"><label for="step" id="compare"></label><output id="count" for="step"></output><select id="width" aria-label="Answer width"></select></div>
+<input id="step" type="range" min="1" max="32" value="1" step="1">
+<div class="line"><small>01</small><small>32</small></div>
+</div>
+<div class="panels" aria-live="polite">
+<div class="panel"><span class="caps" id="foundLabel"></span><strong class="metric" id="found"></strong></div>
+<div class="panel"><span class="caps" id="missLabel"></span><strong class="metric" id="miss"></strong></div>
+</div>
+<div class="figure">
+<div class="legend" id="legend"></div>
+<div id="grid" aria-hidden="true"></div>
+<p id="readout"></p>
+</div></div>
+<aside id="note"></aside>
+<footer><a id="methods" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/boundary"></a><a id="records" href="../prefill/pairs.json"></a><a id="audit" href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/veritas/boundary_audit.py"></a></footer>
+<noscript>Enable JavaScript for the simulation. 打开 JavaScript 以使用交互图。</noscript>
+</main>
+<script src="records.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let zh=location.search==="?zh"||(!location.search&&navigator.language.startsWith("zh"));
+const t=(a,b)=>zh?b:a;
+function cell(k){
+ const s=document.createElement('span');
+ s.className='cell '+k;
+ s.textContent=({hit:'✓',lost:'×',extra:'·',quiet:''})[k];
+ return s;
+}
+function render(){
+ const n=Number(el('step').value), width=Number(el('width').value);
+ const rows=records.filter(([w])=>!width||w===width);
+ const tally={hit:0,lost:0,extra:0,quiet:0};
+ el('grid').replaceChildren();
+ for(const [,first,flip] of rows){
+   const seen=first>0&&first<=n;
+   const k=flip?(seen?'hit':'lost'):(seen?'extra':'quiet');
+   tally[k]++;
+   el('grid').append(cell(k));
+ }
+ const {hit,lost,extra,quiet}=tally;
+ el('count').textContent=n;
+ el('found').textContent=hit+' / '+(hit+lost);
+ el('miss').textContent=lost+' / '+(hit+lost);
+ el('legend').replaceChildren();
+ for(const [k,label] of Object.entries({hit:t('Caught flip','发现翻转'),lost:t('Missed flip','漏掉翻转'),extra:t('Same score, flagged','同分却报警'),quiet:t('Same score, quiet','同分未报警')})){
+   const entry=document.createElement('span');
+   entry.append(cell(k),label+' '+tally[k]);
+   el('legend').append(entry);
+ }
+ el('readout').textContent=t('Comparing up to '+n+' generated tokens flags '+(hit+extra)+' of '+rows.length+' pairs. The final score changes in '+hit+' of the flagged pairs.','最多比较前 '+n+' 个生成 token，'+rows.length+' 对中有 '+(hit+extra)+' 对触发警报，其中 '+hit+' 对最终正误不同。');
+}
+function language(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ document.title=t('Where answers diverge','答案从哪一步开始不同')+' · Veritas';
+ el('lang').textContent=t('简体中文','English');
+ el('heading').textContent=t('When do two answers diverge?','答案从第几步开始不同？');
+ el('description').textContent=t('Same 246 input tokens, processed in one pass or as 245 + 1. Each tile represents one prompt. Move the slider to flag pairs whose generated IDs differ within the first N steps.','同样的 246 个输入 token，一次处理或拆成 245 + 1。每格代表一个提示。移动滑块，观察仅比较前 N 步时，哪些输出会因 token ID 不同而触发警报。');
+ el('compare').textContent=t('Generated tokens to compare','最多比较的生成 token 数');
+ el('foundLabel').textContent=t('Score flips caught','发现的正误翻转');
+ el('missLabel').textContent=t('Score flips missed','漏掉的正误翻转');
+ const old=el('width').value||'0';
+ el('width').replaceChildren();
+ el('width').setAttribute('aria-label',t('Answer width','答案长度'));
+ for(const w of [0,8,10,12])el('width').add(new Option(w?t('Width ','答案长度 ')+w:t('All answer widths','全部答案长度'),w));
+ el('width').value=old;
+ el('note').textContent=t('Across all widths at step 1, 12 of 13 scoring changes went undetected. In 11 of those 12 pairs both outputs began with a single space. This replay uses the recorded token sequences from one quantized CPU run. A flip means only one answer matched the target exactly.','全部样本只比较第一步时，13 次正误翻转漏掉了 12 次，其中 11 对都以一个空格开头。这里回放的是一次量化模型 CPU 实验。翻转指一边精确命中，另一边没有。');
+ el('methods').textContent=t('Methods and controls ↗','实验方法与对照 ↗');
+ el('records').textContent=t('Paired observations','逐对记录');
+ el('audit').textContent=t('Recompute the counts ↗','复算代码 ↗');
+ render();
+}
+el('lang').onclick=()=>{zh=!zh;language()};
+el('step').oninput=render;
+el('width').onchange=render;
+language();
+</script>
+</body></html>

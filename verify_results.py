@@ -125,6 +125,8 @@ def main():
     print("budget", check_budget()["total"])
     from veritas.prefill_audit import verify as check_prefill
     print("prefill", check_prefill()["total"])
+    from veritas.boundary_audit import verify as check_boundary
+    print("boundary", check_boundary()["q-5"]["earlier_score"])
 
 
 if __name__ == "__main__":

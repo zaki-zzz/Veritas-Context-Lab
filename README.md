@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md)
 
-**Same input, different first answer?** Splitting the last token changed 77 of 120 generated sequences and flipped 13 exact-match outcomes. Three moved from correct to incorrect and ten moved the other way.
+[**When do two answers diverge?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/boundary/) A first-token check missed 12 of 13 changes in correctness. Drag the slider to see exactly when they surfaced. [Methods, data and controls](results/boundary/README.md)
+
+**Same input, different answer?** Splitting the last token changed 77 of 120 generated sequences and flipped 13 exact-match outcomes. Three moved from correct to incorrect and ten moved the other way.
 
 Related work measures [prefix reuse across weight formats](https://arxiv.org/abs/2609.04748) and [variation across inference configurations](https://arxiv.org/abs/2506.09501). Here each pair fixes the input IDs and isolates one split position in one ONNX configuration.
 

@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**答案从第几步开始不同？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/boundary/?zh) 只看首个 token 漏掉了 13 次正误翻转中的 12 次。拖动滑块，查看多比较几步会增加多少警报。[数据与实验方法](results/boundary/README.md)
+
 把同一串 246 个输入 token 一次送完，或者先送 245 个，再用缓存补最后一个，模型还会给出同一答案吗？
 
 在一组固定的 ONNX 实验里，120 对输出中有 77 对生成序列不同，13 对的答案正误发生变化。完整输入答对 29 道，分段答对 36 道，其中 3 道由对变错，10 道由错变对。[逐对数据与复现](results/prefill/README.md)
