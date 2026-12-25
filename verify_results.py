@@ -132,6 +132,9 @@ def main():
     from veritas.cancel_audit import build as cancellation
     print("Fixed-logit reversals", {m: d["full"]["all"]["pairs"]["JS"]["prompts"]
                                      for m, d in cancellation().items()})
+    from veritas.cancel_extension import build as precision, check_ubuntu
+    print("Matching candidate passes across hosts", check_ubuntu())
+    print("Paired FP32 prompts", precision()["combined"]["full"]["all"]["prompts"])
     from veritas.equal_view import build as equal
     cube, grids = equal()
     print("Matched-length changes", [grids[m]['later']['changes'] for m in ('qwen','smol')],

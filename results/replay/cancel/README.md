@@ -125,6 +125,39 @@ If the gap between the two highest S scores exceeds max C − min C, no challeng
 
 两套开源评测工具的资料说明了上下文和待评分内容如何划分。这里没有运行它们。68 条提示沿用已见过的人工数据。各候选对共用一次提示，同一编码的两个位置也有关联。若要测某个真实榜单，还需按该榜单的分词、推理路径与计分掩码复核。
 
+## Completing the precision control · 补齐全精度对照
+
+[Follow-up plan / 追加方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/d84cf1ae469ec92789a6719fbdaea13f8532ad9b/results/replay/cancel/FP-PLAN.md) · [64 new records / 新记录](precision.jsonl) · [Matched rows / 配对明细](precision.json)
+
+After seeing the initial four FP32 controls and both complete quantized runs, we filled in rows 3 through 66 on the Qwen FP32 export. The tables above retain the original four. The explorer includes all 68 and marks the two groups. The extra 704 calls bring local inference to 3,684 passes. This adds coverage of a different export on the same prompts.
+
+看完最初四条对照和两款量化结果后，按追加方案在 Qwen 全精度导出上补测了第 3 至 66 条。上面的表保留原定四条，交互图显示全部 68 条并标明分组。追加 704 次，本机合计推理 3,684 次。全部提示与量化组相同。
+
+|FP32|N|Any reversal 有换序|Pairs 换序对|Top 首选变动|C varies 共同项变化|Digit varies 末位行变化|
+|---|---:|---:|---:|---:|---:|---:|
+|Additional 追加|64|0|0|0|0|0|
+|Combined 合计|68|0|0|0|0|0|
+
+Of the 68 prompts, a J to S reversal occurred on both Qwen exports for 0, on the quantized export alone for 48, on FP32 alone for 0 and on neither for 20. Changing exports can also change kernels and graph structure.
+
+Qwen 两版都出现换序的提示有 0 条，仅量化版出现 48 条，仅全精度版出现 0 条，两版都没有 20 条。更换导出也可能改变计算图和底层算子。
+
+## Independent Ubuntu replay · Ubuntu 独立复现
+
+Devin ran an independent implementation in Ubuntu on the unedited SmolLM2 export from [the initial collector revision](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/b79caca23838927c86704d7126ea38d33aed9c9a). The [reported environment, 68 rows and aggregate digest](ubuntu.json) match the Windows results on all 68 reversal counts, all 136 maximizing sets and the ordered digest for 680 blocks of thirteen full logit rows. The replay covers the ten original candidate passes per prompt. The host returned counts and a digest, not a second copy of the raw tensors.
+
+Devin 在 Ubuntu 独立编写程序复跑 SmolLM2 原图的候选推理。68 个逐条换序数、136 个首选集合和 680 组输出的汇总摘要都与 Windows 一致。每组包含 13 行完整输出。云端回传逐条统计与汇总摘要，范围仅限原图的候选推理。前缀重算、改图和 Qwen 仍为本机实验。
+
+Run the following to verify the follow-up and the Ubuntu report. The next two commands collect the extra controls and package them in the same scratch copy after the original runs below.
+
+第一条核查新增对照和 Ubuntu 报告。后两条供重新采集使用，请先在同一独立副本中完成下方原实验。
+
+~~~text
+python -m veritas.cancel_extension
+python -m veritas.cancel_run --qwen QWEN --smol SMOL --output RAW --name fp --extend-fp
+python -m veritas.cancel_extension --collect RAW
+~~~
+
 ## Recompute · 复算
 
 [Qwen](qwen.jsonl) · [SmolLM2](smol.jsonl) · [Qwen FP32](fp.jsonl) · [Summary](summary.json) · [Collector](../../../veritas/cancel_run.py) · [Audit](../../../veritas/cancel_audit.py)

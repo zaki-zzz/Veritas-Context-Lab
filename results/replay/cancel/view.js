@@ -60,6 +60,10 @@ function setup() {
     return btn;
   }));
   $("raw").href=model+".jsonl";
+  $("more").hidden=model!=="fp";
+  set("raw",model==="fp"?t("Original 4","原定 4 条"):"JSONL");
+  set("more",t("Additional 64","追加 64 条"));
+  $("totals").href=model==="fp"?"precision.json":"summary.json";
   const chosen=rows.find(r=>r.index===Number(params.get("row"))) || changes[0] || swaps[0] || rows[0];
   select(rows.indexOf(chosen),true);
 }
@@ -70,6 +74,8 @@ function select(i, restore=false) {
   pair=d.pairs[keys];
   [...$("grid").children].forEach((el,j)=>el.setAttribute("aria-pressed", String(j===current)));
   set("case","#"+r.index+"  ·  "+r.expected+"  ·  "+r.position+"%");
+  if (model==="fp") $("case").append([1,2,67,68].includes(r.index) ?
+    t(" · Original"," · 原定") : t(" · Follow-up"," · 追加"));
   const [x,y]=keys;
   const winners=k=>top(d,k).join("/");
   set("detail",t("Top digit ","首选 ")+winners(x)+" → "+winners(y)+

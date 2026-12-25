@@ -90,3 +90,21 @@ class Cancellation(unittest.TestCase):
             self.assertEqual(report["prompts"], len(indices(m)))
             for score in report["scores"].values():
                 self.assertEqual(sum(score["gold_histogram"]), report["prompts"])
+
+    def test_matched_extension(self):
+        from veritas.cancel_extension import build as extend, NEW
+        self.assertEqual(NEW, tuple(range(3, 67)))
+        stats = extend()
+        self.assertEqual(stats["additional"]["full"]["all"]["prompts"], 64)
+        for key in ("swaps", "changed"):
+            cells = stats["paired"][key]
+            self.assertEqual(sorted(i for ids in cells.values() for i in ids), list(range(1, 69)))
+            reference = stats["combined"]["full"]["all"]["pairs"]["JS"]
+            self.assertEqual(len(cells["fp_only"])+len(cells["both"]),
+                             reference["prompts" if key=="swaps" else "changed"])
+
+    def test_pairing_detects_position_mismatch(self):
+        from veritas.cancel_extension import paired
+        x = dict(seed=4101, index=1, expected="AA3278879876", position=0)
+        with self.assertRaisesRegex(ValueError, "unpaired"):
+            paired([x], [dict(x, position=50)])
