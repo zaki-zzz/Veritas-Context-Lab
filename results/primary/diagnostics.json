@@ -1,0 +1,25 @@
+{
+  "note": "Actual per-block llama.cpp send_error diagnostics. Counts matched HTTP 400 outcomes by input length and capacity within each block. The build calls even an exact-capacity request over budget. No claim about hidden model state.",
+  "groups": [
+    {
+      "input_tokens": 4096,
+      "slot_tokens": 4096,
+      "observations": 30
+    },
+    {
+      "input_tokens": 8192,
+      "slot_tokens": 4096,
+      "observations": 30
+    },
+    {
+      "input_tokens": 8192,
+      "slot_tokens": 8192,
+      "observations": 30
+    },
+    {
+      "input_tokens": 16384,
+      "slot_tokens": 8192,
+      "observations": 30
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+"""Replay the exported context-study denominators and pair counts using the standard library."""
+import collections
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent / "results"
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def verify(folder):
+    primary = folder.name == "primary"
+    target = 360 if primary else 180
+    rows = [json.loads(line) for line in (folder / "observations.jsonl").read_text().splitlines()]
+    require(len(rows) == target, "unexpected number of requests")
+    models = ["0.5B-Q4_K_M", "0.5B-Q8_0"] if primary else ["1.5B-Q4_K_M"]
+    expected = {
+        (m, c, seed, n, pos)
+        for m in models
+        for c in (4096, 8192)
+        for n in (512, 2048, c - 64, c - 1, c, 2 * c)
+        for seed in (43, 79, 137, 223, 307)
+        for pos in (0, 50, 100)
+    }
+    prompts = {}
+    outcomes = collections.Counter()
+    refusals = collections.Counter()
+    keyed = {}
+    for r in rows:
+        key = tuple(r[k] for k in ("model", "capacity", "seed", "length", "position"))
+        require(key in expected, "duplicate or unexpected condition")
+        expected.remove(key)
+        require(not set(r).intersection({"expected", "answer", "error", "completed"}), "unfiltered fields")
+        digest = r["prompt_sha256"]
+        require(re.fullmatch("[a-f0-9]{64}", digest) is not None, "invalid prompt hash")
+        require(prompts.setdefault(key[1:], digest) == digest, "prompt hashes disagree")
+        label = r["classification"]
+        if label in ("hit", "miss"):
+            require(r["evaluated_tokens"] == key[3] and not r["truncated"], "ineligible answer")
+            require(r["exact"] == (label == "hit"), "inconsistent answer flag")
+        if label == "full_count_with_limit":
+            require(r["truncated"] and r["output_limited"] and r["evaluated_tokens"] == key[3],
+                    "inconsistent boundary evidence")
+        if label == "http_400":
+            refusals[key[3], key[1]] += 1
+        keyed[r["model"], r["capacity"], r["case"]] = label
+        outcomes[label] += 1
+    require(not expected, "incomplete grid")
+    messages = json.loads((folder / "diagnostics.json").read_text())["groups"]
+    require({(x["input_tokens"], x["slot_tokens"]): x["observations"] for x in messages} == refusals,
+            "refusal diagnostics disagree")
+    for filename in ("by-length.csv", "by-position.csv"):
+        groups = collections.defaultdict(collections.Counter)
+        on = ["model", "capacity", "length"]
+        if "position" in filename:
+            on.append("position")
+        for r in rows:
+            groups[tuple(str(r[k]) for k in on)][r["classification"]] += 1
+        with (folder / filename).open(newline="", encoding="utf8") as f:
+            for entry in csv.DictReader(f):
+                key = tuple(entry[k] for k in on)
+                require(key in groups, "unexpected CSV row")
+                g = groups.pop(key)
+                require(sum(g.values()) == int(entry["n"]), "CSV request count")
+                require(g["hit"] + g["miss"] == int(entry["eligible"]), "CSV denominator")
+                for outcome in outcomes:
+                    require(int(entry[outcome]) == g[outcome], "CSV class counts")
+        require(not groups, "incomplete CSV")
+    if primary:
+        pairs = json.loads((folder / "pairs.json").read_text())
+        require(len(pairs) == len({(x["case"], x["capacity"]) for x in pairs}) == 180,
+                "unexpected pair count")
+        for pair in pairs:
+            values = [keyed[m, pair["capacity"], pair["case"]] for m in models]
+            require(values == [pair["q4"], pair["q8"]], "pair classification")
+            require(pair["both_scored"] == all(v in ("hit", "miss") for v in values), "pair denominator")
+    print(folder.name, len(rows), dict(outcomes))
+
+
+def main():
+    files = json.loads((ROOT / "checksums.json").read_text())
+    for path, expected in files.items():
+        require(".." not in Path(path).parts and not Path(path).is_absolute(), "non-local path")
+        data = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+        require(hashlib.sha256(data).hexdigest() == expected, "changed file " + path)
+    verify(ROOT / "primary")
+    if (ROOT / "larger").is_dir():
+        verify(ROOT / "larger")
+
+
+if __name__ == "__main__":
+    main()

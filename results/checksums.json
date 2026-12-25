@@ -1,0 +1,11 @@
+{
+  "index.html": "e66ef06fd886b3d06b827cd7ac016460b0ad5ee00c7af89c1665840e8fe7ffb8",
+  "primary/by-length.csv": "cd378b8613fbaed3b953fbfe63137b1010afaaebe97251c8c690ee8fed13f629",
+  "primary/by-position.csv": "64cd92c27477f67dbfd1296e9a84f34fb70ab13d54167b5cae3a5e26bd2490e5",
+  "primary/diagnostics.json": "afe3d42925650a7d47cea569908dff9de292f704cb9cca3e9ff4ad73079c6ac7",
+  "primary/observations.jsonl": "0c36b2dcc9d8f9b4af51110f946ec6071ae23969ea1e4b5b3c23f71b6d040d90",
+  "primary/pairs.json": "7f19a4f4bd66ac2797c5499ad33e16a63873f1e7b2eaf46855e39522e1ec0788",
+  "primary/protocol.json": "fa5b0c4f4ddfe6312be3a5ba46453c8f2414b9d30b48330323974ad628b23a82",
+  "primary/report.html": "15cd25015b12d47f7055c22f855b4c63bbb0a7e7af2bb1fcfb3ca97db276cabf",
+  "README.md": "f6802eb8bdc9a9c552867899258844ab939f592ce0ac50e940304c135e7742c6"
+}

@@ -16,3 +16,4 @@ jobs:
       - run: python -B -m unittest discover -v
       - run: python -B -m veritas report q8.jsonl --baseline local.jsonl -o check.html
       - run: python -B -m veritas.study --help
+      - run: python -B verify_results.py

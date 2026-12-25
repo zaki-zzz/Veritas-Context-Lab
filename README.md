@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[Interactive expanded study](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Results and release data](results/README.md)
+
 [Open the 24-request pilot](https://zaki-zzz.github.io/Veritas-Context-Lab/) · [Run the benchmark](STUDY.md)
 
 Veritas tests whether a model can retrieve one exact access code from a long archive. It places the same record at several positions, records the server's input evidence and streaming performance, and compares paired cases between runs.
