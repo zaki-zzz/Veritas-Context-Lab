@@ -1,5 +1,11 @@
 # Veritas Context Lab
 
+[简体中文](README.zh-CN.md)
+
+**Same input, different first answer?** Splitting the last token changed 77 of 120 generated sequences and flipped 13 exact-match outcomes. Three moved from correct to incorrect and ten moved the other way.
+
+Related work measures [prefix reuse across weight formats](https://arxiv.org/abs/2609.04748) and [variation across inference configurations](https://arxiv.org/abs/2506.09501). Here each pair fixes the input IDs and isolates one split position in one ONNX configuration.
+
 [Processing 246 tokens in one pass or two](results/prefill/README.md) compares generated sequences, stop events and exact answers on 120 existing prompts.
 
 [ONNX Runtime replication · 240 completions](results/budget/README.md) on the same 120 token arrays. Compare independent output caps of 10 and 32 tokens and inspect stop events separately.

@@ -1,0 +1,68 @@
+# Veritas Context Lab · 上下文与推理可靠性实验
+
+[English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
+
+把同一串 246 个输入 token 一次送完，或者先送 245 个，再用缓存补最后一个，模型还会给出同一答案吗？
+
+在一组固定的 ONNX 实验里，120 对输出中有 77 对生成序列不同，13 对的答案正误发生变化。完整输入答对 29 道，分段答对 36 道，其中 3 道由对变错，10 道由错变对。[逐对数据与复现](results/prefill/README.md)
+
+已有研究比较了[前缀缓存与量化](https://arxiv.org/abs/2609.04748)和[推理配置差异](https://arxiv.org/abs/2506.09501)。本项目提供单模型、固定输入、明确切分位置的配对记录，可以追踪哪一条输出、哪一种停止事件和哪项评分发生了变化。
+
+## 离线试用
+
+使用 Python 3.10+ 在仓库根目录执行。以下命令只需标准库，合成样例用于熟悉报告。输出文件必须是新路径。
+
+~~~sh
+python -m veritas fixture --variant baseline -o baseline.jsonl
+python -m veritas fixture --variant candidate -o candidate.jsonl
+python -m veritas report candidate.jsonl --baseline baseline.jsonl -o report.html
+python -m veritas compare baseline.jsonl candidate.jsonl -o changes.json
+~~~
+
+打开 `report.html` 查看逐条变化。想核查前面的研究结论，可运行以下命令。
+
+~~~sh
+python -m veritas.prefill_audit
+python verify_results.py
+python -B -m unittest discover -v
+~~~
+
+[输入固定对照](results/matched/README.md) · [预留空间](results/headroom/README.md) · [答案长度](results/width/README.md) · [生成上限](results/budget/README.md) · [分段处理](results/prefill/README.md)。多项实验复用了同一批提示，样本量按具体对照计算。
+
+## 接入本地 llama.cpp
+
+先启动兼容的本机服务，确认上下文容量和输出预算适合自己的设备。以下网格运行 45 次。客户端只接受本机回环 HTTP，忽略代理并拒绝重定向。
+
+~~~sh
+python -m veritas run --url http://127.0.0.1:8080 --label "local build A" --lengths 2048,8192,32768 --positions 0,10,50,90,100 --trials 3 --seed 42 --max-output 32 --timeout 120 -o run-a.jsonl
+python -m veritas report run-a.jsonl -o run-a.html
+~~~
+
+每个试次从种子生成一条目标记录、一个 12 位十六进制答案及干扰记录。位置表示目标之前填充内容的百分比。程序先分词，再直接提交整数 ID 数组，保留完整输入的长度与摘要。每个案例完成后写入一条 JSONL。温度为零，遇换行停止。
+
+## 读懂结果
+
+| 标记 | 依据 |
+|---|---|
+| error | 构造、网络、解码或流式响应失败 |
+| truncated | 服务明确报告发生截断 |
+| input_shortfall | 服务报告的输入数量低于提交数量 |
+| unverified | 数量超出提交量，或缺乏可用的完整输入证据 |
+| hit | 输入证据完整，去除两端空白后区分大小写精确命中 |
+| output_limit | 未命中，服务报告达到生成上限 |
+| miss | 输入证据完整，未命中且未报告输出上限 |
+
+检索率只计入 hit 和 miss。单凭答错无法判断输入被截断。首 token 时间从发出请求计到首个含 ID 或非空内容的事件。端到端吞吐量包含输入处理，解码吞吐量使用服务器报告的解码时间。没有足够证据的指标留空。
+
+## 比较两个版本
+
+换一个标签和文件名重复相同网格，再运行以下命令。
+
+~~~sh
+python -m veritas compare run-a.jsonl run-b.jsonl --tolerance-pct 15
+python -m veritas report run-b.jsonl --baseline run-a.jsonl --tolerance-pct 15 -o comparison.html
+~~~
+
+配对要求案例编号、输入摘要、预期答案和生成上限一致。命中变未命中、失去评分资格、首 token 等待时间增长或端到端吞吐量下降超过阈值，都会标记为退化。默认阈值为 20%，上例设为 15%。查看单条记录时留意计时噪声。
+
+实验设计、开发、运行、分析与写作使用 AI 辅助。
