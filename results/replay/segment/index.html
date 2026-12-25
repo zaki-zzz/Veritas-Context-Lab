@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'">
+<meta name="description" content="Read the same prefix as two different token sequences. 文字相同，换一种分词，比较两种预填充的下一步预测。">
+<title>Veritas · Same text, two encodings</title>
+<link rel="stylesheet" href="view.css">
+<script defer src="data.js"></script>
+<script defer src="view.js"></script>
+<header><a href="../../">← Veritas Context Lab</a><button id="lang">中文</button></header>
+<main>
+<p class="tag">TOKENIZATION　/　ONNX CPU</p>
+<h1 data-zh="文字相同，分词变了。">Same text. Different tokens.</h1>
+<p data-zh="同一条提示，先整体读入，再试一次单独读入最后一个 token。给模型正确答案的开头，看两次预测是否一致。">Read one prompt in full, then try again with its final token processed separately. Supply the correct start of the answer. Do the two runs predict the same next token?</p>
+<nav><select id="cohort" aria-label="Cohort"></select><select id="model" aria-label="Export"><option value="qwen">Qwen2.5 0.5B</option><option value="smol">SmolLM2 360M</option></select></nav>
+<section>
+<h2 data-zh="同文换码后的分歧率">How often do the two runs disagree?</h2>
+<p class="note" id="cohort-note"></p>
+<p data-zh="A 不加空格。B 在答案前加空格后整体分词。C 把空格单独编码，再接 A。B 和 C 的可见文字完全相同。">A starts with the code. B tokenizes a space and the code together. C puts a separate space token before A. B and C display identical text.</p>
+<div id="plot"></div>
+<p id="delta"></p>
+<details><summary data-zh="补充分析 · 第一处与后续位置">Exploratory · First boundary and later ones</summary>
+<p id="extra"></p><p class="note" data-zh="每条提示的首个共同位置可能出现在多个字符之后。每次先算提示内的平均值，再对提示等权。">The first shared boundary may follow several characters. Each estimate averages within each prompt first, then weights prompts equally.</p></details>
+</section>
+<section>
+<h2 data-zh="拆开一个前缀">Inspect a prefix</h2>
+<nav><select id="row" aria-label="Prompt"></select><button id="next" data-zh="下一个变化">Next change</button></nav>
+<p class="note" id="meta"></p>
+<div id="spelling"></div>
+<p id="select-title" data-zh="选已给出的字符数，查看下一步预测。">Choose how many characters to supply.</p>
+<div id="offsets" role="group" aria-labelledby="select-title"></div>
+<p id="focus" aria-live="polite"></p>
+<table><thead><tr><th data-zh="编码">Form</th><th data-zh="已给 token">Tokens given</th><th data-zh="整段">Full</th><th data-zh="分段">Split</th><th data-zh="目标">Target</th></tr></thead><tbody id="table"></tbody></table>
+<p class="note" data-zh="表中最后三列是同一词表内的 token ID。两次预测相同也可能都答错。前缀由实验程序给定，这里测量的是下一步选择。">The last three columns are token IDs in one vocabulary. Matching choices can both be wrong. These are next-token predictions under supplied prefixes.</p>
+<a id="permalink" data-zh="当前行的固定链接 ↗">Link to this comparison ↗</a>
+</section>
+<footer><a href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/replay/segment" data-zh="方法、逐行数据与复算 →">Methods, raw records and checks →</a></footer>
+</main>
+</html>

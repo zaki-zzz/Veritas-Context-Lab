@@ -2,9 +2,11 @@
 
 [Plan committed before inference / 推理前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/191240aac62df970387c871458761a3036fd257b/results/replay/SEGMENT-PLAN.md) · [Collector / 采集](../../../veritas/segment_run.py) · [Audit / 核查](../../../veritas/segment_audit.py)
 
-In [prompt 40](../format/?row=40), Qwen can receive the prefix ` C` as a single token or as a space followed by C. With the joint token, processing the prompt in one pass and reading the last prompt token separately gave **different** next choices after C. With the two tokens, the schedules **agreed** there. After C9, they disagreed under both encodings.
+[Inspect each prediction](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?en&set=development&row=1) · [对照每次预测](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=development&row=1)
 
-以[第 40 条](../format/?zh&row=40)为例。Qwen 可以把「空格加 C」当成一个 token，也可以先给空格再给 C。合在一起时，整段读入提示与单独读入提示末 token，在 C 之后给出了不同的下一步预测。拆开时，两种读入方式在这里一致。给到 C9 后，两种编码下都出现了分歧。
+In [prompt 40](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?en&row=40), Qwen can receive the prefix ` C` as a single token or as a space followed by C. With the joint token, processing the prompt in one pass and reading the last prompt token separately gave **different** next choices after C. With the two tokens, the schedules **agreed** there. After C9, they disagreed under both encodings.
+
+以[第 40 条](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh&row=40)为例。Qwen 可以把「空格加 C」当成一个 token，也可以先给空格再给 C。合在一起时，整段读入提示与单独读入提示末 token，在 C 之后给出了不同的下一步预测。拆开时，两种读入方式在这里一致。给到 C9 后，两种编码下都出现了分歧。
 
 **A** encodes the code and newline. **B** encodes a space, the code and newline together. **C** prepends the single space ID to A. B and C have identical decoded text. At each common boundary after 1 to 11 code characters we record whether the two prefill schedules disagree on their greedy next choice. We supply the correct continuation even when the model would choose something else. Each rate averages positions within each prompt and then gives each prompt equal weight.
 
@@ -26,6 +28,12 @@ On Qwen the rate rose on 13 prompts, fell on five and stayed the same on 28, goi
 从 C 改为 B，Qwen 有 13 条提示分歧增加、5 条减少、28 条不变。仅 B 分歧的有 16 处，仅 C 有 6 处，两种都有 6 处。SmolLM2 只消失了一处分歧，出现在中间插入 AC14E845FF63 并给出前八个字符后。
 
 [Inputs / 输入](development/inputs.jsonl) · [Qwen](development/qwen.jsonl) · [SmolLM2](development/smol.jsonl) · [Positions / 逐位置](development/positions.jsonl) · [All contrasts / 全部比较](development/summary.json)
+
+## Exploratory split · 补充分析
+
+At the first shared boundary of each of these 46 prompts, Qwen had five disagreements unique to B and none unique to C. Across the remaining 346 positions, it had eleven unique to B and six unique to C. The corresponding prompt-weighted differences are +10.870 and +1.426 percentage points. SmolLM2 had no first-boundary change. Its sole change came later. This split was added after inspecting the development results. [Rebuild it](../../../veritas/segment_view.py) with python -m veritas.segment_view --development-only.
+
+单独检查这 46 条提示的首个共同位置，Qwen 仅 B 分歧的有 5 处，仅 C 为零。在余下 346 个位置，两个数字分别为 11 和 6。提示等权差值分别为 +10.870 和 +1.426 个百分点。SmolLM2 唯一的变化出现在后续位置。这项检查在看到开发组结果后加入。
 
 ## Interpretation and reproduction · 解读与复算
 

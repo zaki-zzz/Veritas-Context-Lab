@@ -150,8 +150,8 @@ def main():
     from veritas.format_host import verify as verify_format_host
     print("Matching SmolLM2 choices across hosts", verify_format_host()['choices'])
     print("Canonical spellings and character boundaries verified")
-    from veritas.segment_audit import audit as audit_segments
-    print("Paired token sequences", audit_segments('development')['prompts'])
+    from veritas.segment_view import build as check_segments
+    print("Paired token sequences", list(check_segments(['development'])))
     from veritas.family_view import check_view
     check_view()
     from veritas.window_audit import verify as check_windows
