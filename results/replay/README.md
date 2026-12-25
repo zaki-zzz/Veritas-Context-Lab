@@ -1,6 +1,31 @@
 # Can one forced choice restore the rest of an answer?
 # 只换一步，后面能自行恢复吗？
 
+[Walk through each swap](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/) · [交互逐步查看](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/?zh) · [Counts / 汇总](summary.json) · [Qwen](qwen.jsonl) · [SmolLM2](smol.jsonl)
+
+**A stop can look like a recovery.** One substitution reproduced the reference sequence in 101/176 Qwen directions. In 46 of these, the substitution itself ended the answer. When the model had to predict at least one more token it followed the reference to the end in **55/130 (42%)**. SmolLM2 did so in **63/86 (73%)**. The sets of divergent prompts differ between exports.
+
+**换完就停，会让复现看起来更容易。** Qwen 有 101/176 个方向只换一步便得到完整参考序列，其中 46 次换完即停。只看至少还需再预测一步的情况，Qwen 有 **55/130（42%）** 走到相同结尾，SmolLM2 有 **63/86（73%）**。两个导出发生分歧的提示集合不同。
+
+|Observation / 观测|Qwen2.5 0.5B|SmolLM2 360M|
+|---|---:|---:|
+|Different ID sequences / 生成 ID 有分歧的提示|88/120|58/120|
+|Exact after one swap, both directions / 双向单步完整复现|101/176|93/116|
+|Swap ends response / 换完直接停止|46/176|30/116|
+|Exact with a continuation / 仍需预测时完整复现|55/130|63/86|
+|Wrong becomes right given a correct reference / 参考答对时由错转对|13/18|22/24|
+|Right becomes wrong given a wrong reference / 参考答错时由对转错|18/18|24/24|
+|Both initially wrong, now right / 双方原本都错，换后答对|1/138|3/68|
+|Both initially right, now wrong / 双方原本都对，换后答错|0/2|No cases / 无样本|
+
+The last four rows score only the first line and include stops. Even among directions requiring another prediction, all 17 Qwen and 12 SmolLM2 correct recipients lost their correct answer after taking the first different ID from a wrong reference. Only 4 and 9 respectively reproduced that wrong sequence exactly. A single step can change correctness without controlling the rest of the response.
+
+末四行按首行评分，含直接停止。即使只看需要继续预测的情况，原本答对的接收方借用错误参考的首个分歧 ID 后，Qwen 的 17 次和 SmolLM2 的 12 次全部变错，其中分别只有 4 次、9 次完整复现了错误参考的输出。改变正误和决定整段输出是两回事。
+
+We reused 120 synthetic texts (60 codes at two positions, 20 seeds) on both exports. All 480 fresh natural outputs matched the earlier 6,534 generated IDs. We then have four intervention runs per divergent pair, 584 total, for **1,064 generations**. The two directions share an input. The reference comes from another run and may itself be wrong. A separate Ubuntu check of the first 12 SmolLM2 pairs matched the Windows SHA-256 over their compact JSON lines including LF, 6fe4c2ddd6f831fb760361b83263dd70ce7748b1901a052360cd9a3256265f95. Run **python verify_results.py** from the repo root to recompute the counts and compare the viewer data.
+
+两个导出复用相同的 120 条合成文本（20 个种子、60 个代码各放两个位置）。480 条自然对照的 6,534 个生成 ID 均与早先记录相同。146 对分歧各做四次干预，共 584 次，合计 **1,064 次生成**。同一对的两个方向共享输入，参考来自另一次运行，也可能答错。Ubuntu 独立复跑 SmolLM2 前 12 对，逐行紧凑 JSON（含 LF）的摘要与 Windows 相同。在仓库根目录运行 **python verify_results.py** 可复算统计并核对交互页数据。
+
 [Worked example · 两次都答错，换入一个空格后答对](SPACE.md) · [Raw trajectories · 逐步数据](space.json)
 
 [Protocol fixed before intervention / 干预前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/625938c3657135454203192e985b169449f669cd/results/replay/PLAN.md) · [Matched inputs / 同文对照](../family/README.md) · [Collector / 采集](../../veritas/replay.py) · [Audit / 复算](../../veritas/replay_audit.py)

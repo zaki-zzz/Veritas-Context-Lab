@@ -1,0 +1,194 @@
+{
+  "qwen": {
+    "pairs": 120,
+    "divergent": 88,
+    "controls_sha256": "364e3e8749661d69bdcb55a6da8ca835b22d8171195d90607a44a36f62bbaee6",
+    "control_ids": 3796,
+    "all": {
+      "directions": 176,
+      "matched": 101,
+      "interventions": {
+        "1": 101,
+        "2": 46,
+        "3": 17,
+        "4": 5,
+        "5": 2,
+        "6": 2,
+        "7": 3
+      },
+      "wrong_to_correct": {
+        "n": 18,
+        "score_changed": 13,
+        "matched": 13
+      },
+      "correct_to_wrong": {
+        "n": 18,
+        "score_changed": 18,
+        "matched": 5
+      },
+      "both_wrong": {
+        "n": 138,
+        "score_changed": 1,
+        "matched": 81
+      },
+      "both_correct": {
+        "n": 2,
+        "score_changed": 0,
+        "matched": 2
+      }
+    },
+    "continuing": {
+      "directions": 130,
+      "matched": 55,
+      "interventions": {
+        "1": 55,
+        "2": 46,
+        "3": 17,
+        "4": 5,
+        "5": 2,
+        "6": 2,
+        "7": 3
+      },
+      "wrong_to_correct": {
+        "n": 12,
+        "score_changed": 7,
+        "matched": 7
+      },
+      "correct_to_wrong": {
+        "n": 17,
+        "score_changed": 17,
+        "matched": 4
+      },
+      "both_wrong": {
+        "n": 101,
+        "score_changed": 1,
+        "matched": 44
+      },
+      "both_correct": {
+        "n": 0,
+        "score_changed": 0,
+        "matched": 0
+      }
+    },
+    "terminal": {
+      "directions": 46,
+      "matched": 46,
+      "interventions": {
+        "1": 46
+      },
+      "wrong_to_correct": {
+        "n": 6,
+        "score_changed": 6,
+        "matched": 6
+      },
+      "correct_to_wrong": {
+        "n": 1,
+        "score_changed": 1,
+        "matched": 1
+      },
+      "both_wrong": {
+        "n": 37,
+        "score_changed": 0,
+        "matched": 37
+      },
+      "both_correct": {
+        "n": 2,
+        "score_changed": 0,
+        "matched": 2
+      }
+    },
+    "file_sha256": "e51b80ba32be37a795d7e728e09da56efc38639ad3f44e9c4ad97a9b505948c0"
+  },
+  "smol": {
+    "pairs": 120,
+    "divergent": 58,
+    "controls_sha256": "ff1065fddd0109bcc5ff023d7d12cd8f61ea55116679512842328d0eb387065a",
+    "control_ids": 2738,
+    "all": {
+      "directions": 116,
+      "matched": 93,
+      "interventions": {
+        "1": 93,
+        "2": 19,
+        "3": 4
+      },
+      "wrong_to_correct": {
+        "n": 24,
+        "score_changed": 22,
+        "matched": 22
+      },
+      "correct_to_wrong": {
+        "n": 24,
+        "score_changed": 24,
+        "matched": 21
+      },
+      "both_wrong": {
+        "n": 68,
+        "score_changed": 3,
+        "matched": 50
+      },
+      "both_correct": {
+        "n": 0,
+        "score_changed": 0,
+        "matched": 0
+      }
+    },
+    "continuing": {
+      "directions": 86,
+      "matched": 63,
+      "interventions": {
+        "1": 63,
+        "2": 19,
+        "3": 4
+      },
+      "wrong_to_correct": {
+        "n": 24,
+        "score_changed": 22,
+        "matched": 22
+      },
+      "correct_to_wrong": {
+        "n": 12,
+        "score_changed": 12,
+        "matched": 9
+      },
+      "both_wrong": {
+        "n": 50,
+        "score_changed": 3,
+        "matched": 32
+      },
+      "both_correct": {
+        "n": 0,
+        "score_changed": 0,
+        "matched": 0
+      }
+    },
+    "terminal": {
+      "directions": 30,
+      "matched": 30,
+      "interventions": {
+        "1": 30
+      },
+      "wrong_to_correct": {
+        "n": 0,
+        "score_changed": 0,
+        "matched": 0
+      },
+      "correct_to_wrong": {
+        "n": 12,
+        "score_changed": 12,
+        "matched": 12
+      },
+      "both_wrong": {
+        "n": 18,
+        "score_changed": 0,
+        "matched": 18
+      },
+      "both_correct": {
+        "n": 0,
+        "score_changed": 0,
+        "matched": 0
+      }
+    },
+    "file_sha256": "4e0d6def7e6413bd8c249d4406c658935753646d33c83b82e7ee0d46af2c30b1"
+  }
+}

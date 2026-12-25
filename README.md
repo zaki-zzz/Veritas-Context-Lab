@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[**Can one token restore an answer?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/) After swapping the first differing token, Qwen followed the rest of the reference exactly in **55/130** directions and SmolLM2 in **63/86**. These counts require a further prediction. [Explore all 292 directions and the 76 immediate stops](results/replay/README.md).
+
 [**Two wrong answers, one useful space**](results/replay/SPACE.md) In one SmolLM2 example, borrowing a single space recovered the code. Borrowing the next token too brought back the wrong answer. Four runs with identical 260 input IDs isolate a difference between prefill schedules.
 
 [**Across two CPUs**](results/family/LINUX.md) The Windows and Ubuntu digests agree over all 2,738 generated IDs in 240 SmolLM2 outputs. [Compare your own run](veritas/host_tokens.py)

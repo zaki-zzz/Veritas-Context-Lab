@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veritas · One choice / 只换一步</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#192e35;font:16px/1.55 system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:1040px;margin:auto;padding:24px 22px}header,nav,.row,footer,.ctrl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{font-size:14px;color:#47606b}header b{letter-spacing:.13em;font-size:12px}
+h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.03em;line-height:1.2;margin:25px 0 10px}p{margin:6px 0 18px;max-width:820px}
+button,select{padding:8px 14px;border:1px solid #b2c6c4;color:#192e35;background:white;border-radius:7px;cursor:pointer;font:inherit}
+button:hover,select:hover{border-color:#08705b}button:focus-visible,select:focus-visible{outline:3px solid #3153a0}
+button[aria-pressed=true]{background:#173e41;color:white;border-color:#173e41}
+nav{margin:18px 0}nav select{max-width:100%}.ctrl{justify-content:flex-start;gap:5px}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;color:#47606b}
+#stats div{padding:4px 16px;border-left:2px solid #bbcfc8;font-size:14px}
+#stats div:first-child{padding-left:0;border:0}
+#stats b{display:block;font-size:clamp(22px,3vw,32px);font-weight:650;color:#08705b}
+article{background:white;border:1px solid #ccd5d5;border-radius:13px;overflow:hidden}
+.top{padding:14px 20px;background:#e9efee;font-size:15px}
+#step{padding:12px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e1e7e5}
+#step button{font:600 14px ui-monospace,monospace;min-width:36px;padding:6px}
+#step button[aria-pressed=true]{background:#b34419;border-color:#b34419}
+.case{padding:16px 20px;border-bottom:1px solid #e1e7e5}
+.case b{font-weight:650}.case small{font-size:13px;color:#47606b}
+code{font:15px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer{display:block;padding:6px 0 10px;color:#324861}
+.tokens{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+.tokens span{font:12px/26px ui-monospace,monospace;text-align:center;background:#f0f3f4;color:#455967;border-radius:4px}
+.tokens .same{color:#075748;background:#dff1ea}.tokens .active{color:#802e0f;background:#ffe3cc;outline:1.5px solid #bc4b1b}
+#info{margin:0;padding:10px 20px 18px;max-width:none}#verdict{font-weight:650;color:#143c41}
+a{color:#185f55}footer{margin-top:22px}.note{font-size:14px;color:#47606b;margin:12px 0}
+@media(max-width:620px){main{padding:16px 12px}#stats div{font-size:12px;padding:0 7px}#stats b{font-size:21px}.case,.top,#step,#info{padding:12px}.tokens{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.tokens span{font-size:11px}.top{justify-content:flex-start}select{width:100%}#step{gap:6px}nav{gap:8px}.ctrl button{font-size:14px;padding:9px 11px}}
+</style>
+<main>
+<header><b>VERITAS &nbsp; / &nbsp; REPLAY</b><button id="lang"></button></header>
+<h1 id="heading"></h1><p id="intro"></p>
+<nav><div class="ctrl"><button id="qwen">Qwen2.5 · 0.5B</button><button id="smol">SmolLM2 · 360M</button></div><select id="filters"></select></nav>
+<section id="stats"></section>
+<article>
+<div class="row top"><div class="ctrl"><button id="prev">←</button><b id="position"></b><button id="next">→</button></div><span id="meta"></span></div>
+<div class="case row" id="verdict" aria-live="polite"></div>
+<div id="arms"></div>
+<div id="step"></div>
+<p id="info"></p>
+</article>
+<p class="note" id="help"></p>
+<footer><a id="data"></a><a id="protocol" href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/results/replay/README.md"></a><a id="other" href="../family/"></a></footer>
+</main>
+<script src="replay.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+let zh=new URLSearchParams(location.search).has('zh'), model=Object.keys(samples)[0], index=0, filter=0, edit=0, rows=[]
+const tr=(en,cn)=>zh?cn:en
+const write=(id,v)=>el(id).textContent=v
+const goesOn=r=>r[6][0][0]<r[4][0].length
+const matches=r=>r[6].length===1
+const tests=[()=>true,goesOn,r=>!goesOn(r),r=>!matches(r),r=>!r[3][2]&&r[4][2],r=>r[3][2]&&!r[4][2],r=>r[3][2]===r[4][2]&&r[3][2]!==r[5][2]]
+function view(){
+  const [number,target,mode,base,ref,one,edits]=rows[index]
+  const [at,old]=edits[edit]
+  const direction=mode==='full'?tr('Split → full','分段 → 整段'):tr('Full → split','整段 → 分段')
+  write('position',(index+1)+' / '+rows.length)
+  write('meta','#'+number+'   ·   '+direction+'   ·   '+tr('Target ','目标 ')+target)
+  write('verdict',!goesOn(rows[index])?tr('The replacement itself ends the answer.','换入的 ID 直接结束回答。'):matches(rows[index])?tr('After the first swap every remaining ID matches.','换一步后，余下的 ID 全部吻合。'):tr('After one swap the next difference is at step ','只换一步，下一处分歧在第 ')+edits[1][0]+tr('.',' 步。'))
+  const names=[tr('Original recipient','接收方原输出'),tr('Reference','参考输出'),tr('One replacement','只换一步')]
+  el('arms').replaceChildren()
+  ;[base,ref,one].forEach(([ids,text,right,stop],j)=>{
+    const box=document.createElement('div')
+    box.className='case'
+    box.innerHTML='<div class="row"><b></b><small></small></div><code class="answer"></code><div class="tokens"></div>'
+    box.querySelector('b').textContent=names[j]
+    box.querySelector('small').textContent=[right?tr('Correct','正确'):tr('Wrong','错误'),ids.length+' IDs',stop].join(' · ')
+    box.querySelector('code').textContent=JSON.stringify(text)
+    let equal=true
+    ids.forEach((id,k)=>{
+      equal=equal&&id===ref[0][k]
+      const cell=document.createElement('span')
+      cell.textContent=id
+      cell.title=tr('Step ','步号 ')+(k+1)
+      cell.className=k===at-1?'active':equal?'same':''
+      box.querySelector('.tokens').append(cell)
+    })
+    el('arms').append(box)
+  })
+  const step=el('step')
+  step.replaceChildren(tr('Required steps on the reference path','沿参考路径必须换的步号'))
+  edits.forEach(([n],j)=>{
+    const button=document.createElement('button')
+    button.textContent=n
+    button.setAttribute('aria-pressed',j===edit)
+    button.onclick=()=>{edit=j;view();step.querySelectorAll('button')[j].focus()}
+    step.append(button)
+  })
+  write('info',tr('On the reference prefix at step ','沿参考前缀走到第 ')+at+tr(', the recipient predicts ID ',' 步，接收方预测 ID ')+old+tr('. Replace it with ', '，需要换成 ')+ref[0][at-1]+tr('.','。')+(edit>0?tr(' This prediction assumes all earlier replacements.',' 这次预测以此前所有替换都已完成为前提。'):''))
+}
+function render(){
+  document.documentElement.lang=zh?'zh-CN':'en'
+  write('lang',tr('中文','English'))
+  write('heading',tr('Can one token get the answer back on track?','只换一个 token，后面能跟上吗？'))
+  write('intro',tr('The same prompt is processed all at once or split before the last token. Give one run the other’s first differing ID, then let it continue on its own. Each pair is tested in both directions.','同一条提示，整段输入或将最后一个 token 单独输入。第一次出现分歧时，换成对方的 ID，之后由模型自己生成。每对都双向测试。'))
+  for(const m of ['qwen','smol']){
+    el(m).hidden=!samples[m]
+    el(m).setAttribute('aria-pressed',m===model)
+    el(m).onclick=()=>{model=m;filter=index=edit=0;render()}
+  }
+  const choices=[tr('All differing outputs','全部分歧'),tr('More predictions after swap','换完仍有后续预测'),tr('Swap ends answer','换完直接停止'),tr('More than one swap needed','一处替换不够'),tr('Wrong recipient, correct reference','接收方错，参考正确'),tr('Correct recipient, wrong reference','接收方对，参考错误'),tr('Same initial score, changed by swap','原先同分，换后得分改变')]
+  const data=samples[model]
+  el('filters').replaceChildren()
+  tests.forEach((test,i)=>{
+    const n=data.filter(test).length,opt=new Option(choices[i]+' · '+n,i)
+    opt.disabled=n===0
+    el('filters').add(opt)
+  })
+  el('filters').value=filter
+  el('filters').setAttribute('aria-label',tr('Filter directions','筛选方向'))
+  rows=data.filter(tests[filter])
+  const continuing=rows.filter(goesOn)
+  el('stats').replaceChildren()
+  for(const [key,val] of [[tr('Directions shown','当前方向数'),rows.length],[tr('Stopped by swap','换完即停'),rows.length-continuing.length],[tr('Remaining IDs all match','后续 ID 全部相同'),continuing.length?continuing.filter(matches).length+' / '+continuing.length:'—']]){
+    const div=document.createElement('div'),b=document.createElement('b')
+    b.textContent=val
+    div.append(b,key)
+    el('stats').append(div)
+  }
+  write('help',tr('Green marks the shared prefix. Orange marks the selected position, even after a different history. LF means newline, EOS means end of sequence, 32 is the limit. The last fraction excludes replacements that end the answer. Two directions from a pair share one prompt.','绿色表示与参考输出相同的前缀。橙色标出选中的位置，之前的内容可能已不同。LF 表示换行，EOS 表示序列结束，32 表示达到上限。最后一个比例只统计替换后还有预测的方向。双向测试共用同一提示。'))
+  el('prev').setAttribute('aria-label',tr('Previous','上一条'))
+  el('next').setAttribute('aria-label',tr('Next','下一条'))
+  write('data',tr('Raw data','原始数据'))
+  el('data').href=model+'.jsonl'
+  write('other',tr('Natural outputs','自然输出'))
+  el('other').href='../family/'+(zh?'?zh':'')
+  write('protocol',tr('Method and checks','方法与复核'))
+  view()
+}
+el('lang').onclick=()=>{zh=!zh;render()}
+el('filters').onchange=e=>{filter=Number(e.target.value);index=edit=0;render()}
+for(const [id,step] of [['next',1],['prev',-1]])el(id).onclick=()=>{index=(index+step+rows.length)%rows.length;edit=0;view()}
+render()
+</script>
+</html>
