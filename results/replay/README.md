@@ -26,6 +26,8 @@ We reused 120 synthetic texts (60 codes at two positions, 20 seeds) on both expo
 
 两个导出复用相同的 120 条合成文本（20 个种子、60 个代码各放两个位置）。480 条自然对照的 6,534 个生成 ID 均与早先记录相同。146 对分歧各做四次干预，共 584 次，合计 **1,064 次生成**。同一对的两个方向共享输入，参考来自另一次运行，也可能答错。Ubuntu 独立复跑 SmolLM2 前 12 对，逐行紧凑 JSON（含 LF）的摘要与 Windows 相同。在仓库根目录运行 **python verify_results.py** 可复算统计并核对交互页数据。
 
+[How long does agreement last? · 换完能一致多久？](HORIZON.md)
+
 [Worked example · 两次都答错，换入一个空格后答对](SPACE.md) · [Raw trajectories · 逐步数据](space.json)
 
 [Protocol fixed before intervention / 干预前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/625938c3657135454203192e985b169449f669cd/results/replay/PLAN.md) · [Matched inputs / 同文对照](../family/README.md) · [Collector / 采集](../../veritas/replay.py) · [Audit / 复算](../../veritas/replay_audit.py)

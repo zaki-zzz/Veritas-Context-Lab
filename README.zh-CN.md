@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**换完能一致多久？**](results/replay/HORIZON.md) 固定同一批 29 条 Qwen 提示，22 条在两个方向上都跟对了下一步，连续八步都跟对的有 11 条。
+
 [**只换一个 token，后面能自己恢复吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/?zh) 换入对方第一个不同的 token 后，在仍需继续预测的方向中，Qwen 有 **55/130** 完整复现参考序列，SmolLM2 有 **63/86**。[查看全部 292 个方向和 76 次直接停止](results/replay/README.md)。
 
 [**两次都答错，换入一个空格后答对**](results/replay/SPACE.md) 在一条 SmolLM2 提示上，借用第二个 token 又回到错误答案。另用完全相同的 260 个输入 ID 做四组切分对照。

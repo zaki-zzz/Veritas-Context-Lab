@@ -143,6 +143,8 @@ def main():
     check_replay()
     from veritas.space_case import verify as check_space
     print("Space example", check_space())
+    from veritas.replay_horizon import verify as check_horizon
+    print("Pairs continuing both ways", check_horizon())
     from veritas.family_view import check_view
     check_view()
     from veritas.window_audit import verify as check_windows
