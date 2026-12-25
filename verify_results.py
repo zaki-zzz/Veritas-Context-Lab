@@ -133,6 +133,10 @@ def main():
     print("scale", check_scale()["pooled"]["shift"])
     from veritas.holdout_audit import verify as check_holdout
     print("fresh 14", check_holdout()["total"]["alerts"]["14"])
+    from veritas.family_audit import verify as check_family
+    from veritas.seed_resample import compute
+    print("matched texts", check_family()["flips_by_text"])
+    print("whole seeds", compute())
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**两路答案从哪一步开始不同？**](results/family/README.md) 复用 120 条原文，两个模型只在其中 5 条上同时发生正误翻转。所有正确答案都在 14 步内结束。赶在任意一边结束前就出现分歧的，Qwen 有 11/18，SmolLM2 有 12/24。
+
 [**20 个新种子，检验 14 步规则**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/holdout/?zh) 比较前 14 步，120 对新输入中的 18 次正误翻转全部被发现。另外 68 对正误未变也触发了警报。 [方案与数据](results/holdout/README.md)
 
 [**后文能改变前面的预测吗？**](results/scale/README.md) 替换末尾 16 个 token，120 条输入的前缀分数全部改变，其中 3 条首选改变。只用前缀估计量化参数后，两项都降到零。

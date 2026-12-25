@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "source": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "files": {
+    "model_quantized.onnx": "57987a3a24dc34ad2cb5e7e566840ccaece095e35a24ae4fc5b3086c7ddd6918",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "config.json": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee"
+  },
+  "order": 251214,
+  "cpu_threads": 5,
+  "ort": "1.32.0",
+  "numpy": "2.5.5",
+  "tokenizers": "1.0.1",
+  "cutoff": 14
+}

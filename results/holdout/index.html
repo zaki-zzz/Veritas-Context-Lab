@@ -46,6 +46,7 @@ i{display:grid;place-content:center;border-radius:3px;font:700 12px system-ui;he
 <div id="legend"></div>
 </div>
 <p id="note"></p>
+<p><span id="length"></span> <a id="family" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/family"></a></p>
 <div id="details"></div>
 <footer>
 <a id="plan" href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/7183ce8/results/holdout/PLAN.md"></a>
@@ -109,6 +110,8 @@ function language(){
   add(line,'i',symbol[k],k);
   line.append(label);
  }
+ id('length').textContent=t('Every correct answer ended by step 14. At that point a score flip must already have produced different tokens. Only 8 of 13 original flips and 11 of 18 fresh flips diverged before either answer stopped.','两组正确答案都在 14 步内结束。到这时，正误不同的两路输出必然已经分叉。赶在任意一边结束前就能发现的翻转，原组有 8/13，新组有 11/18。');
+ id('family').textContent=t('Compare SmolLM2 ↗','对比 SmolLM2 ↗');
  id('plan').textContent=t('Frozen plan ↗','实验前方案 ↗');
  id('methods').textContent=t('Method ↗','方法 ↗');
  id('data').textContent=t('Fresh pairs','新组数据');

@@ -32,18 +32,25 @@ def plan():
 
 def decode(session, tok, prompt, first):
     """Bind caches by tensor name and verify the full prefix on each step."""
-    import numpy as np
     check(len(prompt.tokens)==246 and first in FIRST, 'invalid prompt or split')
+    return decode_cached(session, tok, prompt, first, 24, 2, ENDS)
+
+
+def decode_cached(session, tok, prompt, first, layers, kv_heads, ends):
+    """Greedy decode for the two checked ONNX layouts with head size 64."""
+    import numpy as np
+    size = len(prompt.tokens)
+    check(1 < size and first in (size, size-1), "invalid prefill schedule")
     cache_keys=[i.name for i in session.get_inputs() if i.name.startswith('past_key_values.')]
     names=[o.name for o in session.get_outputs()]
-    check(len(cache_keys)==48 and len(names)==49 and 'logits' in names,'wrong graph')
-    feed={name:np.zeros((1,2,0,64),dtype='float32') for name in cache_keys}
+    check(len(cache_keys)==2*layers and len(names)==2*layers+1 and 'logits' in names,'wrong graph')
+    feed={name:np.zeros((1,kv_heads,0,64),dtype='float32') for name in cache_keys}
     seen=0
     lengths=[]
 
     def step(chunk):
         nonlocal seen
-        check(len(chunk)>0 and all(feed[k].shape==(1,2,seen,64) for k in cache_keys),
+        check(len(chunk)>0 and all(feed[k].shape==(1,kv_heads,seen,64) for k in cache_keys),
               'incomplete past cache')
         end=seen+len(chunk)
         feed['input_ids']=np.asarray(chunk,dtype='int64').reshape(1,-1)
@@ -52,7 +59,7 @@ def decode(session, tok, prompt, first):
         result=dict(zip(names,session.run(None,feed)))
         for k in cache_keys:
             tensor=result['present.'+k.split('.',1)[1]]
-            check(tensor.shape==(1,2,end,64),'wrong returned context')
+            check(tensor.shape==(1,kv_heads,end,64),'wrong returned context')
             feed[k]=tensor
         lengths.append(end)
         seen=end
@@ -67,7 +74,7 @@ def decode(session, tok, prompt, first):
     ids=[]
     for n in range(1,LIMIT+1):
         ids.append(token)
-        eos=token in ENDS
+        eos=token in ends
         text=tok.decode(ids[:-1] if eos else ids, skip_special_tokens=False)
         answer=text.split('\n',1)[0]
         newline='\n' in text
