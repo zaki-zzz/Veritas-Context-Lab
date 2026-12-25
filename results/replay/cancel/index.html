@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can shared scores cancel? · Veritas</title>
+<link rel="stylesheet" href="layout.css">
+<main>
+ <header><b>VERITAS &nbsp; / &nbsp; 19</b><nav>
+  <a id="source" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/replay/cancel">Methods</a>
+  <a id="language" href="?zh">中文</a></nav></header>
+ <h1 id="title"></h1><p id="lead"></p>
+ <div class="controls">
+  <label><span id="export"></span><select id="model">
+   <option value="qwen">Qwen2.5 · 0.5B</option>
+   <option value="smol">SmolLM2 · 360M</option>
+   <option value="fp">Qwen2.5 · FP32</option>
+  </select></label>
+  <label><span id="scale"></span><select id="arm"></select></label>
+  <label><span id="metric"></span><select id="compare"></select></label>
+ </div>
+ <section>
+  <div class="line"><h2 id="gridTitle"></h2><span id="stats"></span></div>
+  <div id="grid"></div>
+  <div class="key"><span id="same"></span><span id="swap"></span><span id="change"></span></div>
+ </section>
+ <section>
+  <div class="line"><h2 id="case"></h2><div><button id="prev">←</button> <button id="next">→</button></div></div>
+  <p id="detail" aria-live="polite"></p>
+  <div class="plot">
+   <div><div class="line" id="heads"></div><svg viewBox="0 0 360 310" id="chart" role="img"></svg></div>
+   <aside>
+    <h3 id="focus"></h3>
+    <div class="controls" id="pair"><select id="a"></select><strong>−</strong><select id="b"></select></div>
+    <table><thead id="cols"></thead><tbody id="body"></tbody></table>
+    <p id="finding"></p>
+   </aside>
+  </div>
+  <p id="explain"></p>
+ </section>
+ <section>
+  <h2 id="sweep"></h2>
+  <p id="how"></p>
+  <div id="path"></div>
+  <p id="bound"></p>
+ </section>
+ <details><summary id="all"></summary><table id="data"></table></details>
+ <footer><a id="raw" href="qwen.jsonl">JSONL</a> · <a href="summary.json" id="totals"></a> · <a id="plan" href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/195f07ce5d86f35efbdc4ad4446a2008d96ab0d8/results/replay/CANCEL-PLAN.md"></a></footer>
+ <noscript>Enable JavaScript or open summary.json · 请启用 JavaScript 或打开 summary.json</noscript>
+</main>
+<script src="data.js"></script>
+<script src="view.js"></script>
+</html>

@@ -129,6 +129,9 @@ def main():
     print("boundary", check_boundary()["q-5"]["earlier_score"])
     from veritas.seed_audit import verify as check_seeds
     print("held-out seeds", check_seeds()["total"])
+    from veritas.cancel_audit import build as cancellation
+    print("Fixed-logit reversals", {m: d["full"]["all"]["pairs"]["JS"]["prompts"]
+                                     for m, d in cancellation().items()})
     from veritas.equal_view import build as equal
     cube, grids = equal()
     print("Matched-length changes", [grids[m]['later']['changes'] for m in ('qwen','smol')],

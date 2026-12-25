@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[**Can the same eleven tokens cancel?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/cancel/?en&row=1&pair=46) On fixed outputs, dropping the shared scores changed the top digit on 4/68 Qwen and 1/68 SmolLM2 prompts. In the first Qwen example, 4 gives way to 6. [Data and controls](results/replay/cancel/README.md).
+
 [**Can a boundary matter nine digits later?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/equal/?en&mask=4) On Qwen, moving one token boundary changed schedule agreement at 28 of 612 later positions with the same text, token count and targets. Toggle AA in the [cache experiment](results/replay/equal/README.md) to see how one prediction changes.
 
 [**A nearly unchanged mean hides 26 flips**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?en&set=fresh&row=30&after=3) On a fresh grid the Qwen contrast fell from +2.551 to −0.011 percentage points. Of 492 matched positions, 14 gained a disagreement and 12 lost one. [Raw data and methods](results/replay/segment/README.md).

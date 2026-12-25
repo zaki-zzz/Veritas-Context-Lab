@@ -1,0 +1,1599 @@
+{
+  "fp": {
+    "full": {
+      "0": {
+        "codes": 2,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 2,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JR": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 2,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 2
+          },
+          "P": {
+            "gold_histogram": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 2
+          },
+          "R": {
+            "gold_histogram": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 2
+          },
+          "S": {
+            "gold_histogram": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 2
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      },
+      "50": {
+        "codes": 2,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 2,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JR": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 2,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 2
+          },
+          "P": {
+            "gold_histogram": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 2
+          },
+          "R": {
+            "gold_histogram": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 2
+          },
+          "S": {
+            "gold_histogram": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 2
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      },
+      "all": {
+        "codes": 2,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 4,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JR": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 4,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 4
+          },
+          "P": {
+            "gold_histogram": [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 4
+          },
+          "R": {
+            "gold_histogram": [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 4
+          },
+          "S": {
+            "gold_histogram": [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 4
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      }
+    },
+    "jsonl_sha256": "43e215df25510ff61887415bb59e7d8599d8360d6df9a3a291a911f19bdbe312",
+    "ordered_full_sha256": "7866725c5c8d8a00ffb98fd01fb7768773b3b633c06c3146fa35341ba728a691",
+    "sham_mismatches": 0,
+    "sham_passes": 0
+  },
+  "qwen": {
+    "full": {
+      "0": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 2,
+          "certified": 27,
+          "different_digit_scores": 27,
+          "hidden_changes": 0,
+          "max_digit_drift": 6.030591937044138,
+          "max_steps": 1
+        },
+        "max_spread": 13.69895291082589,
+        "pairs": {
+          "JR": {
+            "changed": 2,
+            "codes": 25,
+            "gained": 2,
+            "gold_rank_changed": 2,
+            "lost": 0,
+            "prompts": 25,
+            "robust": 160,
+            "robust_prompts": 25,
+            "swaps": 160,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 2,
+            "codes": 24,
+            "gained": 2,
+            "gold_rank_changed": 2,
+            "lost": 0,
+            "prompts": 24,
+            "robust": 133,
+            "robust_prompts": 24,
+            "swaps": 133,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 17,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 17,
+            "robust": 67,
+            "robust_prompts": 17,
+            "swaps": 67,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 34,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              32,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 32
+          },
+          "P": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "R": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "S": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          }
+        },
+        "varying_C": 27,
+        "varying_digit": 27,
+        "varying_shared": 27
+      },
+      "50": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 2,
+          "certified": 26,
+          "different_digit_scores": 28,
+          "hidden_changes": 0,
+          "max_digit_drift": 2.9992690925432814,
+          "max_steps": 2
+        },
+        "max_spread": 7.75454354264475,
+        "pairs": {
+          "JR": {
+            "changed": 2,
+            "codes": 24,
+            "gained": 2,
+            "gold_rank_changed": 2,
+            "lost": 0,
+            "prompts": 24,
+            "robust": 117,
+            "robust_prompts": 24,
+            "swaps": 117,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 2,
+            "codes": 24,
+            "gained": 2,
+            "gold_rank_changed": 2,
+            "lost": 0,
+            "prompts": 24,
+            "robust": 130,
+            "robust_prompts": 24,
+            "swaps": 130,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 21,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 21,
+            "robust": 63,
+            "robust_prompts": 21,
+            "swaps": 63,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 34,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              30,
+              2,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 30
+          },
+          "P": {
+            "gold_histogram": [
+              32,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 32
+          },
+          "R": {
+            "gold_histogram": [
+              32,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 32
+          },
+          "S": {
+            "gold_histogram": [
+              32,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 32
+          }
+        },
+        "varying_C": 28,
+        "varying_digit": 28,
+        "varying_shared": 28
+      },
+      "all": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 4,
+          "certified": 53,
+          "different_digit_scores": 55,
+          "hidden_changes": 0,
+          "max_digit_drift": 6.030591937044138,
+          "max_steps": 2
+        },
+        "max_spread": 13.69895291082589,
+        "pairs": {
+          "JR": {
+            "changed": 4,
+            "codes": 30,
+            "gained": 4,
+            "gold_rank_changed": 4,
+            "lost": 0,
+            "prompts": 49,
+            "robust": 277,
+            "robust_prompts": 49,
+            "swaps": 277,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 4,
+            "codes": 29,
+            "gained": 4,
+            "gold_rank_changed": 4,
+            "lost": 0,
+            "prompts": 48,
+            "robust": 263,
+            "robust_prompts": 48,
+            "swaps": 263,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 26,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 38,
+            "robust": 130,
+            "robust_prompts": 38,
+            "swaps": 130,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 68,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              62,
+              4,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 62
+          },
+          "P": {
+            "gold_histogram": [
+              66,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 66
+          },
+          "R": {
+            "gold_histogram": [
+              66,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 66
+          },
+          "S": {
+            "gold_histogram": [
+              66,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 66
+          }
+        },
+        "varying_C": 55,
+        "varying_digit": 55,
+        "varying_shared": 55
+      }
+    },
+    "jsonl_sha256": "9b769277866a795902879d168670ba6a416f1cc7931310b674c07a27251817ce",
+    "limited": {
+      "0": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 34,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0,
+          "newline_changed": 27
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 34,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "S": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      },
+      "50": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 34,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0,
+          "newline_changed": 28
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 34,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              32,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 32
+          },
+          "S": {
+            "gold_histogram": [
+              32,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 32
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      },
+      "all": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 68,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0,
+          "newline_changed": 55
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 68,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              66,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 66
+          },
+          "S": {
+            "gold_histogram": [
+              66,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 66
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      }
+    },
+    "ordered_full_sha256": "4499345e90655e2967e1e63cc4ad5db57a820669ee6774a3901e43d1db155c14",
+    "sham_mismatches": 0,
+    "sham_passes": 40
+  },
+  "smol": {
+    "full": {
+      "0": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 34,
+          "different_digit_scores": 32,
+          "hidden_changes": 0,
+          "max_digit_drift": 2.8340202568670527,
+          "max_steps": 0
+        },
+        "max_spread": 5.359091090082497,
+        "pairs": {
+          "JR": {
+            "changed": 0,
+            "codes": 30,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 30,
+            "robust": 228,
+            "robust_prompts": 30,
+            "swaps": 228,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 0,
+            "codes": 26,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 26,
+            "robust": 190,
+            "robust_prompts": 26,
+            "swaps": 190,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 29,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 29,
+            "robust": 134,
+            "robust_prompts": 29,
+            "swaps": 134,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 34,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "P": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "R": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "S": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          }
+        },
+        "varying_C": 32,
+        "varying_digit": 32,
+        "varying_shared": 32
+      },
+      "50": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 1,
+          "certified": 33,
+          "different_digit_scores": 32,
+          "hidden_changes": 0,
+          "max_digit_drift": 2.392292672947291,
+          "max_steps": 1
+        },
+        "max_spread": 3.643920964028325,
+        "pairs": {
+          "JR": {
+            "changed": 1,
+            "codes": 29,
+            "gained": 1,
+            "gold_rank_changed": 1,
+            "lost": 0,
+            "prompts": 29,
+            "robust": 237,
+            "robust_prompts": 29,
+            "swaps": 237,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 1,
+            "codes": 29,
+            "gained": 1,
+            "gold_rank_changed": 1,
+            "lost": 0,
+            "prompts": 29,
+            "robust": 208,
+            "robust_prompts": 29,
+            "swaps": 208,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 27,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 27,
+            "robust": 123,
+            "robust_prompts": 27,
+            "swaps": 123,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 34,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              33,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 33
+          },
+          "P": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "R": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "S": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          }
+        },
+        "varying_C": 32,
+        "varying_digit": 32,
+        "varying_shared": 32
+      },
+      "all": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 1,
+          "certified": 67,
+          "different_digit_scores": 64,
+          "hidden_changes": 0,
+          "max_digit_drift": 2.8340202568670527,
+          "max_steps": 1
+        },
+        "max_spread": 5.359091090082497,
+        "pairs": {
+          "JR": {
+            "changed": 1,
+            "codes": 32,
+            "gained": 1,
+            "gold_rank_changed": 1,
+            "lost": 0,
+            "prompts": 59,
+            "robust": 465,
+            "robust_prompts": 59,
+            "swaps": 465,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "changed": 1,
+            "codes": 31,
+            "gained": 1,
+            "gold_rank_changed": 1,
+            "lost": 0,
+            "prompts": 55,
+            "robust": 398,
+            "robust_prompts": 55,
+            "swaps": 398,
+            "ties": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "changed": 0,
+            "codes": 32,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 56,
+            "robust": 257,
+            "robust_prompts": 56,
+            "swaps": 257,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 68,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              67,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 67
+          },
+          "P": {
+            "gold_histogram": [
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 68
+          },
+          "R": {
+            "gold_histogram": [
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 68
+          },
+          "S": {
+            "gold_histogram": [
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 68
+          }
+        },
+        "varying_C": 64,
+        "varying_digit": 64,
+        "varying_shared": 64
+      }
+    },
+    "jsonl_sha256": "437c617efec886c0c79b734309c36d90b30ce077b52c1d1ad91afcfeeafc0054",
+    "limited": {
+      "0": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 34,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0,
+          "newline_changed": 32
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 34,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "S": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      },
+      "50": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 34,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0,
+          "newline_changed": 32
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 34,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          },
+          "S": {
+            "gold_histogram": [
+              34,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 34
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      },
+      "all": {
+        "codes": 34,
+        "exploratory": {
+          "any_change": 0,
+          "certified": 68,
+          "different_digit_scores": 0,
+          "hidden_changes": 0,
+          "max_digit_drift": 0.0,
+          "max_steps": 0,
+          "newline_changed": 64
+        },
+        "max_spread": 0.0,
+        "pairs": {
+          "JS": {
+            "changed": 0,
+            "codes": 0,
+            "gained": 0,
+            "gold_rank_changed": 0,
+            "lost": 0,
+            "prompts": 0,
+            "robust": 0,
+            "robust_prompts": 0,
+            "swaps": 0,
+            "ties": [
+              0,
+              0
+            ]
+          }
+        },
+        "prompts": 68,
+        "scores": {
+          "J": {
+            "gold_histogram": [
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 68
+          },
+          "S": {
+            "gold_histogram": [
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "top_ties": 0,
+            "wins": 68
+          }
+        },
+        "varying_C": 0,
+        "varying_digit": 0,
+        "varying_shared": 0
+      }
+    },
+    "ordered_full_sha256": "3fd296d46bde927d714db0d8e5f6ec15fd11e5749a9d34d994b82d1d111c48d0",
+    "sham_mismatches": 0,
+    "sham_passes": 40
+  }
+}
