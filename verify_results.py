@@ -92,6 +92,18 @@ def main():
     verify(ROOT / "primary")
     if (ROOT / "larger").is_dir():
         verify(ROOT / "larger")
+    from veritas.matched import design, summarize, WEIGHTS, MODEL, ORDER, LENGTH
+    matched = ROOT / "matched"
+    spec = json.loads((matched / "protocol.json").read_text())
+    original = json.loads((ROOT / "primary/protocol.json").read_text())
+    require(spec["weights"] == WEIGHTS[MODEL] and spec["model"] == MODEL
+            and spec["binary"] == original["server_sha256"] and spec["length"] == LENGTH
+            and spec["order_seed"] == ORDER and spec["cache_prompt"] is False
+            and spec["matrix"] == json.loads(json.dumps(list(design()))), "matched design")
+    rows = json.loads((matched / "observations.json").read_text())
+    summary = summarize(rows)
+    require(summary == json.loads((matched / "summary.json").read_text()), "matched count mismatch")
+    print("matched", len(rows), summary)
 
 
 if __name__ == "__main__":

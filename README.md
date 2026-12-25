@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[New · 60 fixed-input controls](https://zaki-zzz.github.io/Veritas-Context-Lab/results/matched/) · [Protocol and offline replay](results/matched/README.md)
+
 [Interactive expanded study](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Results and release data](results/README.md)
 
 [Open the 24-request pilot](https://zaki-zzz.github.io/Veritas-Context-Lab/) · [Run the benchmark](STUDY.md)
