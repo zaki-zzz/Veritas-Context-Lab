@@ -62,6 +62,17 @@ At the first shared boundary of each of these 46 prompts, Qwen had five disagree
 
 单独检查这 46 条提示的首个共同位置，Qwen 仅 B 分歧的有 5 处，仅 C 为零。在余下 346 个位置，两个数字分别为 11 和 6。提示等权差值分别为 +10.870 和 +1.426 个百分点。SmolLM2 唯一的变化出现在后续位置。这项检查在看到开发组结果后加入。
 
+## SmolLM2 on two hosts · 跨主机复跑
+
+The two [Ubuntu digest reports](ubuntu.json) match the Windows exports across **692 new paths and 8,048 choices**. Devin ran the public [collector](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/c33dc3f2e2e6f0a99b5a07d2a3239216c0acff1d) with --only smol, using the pinned libraries on Ubuntu 22.04.5, Intel Xeon, Python 3.13.18. It resumed from 183 verified records after a time limit. The Windows host used an i9-13900H and Python 3.13.7. Each block hashes 120 records in order, including rows containing only the prompt identifier. Use compact sorted-key ASCII JSON plus LF per row. These checks cover stored predictions and cache lengths. The reports omit scores, cache tensors and timing.
+
+Ubuntu 两段摘要与 Windows 导出相同，覆盖 **692 条新增轨迹和 8,048 次选择**。Devin 使用上方固定版本，首次命令超时后从已核对的 183 行继续。开发组包含 74 行只有提示摘要的记录，这些行只参与整组核对，未额外执行推理。远端返回分组摘要、数量与环境，本仓库保留 Windows 逐行记录。没有比较完整分数、缓存内容或速度。
+
+~~~
+python -m veritas.segment_host
+python -m veritas.segment_host --raw RAW/smol
+~~~
+
 ## Interpretation and reproduction · 解读与复算
 
 The comparison holds visible text and the next target ID fixed within each export. A different ID history can change token count, positions and cache contents together. The ranges show sensitivity to omitting entire seeds. They are not confidence intervals. Agreement can include the same wrong choice. No free-generation accuracy is inferred here.

@@ -31,6 +31,21 @@ def run_case(row, raw):
 
 
 class Segment(unittest.TestCase):
+    def test_ubuntu_checks_include_identity_only_rows_and_predictions(self):
+        from veritas.segment_host import check_records, verify
+        from veritas.segment_audit import ROOT, lines, read
+        self.assertEqual(verify(), 8048)
+        report = read(ROOT/'ubuntu.json')['development']
+        rows = lines(ROOT/'development'/'smol.jsonl')
+        for field in ('sha', 'choices'):
+            bad = deepcopy(rows)
+            if field == 'sha':
+                next(r for r in bad if len(r) == 1)['sha'] = '0'*64
+            else:
+                next(r for r in bad if len(r) > 1)['separate']['split']['choices'][2] += 1
+            with self.assertRaisesRegex(ValueError, 'digest mismatch'):
+                check_records(bad, report)
+
     def test_same_visible_boundary_different_indices(self):
         row, raw = sample()
         raw['qwen']['space']['split']['choices'][2] = 49

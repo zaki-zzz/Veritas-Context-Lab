@@ -1,0 +1,26 @@
+{
+  "commit": "c33dc3f2e2e6f0a99b5a07d2a3239216c0acff1d",
+  "source": "Devin reported digests and counts from its Ubuntu collector run",
+  "export": "smol",
+  "system": "Ubuntu 22.04.5",
+  "cpu": "Intel Xeon Processor",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "ort": "1.32.0",
+  "tokenizers": "1.0.1",
+  "resumed_after": 183,
+  "development": {
+    "raw_sha": "6d9e298318c91062d6f96c47fbedf2c750ade048d370e2cd4b3bde2d23370892",
+    "paths": 92,
+    "choices": 1096,
+    "rows": 120,
+    "sha_only": 74
+  },
+  "fresh": {
+    "raw_sha": "b59a7c101a08f7a0c19e4472df889a4b3fde8bc21fab0d8397bd786b3ce81ec0",
+    "paths": 600,
+    "choices": 6952,
+    "rows": 120,
+    "sha_only": 0
+  }
+}
