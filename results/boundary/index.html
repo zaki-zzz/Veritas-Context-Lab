@@ -63,6 +63,7 @@ footer{border-top:1px solid #b4bcb0;padding-top:16px;display:flex;gap:20px;flex-
 <p id="readout"></p>
 </div></div>
 <aside id="note"></aside>
+<p id="held"></p><a id="folds" href="folds.json"></a>
 <footer><a id="methods" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/boundary"></a><a id="records" href="../prefill/pairs.json"></a><a id="audit" href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/veritas/boundary_audit.py"></a></footer>
 <noscript>Enable JavaScript for the simulation. 打开 JavaScript 以使用交互图。</noscript>
 </main>
@@ -115,6 +116,8 @@ function language(){
  for(const w of [0,8,10,12])el('width').add(new Option(w?t('Width ','答案长度 ')+w:t('All answer widths','全部答案长度'),w));
  el('width').value=old;
  el('note').textContent=t('Across all widths at step 1, 12 of 13 scoring changes went undetected. In 11 of those 12 pairs both outputs began with a single space. This replay uses the recorded token sequences from one quantized CPU run. A flip means only one answer matched the target exactly.','全部样本只比较第一步时，13 次正误翻转漏掉了 12 次，其中 11 对都以一个空格开头。这里回放的是一次量化模型 CPU 实验。翻转指一边精确命中，另一边没有。');
+ el('held').textContent=t('Would 14 steps work on another seed? Training on 19 seeds and testing on the last, repeated 20 ways, caught 12 of 13 flips and raised 61 other alerts. With seed 1018 held out, the training data suggested stopping at 12. Its last flip surfaced at step 14.','第 14 步这个阈值能推广吗？每次用 19 个随机种子选择步数，留 1 个测试，轮换 20 次。共发现 13 次翻转中的 12 次，另有 61 次警报没有伴随正误变化。留出种子 1018 时，训练数据给出的阈值为 12 步，漏掉了一次到第 14 步才出现的分叉。');
+ el('folds').textContent=t('See all 20 test folds ↗','查看 20 轮结果 ↗');
  el('methods').textContent=t('Methods and controls ↗','实验方法与对照 ↗');
  el('records').textContent=t('Paired observations','逐对记录');
  el('audit').textContent=t('Recompute the counts ↗','复算代码 ↗');

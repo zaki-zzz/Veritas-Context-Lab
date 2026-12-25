@@ -84,4 +84,12 @@ For new inference, follow [the prior environment instructions](../budget/README.
 python -m veritas.boundary_probe --model MODEL --mode q-5 --out local.jsonl --limit 1
 ~~~
 
+## How far ahead should a check look? / 比较多少步才够？
+
+The slider shows that 14 steps cover every observed flip. To test how that choice depends on the sample, hold out all six prompts from one seed. On the other 19 seeds choose the shortest window that catches every training flip. Repeat once per seed. This retrospective test catches **12 of 13** flips, with **61** additional alerts among 107 pairs whose scores agree. Seed 1018 is the exception. Its 12-digit target at position 50 diverged at step 14, two steps beyond that fold's cutoff. An alert detects different generated IDs, which can still give the same score.
+
+回放全部数据时，第 14 步能覆盖所有翻转。把同一种子的六条提示整组留出，在另外 19 个种子上挑出覆盖全部训练翻转的最短窗口，轮换 20 次。这个回顾性测试发现 **13 次中的 12 次**，还标记了正误相同的 107 对中的 **61 对**。例外是种子 1018，答案长度 12、位置 50。两条输出到第 14 步才不同，比这轮训练选出的窗口晚了两步。
+
+[All folds and six subgroups / 各轮及六个子组](folds.json) · [Recompute / 复算](../../veritas/seed_audit.py)
+
 AI assisted with design, development, execution, verification and writing. 实验设计、开发、运行、核对和写作使用了 AI 辅助。

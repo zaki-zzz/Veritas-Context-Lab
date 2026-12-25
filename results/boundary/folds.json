@@ -1,0 +1,197 @@
+{
+  "total": {
+    "pairs": 120,
+    "caught": 12,
+    "missed": 1,
+    "other_alerts": 61
+  },
+  "by_seed": {
+    "1001": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 4
+    },
+    "1002": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 3
+    },
+    "1003": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 3
+    },
+    "1004": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 0,
+      "other_alerts": 3
+    },
+    "1005": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 0,
+      "other_alerts": 2
+    },
+    "1006": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 3
+    },
+    "1007": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 1
+    },
+    "1008": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 0,
+      "other_alerts": 4
+    },
+    "1009": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 4
+    },
+    "1010": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 4
+    },
+    "1011": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 2,
+      "missed": 0,
+      "other_alerts": 3
+    },
+    "1012": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 0,
+      "other_alerts": 4
+    },
+    "1013": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 0,
+      "other_alerts": 4
+    },
+    "1014": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 0,
+      "other_alerts": 2
+    },
+    "1015": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 0,
+      "other_alerts": 4
+    },
+    "1016": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 2
+    },
+    "1017": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 0,
+      "other_alerts": 5
+    },
+    "1018": {
+      "cutoff": 12,
+      "pairs": 6,
+      "caught": 0,
+      "missed": 1,
+      "other_alerts": 3
+    },
+    "1019": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 2
+    },
+    "1020": {
+      "cutoff": 14,
+      "pairs": 6,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 1
+    }
+  },
+  "by_cell": {
+    "8/0": {
+      "pairs": 20,
+      "caught": 3,
+      "missed": 0,
+      "other_alerts": 8
+    },
+    "8/50": {
+      "pairs": 20,
+      "caught": 1,
+      "missed": 0,
+      "other_alerts": 13
+    },
+    "10/0": {
+      "pairs": 20,
+      "caught": 2,
+      "missed": 0,
+      "other_alerts": 11
+    },
+    "10/50": {
+      "pairs": 20,
+      "caught": 2,
+      "missed": 0,
+      "other_alerts": 11
+    },
+    "12/0": {
+      "pairs": 20,
+      "caught": 2,
+      "missed": 0,
+      "other_alerts": 9
+    },
+    "12/50": {
+      "pairs": 20,
+      "caught": 2,
+      "missed": 1,
+      "other_alerts": 9
+    }
+  },
+  "misses": [
+    {
+      "seed": 1018,
+      "width": 12,
+      "position": 50,
+      "step": 14,
+      "cutoff": 12
+    }
+  ]
+}

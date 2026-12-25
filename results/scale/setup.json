@@ -1,0 +1,8 @@
+{
+  "ort": "1.32.0",
+  "numpy": "2.5.5",
+  "tokenizers": "1.0.1",
+  "threads": 5,
+  "model": "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100",
+  "graph": "7c86b27f5f49baf66c44c1485ba1769c12dc87bff3d4f65e43350ab0e084746d"
+}

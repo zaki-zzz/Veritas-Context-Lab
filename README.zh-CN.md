@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**后文能改变前面的预测吗？**](results/scale/README.md) 替换末尾 16 个 token，120 条输入的前缀分数全部改变，其中 3 条首选改变。只用前缀估计量化参数后，两项都降到零。
+
 [**答案从第几步开始不同？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/boundary/?zh) 只看首个 token 漏掉了 13 次正误翻转中的 12 次。拖动滑块，查看多比较几步会增加多少警报。[数据与实验方法](results/boundary/README.md)
 
 把同一串 246 个输入 token 一次送完，或者先送 245 个，再用缓存补最后一个，模型还会给出同一答案吗？

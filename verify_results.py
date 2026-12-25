@@ -127,6 +127,10 @@ def main():
     print("prefill", check_prefill()["total"])
     from veritas.boundary_audit import verify as check_boundary
     print("boundary", check_boundary()["q-5"]["earlier_score"])
+    from veritas.seed_audit import verify as check_seeds
+    print("held-out seeds", check_seeds()["total"])
+    from veritas.scale_audit import verify as check_scale
+    print("scale", check_scale()["pooled"]["shift"])
 
 
 if __name__ == "__main__":
