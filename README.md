@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[**Can a boundary matter nine digits later?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/equal/?en&mask=4) On Qwen, moving one token boundary changed schedule agreement at 28 of 612 later positions with the same text, token count and targets. Toggle AA in the [cache experiment](results/replay/equal/README.md) to see how one prediction changes.
+
 [**A nearly unchanged mean hides 26 flips**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?en&set=fresh&row=30&after=3) On a fresh grid the Qwen contrast fell from +2.551 to −0.011 percentage points. Of 492 matched positions, 14 gained a disagreement and 12 lost one. [Raw data and methods](results/replay/segment/README.md).
 
 [**Does one space change the next choice?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/) Supplying a leading space raised disagreement between full and split prefill from 3.801% to 4.751% on Qwen. On SmolLM2 the entire change came from [prompt 90](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?row=90). [960 conditional paths and the analysis](results/replay/format/README.md).

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'">
+<title>One boundary · 一处分词边界 | Veritas</title>
+<link rel="stylesheet" href="layout.css">
+<script src="data.js" defer></script>
+<script src="view.js" defer></script>
+</head>
+<body>
+<main>
+<header><b>VERITAS / 18</b><button id="lang">简体中文</button></header>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<nav><a href="#grid" id="gridLink"></a> <a href="#rows" id="rowsLink"></a> <a href="README.md" id="notesLink"></a></nav>
+<section id="grid">
+<div class="line"><h2 id="mixTitle"></h2><small>Qwen2.5 · 0.5B</small></div>
+<p id="mixAbout"></p>
+<div class="cols">
+<div>
+<div class="line"><b id="pastTitle"></b><span id="number"></span></div>
+<div id="switches"></div>
+<div class="line"><button id="left"></button><button id="right"></button><button id="example"></button></div>
+<p id="history"></p>
+<div id="pair" aria-live="polite"></div>
+</div>
+<div>
+<h3 id="edgeTitle"></h3>
+<div id="edges"></div>
+<small id="edgeAbout"></small>
+</div>
+</div>
+<details><summary id="scoreTitle"></summary>
+<p id="scoreAbout"></p>
+<div id="score"></div>
+</details>
+</section>
+<section id="rows">
+<h2 id="measureTitle"></h2>
+<div class="line"><label><span id="modelTitle"></span> <select id="model"><option value="qwen">Qwen2.5 · 0.5B</option><option value="smol">SmolLM2 · 360M</option></select></label>
+<label><span id="rowTitle"></span> <select id="row"></select></label></div>
+<p id="total"></p>
+<div class="tiles" id="steps"></div>
+<small id="tileNote"></small>
+<p id="boundary"></p>
+<div id="readings"></div>
+<p id="target"></p>
+<div id="mini"></div>
+<div class="line"><button id="next"></button><a id="perma"></a></div>
+</section>
+<footer id="footer"></footer>
+</main></body></html>

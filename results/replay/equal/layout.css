@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f0f3f5;color:#142634;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1050px;padding:26px;margin:auto}
+header,.line,nav{display:flex;gap:9px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header b{letter-spacing:.14em;font:700 .9rem monospace}
+h1{font-size:clamp(1.65rem,4vw,2.75rem);letter-spacing:-.025em;line-height:1.1;margin:22px 0 14px}
+h2{font-size:1.32rem;margin:0 0 8px}h3,p{margin:7px 0 16px}a{color:#005c81}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #b9c6cf;border-radius:6px;padding:6px 10px;background:#fff}
+button:hover,select:hover{border-color:#0b5972}
+nav{justify-content:flex-start;gap:18px}small,footer{color:#4a6273}footer{font-size:.9rem}
+section{border:1px solid #cfdae1;background:white;border-radius:13px;padding:22px;margin:18px 0}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:36px}
+#switches{display:grid;grid-template-columns:1.45fr repeat(8,1fr);gap:4px;margin:12px 0}
+#switches button{background:#dcf0ff;border:0;color:#124f75;font:bold 1.05rem monospace;padding:11px 0;min-width:0}
+#switches button[aria-pressed=true]{background:#ffdfbd;color:#893508}
+#switches span{display:block;margin-bottom:10px;font-size:.95rem}
+#edges{display:grid;gap:3px}#edges>div{display:grid;align-items:center;gap:8px;grid-template-columns:64px 1fr 36px;font:.9rem monospace}
+meter{width:100%;height:20px}meter::-webkit-meter-optimum-value{background:#147196}
+#pair,.panel{padding:14px;background:#f0f6fa;border-radius:8px;font-variant-numeric:tabular-nums}
+#pair .big{font-size:1.25em;font-weight:bold}#history,code{font:1rem/1.6 monospace;overflow-wrap:anywhere}
+details{border-top:1px solid #d2dbe1;padding-top:14px;margin-top:18px}summary{font-weight:650;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:10px 0}
+.tiles button{font-family:monospace;font-size:1rem;padding:10px 0;background:#f0f4f6;border:1px solid transparent}
+.tiles button:first-child{border-right:3px solid #97a8b5}
+.tiles button.flip{background:#fbe3c8;color:#783100}
+.tiles button[aria-pressed=true]{outline:2px solid #13384c}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}
+th,td{border-bottom:1px solid #d9e4eb;padding:7px;text-align:left}th{background:#edf3f7}
+#mini{margin:12px 0}#mini p{font-size:.9rem}
+#row{font:1rem monospace}#total strong{color:#095f84}
+@media(max-width:780px){.cols{grid-template-columns:1fr;gap:20px}main{padding:14px}section{padding:14px}td,th{font-size:.83rem;padding:5px 3px}.tiles{gap:3px}button{font-size:.9rem}#switches{gap:2px}#row{font-size:.88rem}#number{font-size:.88rem}}
+@media(max-width:430px){main{padding:10px}section{padding:10px}nav{gap:10px;font-size:.88rem}th,td{font-size:.73rem}#row{max-width:230px}#history{font-size:.88rem}}

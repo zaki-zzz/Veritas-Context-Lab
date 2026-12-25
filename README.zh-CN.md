@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**只移动一处分词边界，九位数字后还会有影响吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/equal/?zh&mask=4) 在 Qwen 上保持文字、token 数和目标相同，612 个后续位置中有 28 处改变了两种读入方式的一致性。点击 AA 切换缓存来源，查看一条具体预测。[实验设计与数据](results/replay/equal/README.md)。
+
 [**平均值几乎没变，26 个位置却变了**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=fresh&row=30&after=3) 换一批提示，Qwen 的同文换码差值从 +2.551 变为 −0.011 个百分点。在 492 个共同位置中，14 处新增分歧，12 处消失。[原始数据与方法](results/replay/segment/README.md)。
 
 [**答案前加个空格有影响吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh) 给定正确前缀，Qwen 整段与分段输入的下一步分歧率从 3.801% 升至 4.751%。SmolLM2 的全部变化来自[第 90 条提示](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh&row=90)。[960 条条件预测轨迹与复算方法](results/replay/format/README.md)。

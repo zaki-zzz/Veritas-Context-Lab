@@ -129,6 +129,10 @@ def main():
     print("boundary", check_boundary()["q-5"]["earlier_score"])
     from veritas.seed_audit import verify as check_seeds
     print("held-out seeds", check_seeds()["total"])
+    from veritas.equal_view import build as equal
+    cube, grids = equal()
+    print("Matched-length changes", [grids[m]['later']['changes'] for m in ('qwen','smol')],
+          "exploratory cube disagreements", cube['disagree'])
     from veritas.scale_audit import verify as check_scale
     print("scale", check_scale()["pooled"]["shift"])
     from veritas.holdout_audit import verify as check_holdout

@@ -1,0 +1,16 @@
+{
+  "source": "Digest reported by Devin after a clean run of the public collector with --only smol",
+  "commit": "62c85afaa3fc79027a726d2e5598f2c34cf171a1",
+  "export": "smol",
+  "system": "Ubuntu 22.04.5 LTS",
+  "cpu": "Intel Xeon Processor",
+  "logical_cpus": 2,
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "ort": "1.32.0",
+  "tokenizers": "1.0.1",
+  "rows": 68,
+  "paths": 272,
+  "choices": 3536,
+  "raw_sha": "c73ea8e8f80b0c9c0db3b17889b353049ae66fdb34e255b2713287679a77601f"
+}

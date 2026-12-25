@@ -1,0 +1,84 @@
+{
+  "states": 512,
+  "disagree": 201,
+  "edges": [
+    {
+      "bit": 0,
+      "changed": 119,
+      "gained": 76,
+      "lost": 43,
+      "full_id": 122,
+      "split_id": 53
+    },
+    {
+      "bit": 1,
+      "changed": 101,
+      "gained": 51,
+      "lost": 50,
+      "full_id": 74,
+      "split_id": 57
+    },
+    {
+      "bit": 2,
+      "changed": 77,
+      "gained": 42,
+      "lost": 35,
+      "full_id": 58,
+      "split_id": 53
+    },
+    {
+      "bit": 3,
+      "changed": 99,
+      "gained": 42,
+      "lost": 57,
+      "full_id": 72,
+      "split_id": 67
+    },
+    {
+      "bit": 4,
+      "changed": 95,
+      "gained": 50,
+      "lost": 45,
+      "full_id": 68,
+      "split_id": 57
+    },
+    {
+      "bit": 5,
+      "changed": 105,
+      "gained": 59,
+      "lost": 46,
+      "full_id": 66,
+      "split_id": 55
+    },
+    {
+      "bit": 6,
+      "changed": 101,
+      "gained": 43,
+      "lost": 58,
+      "full_id": 68,
+      "split_id": 77
+    },
+    {
+      "bit": 7,
+      "changed": 145,
+      "gained": 102,
+      "lost": 43,
+      "full_id": 96,
+      "split_id": 169
+    },
+    {
+      "bit": 8,
+      "changed": 93,
+      "gained": 48,
+      "lost": 45,
+      "full_id": 68,
+      "split_id": 61
+    }
+  ],
+  "choices": {
+    "21/21": 205,
+    "21/198": 131,
+    "198/21": 70,
+    "198/198": 106
+  }
+}
