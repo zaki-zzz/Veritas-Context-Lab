@@ -36,7 +36,7 @@ def decode(session, tok, prompt, first):
     return decode_cached(session, tok, prompt, first, 24, 2, ENDS)
 
 
-def decode_cached(session, tok, prompt, first, layers, kv_heads, ends):
+def decode_cached(session, tok, prompt, first, layers, kv_heads, ends, *, forced_path=(), once=False):
     """Greedy decode for the two checked ONNX layouts with head size 64."""
     import numpy as np
     size = len(prompt.tokens)
@@ -72,7 +72,13 @@ def decode_cached(session, tok, prompt, first, layers, kv_heads, ends):
         token=step(prompt.tokens[first:])
     check(seen==len(prompt.tokens),'incomplete prefill')
     ids=[]
+    overrides=[]
     for n in range(1,LIMIT+1):
+        if forced_path and not (once and overrides):
+            check(n <= len(forced_path), 'reference exhausted without stopping')
+            if token != forced_path[n-1]:
+                overrides.append([n, token])
+                token = forced_path[n-1]
         ids.append(token)
         eos=token in ends
         text=tok.decode(ids[:-1] if eos else ids, skip_special_tokens=False)
@@ -81,7 +87,8 @@ def decode_cached(session, tok, prompt, first, layers, kv_heads, ends):
         if eos or newline or n==LIMIT:
             return dict(token_ids=ids, decoded=text, predicted=n, newline=newline,
                         budget=n==LIMIT, eos=eos, exact=answer.strip()==prompt.expected,
-                        cache_lengths=lengths)
+                        cache_lengths=lengths,
+                        **({"overrides": overrides} if forced_path else {}))
         token=step([token])
     raise AssertionError('unreachable')
 
