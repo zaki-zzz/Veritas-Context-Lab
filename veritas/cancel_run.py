@@ -57,10 +57,11 @@ def score(x, ids):
                 shared=digest(x[:11]), digit=digest(x[11]), all=digest(x))
 
 
-def collect(name, qwen, smol, output):
+def collect(name, qwen, smol, output, extend_fp=False):
     import numpy as np
     import onnxruntime as ort
     import tokenizers
+    check(not extend_fp or name=="fp", "extension requires --name fp")
     m = "qwen" if name=="fp" else name
     root = smol if m=="smol" else qwen
     toks, plan = prepare(qwen,smol,m)
@@ -83,7 +84,7 @@ def collect(name, qwen, smol, output):
         if (output/"STOP").exists():
             return
         special = index in (1,2,67,68)
-        if name=="fp" and not special:
+        if name=="fp" and special == extend_fp:
             continue
         answers = [encode_arm(tok,row["expected"][:-1]+str(i),"L") for i in range(10)]
         common = row[m]["L"][:11]
@@ -122,4 +123,5 @@ if __name__=="__main__":
     for key in ("qwen","smol","output"):
         parser.add_argument("--"+key,type=Path,required=True)
     parser.add_argument("--name",choices=("qwen","smol","fp"),required=True)
+    parser.add_argument("--extend-fp", action="store_true", help="FP32 follow-up only, prompts 3 through 66")
     collect(**vars(parser.parse_args()))
