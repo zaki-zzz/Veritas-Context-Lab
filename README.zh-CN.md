@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**两台 CPU 的输出一致吗？**](results/family/LINUX.md) Windows 和 Ubuntu 上 240 条 SmolLM2 输出共 2,738 个生成 ID，按输入和切分方案排序后，完整序列的摘要一致。[复核自己的结果](veritas/host_tokens.py)
+
 [**两路答案从哪一步开始不同？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/?zh) [方法与数据](results/family/README.md) 复用 120 条原文，两个模型只在其中 5 条上同时发生正误翻转。所有正确答案都在 14 步内结束。赶在任意一边结束前就出现分歧的，Qwen 有 11/18，SmolLM2 有 12/24。
 
 [**20 个新种子，检验 14 步规则**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/holdout/?zh) 比较前 14 步，120 对新输入中的 18 次正误翻转全部被发现。另外 68 对正误未变也触发了警报。 [方案与数据](results/holdout/README.md)

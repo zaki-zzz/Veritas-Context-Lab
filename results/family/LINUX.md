@@ -2,6 +2,33 @@
 
 [Input protocol and outputs](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/4f13c37014e023bcd7cd7df96ce1b1e7903bae89/results/family) · [Comparator / 比对程序](../../veritas/host_compare.py)
 
+## Full generated IDs · 完整生成序列
+
+**2,738 IDs across 240 outputs.** The Windows and Ubuntu runs produced the same digest over all 240 ordered records. This second comparison includes the tokens after divergence. We read the original saved cases on each machine. No additional generations were needed. The Linux digest was computed by Devin in the earlier Ubuntu workspace. The [published ID list](ids.json) was built from the Windows files. This checks generated IDs only. The runs did not record full logits or cache tensors.
+
+**240 条输出，合计 2,738 个 ID。** 两台机器从各自留存的原始记录独立计算，完整序列摘要一致，包括首次分歧之后的部分。Devin 在原 Ubuntu 工作区核对，公开 ID 来自 Windows。复核沿用上次生成结果，未增加推理次数。此次比对范围为生成 ID，全量分数和缓存张量没有保存。
+
+Each record contains the input ID digest, first chunk length and generated IDs including any stop. Sort the records lexicographically, serialize with Python JSON compact separators and hash the ASCII bytes without a trailing newline. 每条记录依次包含输入 ID 摘要、首段长度与含停止步的输出 ID。按上述顺序排序，用紧凑 JSON 序列化，载荷末尾无换行。
+
+~~~python
+rows = sorted([[r["sha"], r["first"], r["token_ids"]] for r in cases])
+payload = json.dumps(rows, separators=(",", ":")).encode("ascii")
+print(hashlib.sha256(payload).hexdigest())
+~~~
+
+~~~text
+ff1065fddd0109bcc5ff023d7d12cd8f61ea55116679512842328d0eb387065a
+~~~
+
+Run the first command for the published reference or the second with all 240 raw case files from your run. It reports the first differing ID position in each mismatched output, starting at one. 第一条复算公开数据。第二条读取本地 240 个原始文件，报告每条不同输出首个分歧位置，从一开始计数。
+
+~~~sh
+python -m veritas.host_tokens
+python -m veritas.host_tokens PATH_TO_RAW_CASES
+~~~
+
+## Earlier comparison of summary fields · 首次导出字段对照
+
 A second CPU environment regenerated all 240 responses. **120 of 120 exported rows agreed** after matching by input ID digest. That includes every correctness label, stopping flag, generated length, common prefix length and first differing step. These summaries cannot establish token-for-token identity after divergence.
 
 |Environment / 环境|Windows|Ubuntu 22.04.5|

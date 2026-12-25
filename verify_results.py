@@ -137,6 +137,8 @@ def main():
     from veritas.seed_resample import compute
     print("matched texts", check_family()["flips_by_text"])
     print("whole seeds", compute())
+    from veritas.host_tokens import reference as control_ids
+    print("SmolLM2 generated IDs", sum(map(len, control_ids().values())))
     from veritas.family_view import check_view
     check_view()
     from veritas.window_audit import verify as check_windows
