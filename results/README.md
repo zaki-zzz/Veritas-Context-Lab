@@ -1,7 +1,5 @@
 # At the edge of a context slot
 
-[One token, two directions](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/) · [双向重放](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/?zh) · [1,064 generations / 数据与复算](replay/README.md)
-
 [Fixed-length follow-up · answer tokenization](width/README.md) · [120 interactive pairs](https://zaki-zzz.github.io/Veritas-Context-Lab/results/width/)
 
 [Interactive results](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Study protocol](../STUDY.md) · [Separate pilot](../PILOT.md)
