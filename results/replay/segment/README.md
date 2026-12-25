@@ -4,6 +4,33 @@
 
 [Inspect each prediction](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?en&set=development&row=1) · [对照每次预测](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=development&row=1)
 
+## Fresh prompts · 独立新样本
+
+**The Qwen increase did not repeat.** Going from C to B shifted the mean by +2.551 percentage points in development and −0.011 on fresh prompts. On [fresh prompt 30](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?en&set=fresh&row=30&after=3), each encoding yielded one disagreement in five positions. C disagreed after three characters and B after nine. Both rates are 20%.
+
+**Qwen 在旧样本上的升幅没有复现。** 从 C 改为 B，提示等权差值在开发组为 +2.551 个百分点，在新组为 −0.011 个百分点。以[新组第 30 条](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=fresh&row=30&after=3)为例，五个位置里两种编码都只出现一次分歧。C 在给到第三个字符后发生，B 在[第九个字符后](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=fresh&row=30&after=9)发生。两个分歧率都是 20%。
+
+The 120 new prompts use 20 fresh seeds. Sixty letter starts from 18 seeds have distinct B and C sequences on both exports, yielding 492 shared positions. All 60 digit starts reused B for C. Across both exports we ran 1,200 fresh paths with 13,760 choices from empty caches. Together with the development extension this adds 1,384 paths and 15,936 choices. The earlier 960 paths are reused, excluded from these totals.
+
+120 条新提示来自 20 个新种子。其中 60 条以字母开头，覆盖 18 个种子，两模型中 B 与 C 编码均不同，共 492 个对齐位置。另 60 条数字开头，C 直接复用 B。新组共 1,200 条空缓存轨迹、13,760 次选择。加上开发组补测，本轮共新增 1,384 条轨迹、15,936 次选择。之前复用的 960 条未重复计算。
+
+|Export 导出|A|B|C|B − C (pp 百分点)|Leave one seed out 逐种子剔除|
+|---|---:|---:|---:|---:|---:|
+|Qwen2.5 0.5B|4.749%|4.358%|4.369%|−0.011|−0.458 to +0.420|
+|SmolLM2 360M|0.208%|0.661%|0.185%|+0.476|+0.246 to +0.529|
+
+Qwen had 14 B-only disagreements, 12 C-only, eight in both and 458 in neither. The 26 changes span 20 prompts. The rate rose on nine, fell on eight and tied on 43. Pooling positions would give **+2/492**, reversing the sign of the prompt-weighted contrast. On SmolLM2 the increase came from just [two](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?en&set=fresh&m=smol&row=71&after=9) [positions](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?en&set=fresh&m=smol&row=115&after=5) in different seeds. One more position disagreed in both.
+
+Qwen 仅 B 有分歧 14 处，仅 C 有 12 处，两种都有 8 处，两种都无 458 处。26 处变化分布在 20 条提示中，按提示统计有 9 条上升、8 条下降、43 条持平。合并所有位置会得到 **+2/492**，与预定提示等权结果符号相反。SmolLM2 的上升只来自不同种子的[两条](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=fresh&m=smol&row=71&after=9)[记录](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=fresh&m=smol&row=115&after=5)，另有 1 处两种编码都有分歧。
+
+On all 120 new prompts, the original B minus A contrast was −0.023 pp for Qwen and +0.015 pp for SmolLM2. Both omission ranges cross zero. In a supplementary check, the Qwen B minus C difference was −3.333 pp at the earliest shared boundary and +0.490 pp at subsequent positions.
+
+在全部 120 条新提示上，原来加空格与不加空格的比较 B 减 A 为 Qwen −0.023、SmolLM2 +0.015 个百分点，逐种子剔除范围均跨零。补充分析中，Qwen 的 B 减 C 在首个共同位置为 −3.333 个百分点，后续为 +0.490 个百分点。
+
+[Inputs / 输入](fresh/inputs.jsonl) · [Qwen](fresh/qwen.jsonl) · [SmolLM2](fresh/smol.jsonl) · [Positions / 逐位置](fresh/positions.jsonl) · [All contrasts / 全部比较](fresh/summary.json)
+
+## A development example · 旧样本示例
+
 In [prompt 40](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?en&row=40), Qwen can receive the prefix ` C` as a single token or as a space followed by C. With the joint token, processing the prompt in one pass and reading the last prompt token separately gave **different** next choices after C. With the two tokens, the schedules **agreed** there. After C9, they disagreed under both encodings.
 
 以[第 40 条](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh&row=40)为例。Qwen 可以把「空格加 C」当成一个 token，也可以先给空格再给 C。合在一起时，整段读入提示与单独读入提示末 token，在 C 之后给出了不同的下一步预测。拆开时，两种读入方式在这里一致。给到 C9 后，两种编码下都出现了分歧。
@@ -31,7 +58,7 @@ On Qwen the rate rose on 13 prompts, fell on five and stayed the same on 28, goi
 
 ## Exploratory split · 补充分析
 
-At the first shared boundary of each of these 46 prompts, Qwen had five disagreements unique to B and none unique to C. Across the remaining 346 positions, it had eleven unique to B and six unique to C. The corresponding prompt-weighted differences are +10.870 and +1.426 percentage points. SmolLM2 had no first-boundary change. Its sole change came later. This split was added after inspecting the development results. [Rebuild it](../../../veritas/segment_view.py) with python -m veritas.segment_view --development-only.
+At the first shared boundary of each of these 46 prompts, Qwen had five disagreements unique to B and none unique to C. Across the remaining 346 positions, it had eleven unique to B and six unique to C. The corresponding prompt-weighted differences are +10.870 and +1.426 percentage points. SmolLM2 had no first-boundary change. Its sole change came later. This split was added after inspecting the development results. [Rebuild it](../../../veritas/segment_view.py) with python -m veritas.segment_view.
 
 单独检查这 46 条提示的首个共同位置，Qwen 仅 B 分歧的有 5 处，仅 C 为零。在余下 346 个位置，两个数字分别为 11 和 6。提示等权差值分别为 +10.870 和 +1.426 个百分点。SmolLM2 唯一的变化出现在后续位置。这项检查在看到开发组结果后加入。
 
@@ -46,9 +73,10 @@ Run the first command from the repository root with standard Python. To reproduc
 第一条在仓库根目录离线运行。重新推理时在单独的工作副本里放好固定版本文件，使用空的 RAW 目录。采集会继续运行新样本，重启同一命令可复用完成的记录。离线核验检查边界和相同前缀下的选择一致性，独立确认模型输出需重新推理。
 
 ~~~
-python -m veritas.segment_audit --cohort development
+python -m veritas.segment_audit
 python -m veritas.segment_run --qwen QWEN --smol SMOL --out RAW
-python -m veritas.segment_audit --source RAW --qwen QWEN --smol SMOL --cohort development
+python -m veritas.segment_audit --source RAW --qwen QWEN --smol SMOL
+python -m veritas.segment_view --write
 ~~~
 
 AI assisted with design, code, execution, analysis and writing. 设计、代码、执行、分析与写作使用了 AI 辅助。

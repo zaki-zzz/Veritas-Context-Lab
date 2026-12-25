@@ -78,10 +78,9 @@ def build(cohorts, write=False):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--development-only', action='store_true')
     cli.add_argument('--write', action='store_true')
     opt = cli.parse_args()
-    report = build(['development'] if opt.development_only else COHORTS, opt.write)
+    report = build(COHORTS, opt.write)
     for name, result in report.items():
         for model, part in result['exploratory'].items():
             print(name, model, part['changed_choice'])

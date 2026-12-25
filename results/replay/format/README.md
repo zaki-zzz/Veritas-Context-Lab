@@ -1,5 +1,7 @@
 # What changes with one leading space? · 答案前加一个空格，会改变什么？
 
+[Fresh replication · 新样本复测](../segment/README.md) · On 120 new prompts the original Qwen difference fell from +0.950 to −0.023 percentage points. 新样本中 Qwen 的原始差值从 +0.950 变为 −0.023 个百分点。
+
 [Explore the 120 prompts](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/) · [中文交互图](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh) · [Plan before inference / 推理前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/12034e4dd079c5cc4adc2e97f6fc3bd72b724849/results/replay/FORMAT-PLAN.md)
 
 **Qwen's mean disagreement rose by 0.950 percentage points**, with a positive change after omitting any one seed. [Prompt 2](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?row=2) gained disagreements after two and eleven characters. On SmolLM2 a single disagreement disappeared on [prompt 90](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?row=90), after its first character. Removing seed 2003 leaves no change.

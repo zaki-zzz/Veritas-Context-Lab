@@ -55,6 +55,9 @@ function render(){
   $("delta").textContent=t("B minus C is ","B 减 C 为 ")+signed(main.difference)+
     t(" percentage points. Leaving out one seed at a time gives "," 个百分点。每次去掉一个完整种子，结果从 ")+
     signed(main.low)+t(" to "," 到 ")+signed(main.high)+t(" pp. The longest bar sets the scale."," 个百分点。图中最长的条形占满横轴。");
+  const gain=main.cells.left_only, loss=main.cells.right_only;
+  $("delta").textContent+=t(" From C to B, "+gain+" positions gained a disagreement and "+loss+" lost one.",
+    " 从 C 改为 B，"+gain+" 处新增分歧，"+loss+" 处消失。");
   $("extra").textContent=t("At the first shared position B minus C is ","第一处共同位置的 B 减 C 为 ")+signed(x.first.difference)+
     t(" pp. Across the remaining "," 个百分点。去掉它后，剩下 ")+x.later.positions+
     t(" positions the contrast is "," 个位置的差值为 ")+signed(x.later.difference)+t(" pp."," 个百分点。");
