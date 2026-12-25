@@ -147,6 +147,8 @@ def main():
     print("Pairs continuing both ways", check_horizon())
     from veritas.format_view import check_view as check_format
     check_format()
+    from veritas.format_host import verify as verify_format_host
+    print("Matching SmolLM2 choices across hosts", verify_format_host()['choices'])
     print("Canonical spellings and character boundaries verified")
     from veritas.family_view import check_view
     check_view()

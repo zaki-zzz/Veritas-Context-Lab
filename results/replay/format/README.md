@@ -58,6 +58,20 @@ Both tokenizers kept an isolated space followed by the original IDs for every di
 
 两个分词器在所有数字开头样本上都把空格单独编码，并保留原答案 ID。所有字母开头样本都发生重新分词。分组与首字符类型完全重合，无法从组间差异中单独识别分词作用。前导空格也可能影响缓存和位置编号。补充分析在采集期间加入，主分析按上方方案执行。
 
+## Windows and Ubuntu · 跨主机复跑
+
+All 120 SmolLM2 rows matched the [Ubuntu report](ubuntu.json), both as one SHA-256 digest and in ten consecutive groups of 12. The 480 paths include 5,548 greedy choices. The records cover target IDs, token pieces, predictions and cache lengths. They do not include the full score vectors or cache contents.
+
+Windows 本机和 Ubuntu 复跑的 SmolLM2 全部 120 行，整表与连续每 12 行的十组摘要均相同。480 条轨迹有 5,548 次预测。比较字段包括目标 ID、分词、贪心选择和缓存长度，未记录全量分数或缓存张量。
+
+Devin ran the [collector](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/5f7f090cf78c3f2a6d8cf78cac1144972ead93cb) on Ubuntu 22.04.5, Intel Xeon, Python 3.13.18. The first 12 rows used a loop limited to those prompts after the full preflight. The unmodified collector reused those rows, reached 107 before its time limit, then resumed to 120. The Windows host used an i9-13900H and Python 3.13.7. Both used the pinned packages. The exported rows here are from Windows. The Ubuntu digests were returned separately. The earlier 12-row pilot had a transcription error in one displayed short hash, corrected against the checkpoint before the final comparison.
+
+Ubuntu 22.04.5 在 Intel Xeon 和 Python 3.13.18 上由 Devin 执行。前 12 行先做全量输入核对，再限制循环长度。随后原程序保留这些记录，达到时限时已存 107 行，重新启动后补齐。Windows 使用 i9-13900H 与 Python 3.13.7。依赖版本一致。公开逐条记录来自 Windows，Ubuntu 返回摘要。首次报告中第 009 行的短摘要曾误抄，经原文件核对后已更正。
+
+Hash sorted-key compact ASCII JSON with one LF per row, in collector order. Run **python -m veritas.format_host** to compare the Windows export with the Ubuntu report. Use **python -m veritas.format_host --raw RAW/smol** to check another set of numbered records. The report verifies recorded agreement. A fresh independent run still needs the model.
+
+按采集顺序，每行使用键名排序的紧凑 ASCII JSON 加一个换行。以上两条命令分别比较已发布的数据和其他主机的原始文件。独立重跑仍需模型文件。
+
 ## Reproduce · 复算
 
 [Qwen](qwen.jsonl) · [SmolLM2](smol.jsonl) · [Summary / 汇总](summary.json) · [Position lists / 位置明细](positions.json) · [Collector / 采集](../../../veritas/format_run.py) · [Verifier / 核验](../../../veritas/format_audit.py)
