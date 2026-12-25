@@ -123,6 +123,8 @@ def main():
     print("width", check_width()["total"])
     from veritas.budget_audit import verify as check_budget
     print("budget", check_budget()["total"])
+    from veritas.prefill_audit import verify as check_prefill
+    print("prefill", check_prefill()["total"])
 
 
 if __name__ == "__main__":

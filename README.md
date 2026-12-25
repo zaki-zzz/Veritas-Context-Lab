@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[Processing 246 tokens in one pass or two](results/prefill/README.md) compares generated sequences, stop events and exact answers on 120 existing prompts.
+
 [ONNX Runtime replication · 240 completions](results/budget/README.md) on the same 120 token arrays. Compare independent output caps of 10 and 32 tokens and inspect stop events separately.
 
 [Does a 12-character code fit in ten tokens?](https://zaki-zzz.github.io/Veritas-Context-Lab/results/width/) · [240 requests and replay](results/width/README.md)
