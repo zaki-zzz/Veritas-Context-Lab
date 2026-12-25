@@ -121,6 +121,8 @@ def main():
     require("const data=" + encoded + ";" in (width / "index.html").read_text(encoding="utf8"),
             "width page does not match data")
     print("width", check_width()["total"])
+    from veritas.budget_audit import verify as check_budget
+    print("budget", check_budget()["total"])
 
 
 if __name__ == "__main__":

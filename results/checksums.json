@@ -1,5 +1,5 @@
 {
-  "index.html": "1442857c61876be56a24679335c2e9732226d7fdaad070ea5e4a4a21bd44b53e",
+  "index.html": "7900ebe68583dfaa6c3502f004ad88f214df10cdcd8bcb38ece32d8b50c01cbc",
   "larger/by-length.csv": "c1d3ecc3ae2fc5b1e64b16953331e909eab46fa2c04bb3ce4d05eb5373b3010f",
   "larger/by-position.csv": "cbbfa5bf4663a0e50f284a287cd93e6342239c29343bb0e3a32eb5dd3024b040",
   "larger/diagnostics.json": "e8931df04603dcbde5e76918747d8c687a6bab0f704b55e81e21a8b317aa82d7",
@@ -28,5 +28,9 @@
   "width/protocol.json": "434ce0e48b1dc371d0e0073cc5042fb9459c40fb2f64bcdbed50f42519a0df93",
   "width/summary.json": "61290b488ddf0395a1aa7b2db3d7cd05c6eca637581b10a2bed203e5308ff1b9",
   "width/README.md": "4860b74a4d260d3d0104a908cd8c22bc04093e321c5f65745a3a38a297bcfba8",
-  "width/index.html": "d4995baa1f79888b882bb83d4effa476263043fed8c54b027be1735ba9d19048"
+  "width/index.html": "d4995baa1f79888b882bb83d4effa476263043fed8c54b027be1735ba9d19048",
+  "budget/README.md": "c5a85444a206329f6afedd6f91f760d0e97baf21d22e6e9db19180ab09e12a5a",
+  "budget/pairs.json": "20b12f8d3cead9a8145f948ad17f5c514a06a6d835faa90cfb946c88696f75e3",
+  "budget/protocol.json": "f29fbf2d7970fc22c08c08d08b501adc69c857dcda3807fc2f55b2f74d610281",
+  "budget/summary.json": "f4b3fde362938ca27c08f50e367861d0571d36cecd6c1feadda4048f74cb88c9"
 }

@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[ONNX Runtime replication · 240 completions](results/budget/README.md) on the same 120 token arrays. Compare independent output caps of 10 and 32 tokens and inspect stop events separately.
+
 [Does a 12-character code fit in ten tokens?](https://zaki-zzz.github.io/Veritas-Context-Lab/results/width/) · [240 requests and replay](results/width/README.md)
 
 With 246 input tokens, 30 of 107 flagged outputs still answered correctly. In 21 of those 30 the generated token sequence even included a newline. Explore 120 matched prompts at two slot sizes.
