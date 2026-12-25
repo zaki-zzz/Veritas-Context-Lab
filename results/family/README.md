@@ -1,6 +1,6 @@
 # How early do two answers diverge? · 两路答案何时分叉？
 
-[128 quantizers, 720 forward passes / 128 处量化干预](WINDOW.md) · [Explore 120 timelines](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/) · [交互查看 120 组时间线](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/?zh)
+[128 quantizers, 720 forward passes / 128 处量化干预](WINDOW.md) · [Linux repeat / Linux 复跑](LINUX.md) · [Explore 120 timelines](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/) · [交互查看 120 组时间线](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/?zh)
 
 [Plan before inference / 实验前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/467e82d06a482745173d1f65b833b9299a7b6db7/results/family/PLAN.md) · [Pairs / 逐对数据](pairs.json) · [Counts / 汇总](summary.json) · [Interactive Qwen comparison / Qwen 交互图](https://zaki-zzz.github.io/Veritas-Context-Lab/results/holdout/)
 
