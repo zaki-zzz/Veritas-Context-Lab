@@ -1,0 +1,91 @@
+{
+  "source": "llama.cpp",
+  "baseline": "Qwen2.5 0.5B Instruct Q4_K_M b13710 CPU 4096",
+  "candidate": "Qwen2.5 0.5B Instruct Q8_0 b13710 CPU 4096",
+  "status": "pass",
+  "tolerance_pct": 20,
+  "regressed_cases": 0,
+  "scored_pairs": 6,
+  "baseline_summary": {
+    "total": 6,
+    "scored": 6,
+    "hits": 6,
+    "accuracy": 1.0,
+    "ttft_ms": 4082.7519500016933,
+    "ttft_ms_n": 6,
+    "tokens_per_s": 4.038264716734871,
+    "tokens_per_s_n": 6
+  },
+  "candidate_summary": {
+    "total": 6,
+    "scored": 6,
+    "hits": 6,
+    "accuracy": 1.0,
+    "ttft_ms": 2892.6420000061626,
+    "ttft_ms_n": 6,
+    "tokens_per_s": 5.602619392748116,
+    "tokens_per_s_n": 6
+  },
+  "cases": {
+    "42/1/512/0": {
+      "before": "hit",
+      "after": "hit",
+      "change_pct": {
+        "ttft_ms": -30.32835613697458,
+        "tokens_per_s": 30.121937362149136
+      },
+      "regressions": [],
+      "issues": []
+    },
+    "42/1/512/50": {
+      "before": "hit",
+      "after": "hit",
+      "change_pct": {
+        "ttft_ms": -34.601790056178366,
+        "tokens_per_s": 40.38522643117818
+      },
+      "regressions": [],
+      "issues": []
+    },
+    "42/1/512/100": {
+      "before": "hit",
+      "after": "hit",
+      "change_pct": {
+        "ttft_ms": -31.88900961101304,
+        "tokens_per_s": 35.75097410744066
+      },
+      "regressions": [],
+      "issues": []
+    },
+    "42/1/2048/0": {
+      "before": "hit",
+      "after": "hit",
+      "change_pct": {
+        "ttft_ms": -27.11082874073571,
+        "tokens_per_s": 34.29080645002432
+      },
+      "regressions": [],
+      "issues": []
+    },
+    "42/1/2048/50": {
+      "before": "hit",
+      "after": "hit",
+      "change_pct": {
+        "ttft_ms": -33.860480734342104,
+        "tokens_per_s": 45.12790218461281
+      },
+      "regressions": [],
+      "issues": []
+    },
+    "42/1/2048/100": {
+      "before": "hit",
+      "after": "hit",
+      "change_pct": {
+        "ttft_ms": -26.316155282811017,
+        "tokens_per_s": 32.84705570268178
+      },
+      "regressions": [],
+      "issues": []
+    }
+  }
+}

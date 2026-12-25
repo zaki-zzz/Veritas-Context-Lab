@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where does the context end? · Veritas Context Lab</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;color:#192f38;background:#f6f6ef;margin:auto;width:min(940px,91vw);padding:6vh 0}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7em}h1{font:normal clamp(44px,8vw,89px)/.99 Georgia,serif;letter-spacing:-.045em;max-width:8.6em;margin:.6em 0 .34em}p{max-width:720px}header,b{font-weight:650}a{color:#00604c;text-underline-offset:4px}main{border-block:1px solid #bec9c6;margin:2em 0 1em;padding:1.4em 0}small{display:block;color:#425764}fieldset{border:none;margin:0 0 1.5em;padding:0}legend{font-weight:650;margin-bottom:.6em}label{display:inline-block;cursor:pointer;padding:.42em .65em;background:#e5eae7;border-radius:.4em}label:has(:checked){background:#17443d;color:white}input{accent-color:#39bea2}.row{display:grid;grid-template-columns:minmax(64px,1fr) 3fr 3fr;align-items:center;gap:5px;margin:5px 0;font-size:clamp(12px,2.4vw,16px)}.cell{padding:.75em .4em;border-radius:.32em;text-align:center;background:#e2e6e5;color:#52656a}.hit{background:#bde8d8;color:#10362e}.edge{background:#f5dba4;color:#623d09}.reject{background:#eec7be;color:#68281d}footer{font-size:15px;margin-top:3em}strong{color:#176051}</style>
+<header>VERITAS &nbsp; / &nbsp; CONTEXT LAB <a href="https://github.com/zaki-zzz/Veritas-Context-Lab">Source &amp; protocol ↗</a></header>
+<h1>Where does the context end?</h1>
+<p>One token below a 4,096-token slot, the server counted the entire input and produced just one token. A truncation flag alone cannot tell us which part of a request was lost.</p>
+<small>Exploratory pilot · 24 local requests · Qwen2.5 0.5B Instruct · llama.cpp b13710 · CPU</small>
+<main><fieldset><legend>Retrieval position</legend><label><input type=radio name=p value=all checked>All</label> <label><input type=radio name=p value=0>Start</label> <label><input type=radio name=p value=50>Middle</label> <label><input type=radio name=p value=100>End</label></fieldset>
+<div class=row><b>Tokens</b><b style="text-align:center">Q4_K_M</b><b style="text-align:center">Q8_0</b></div>
+<div id=grid aria-live=polite></div><noscript><a href="PILOT.md">Read the static pilot</a></noscript></main>
+<p id=counts>15 exact matches, 3 output-limited cases and 6 HTTP 400 responses.</p>
+<small>The model was asked for a single exact code with up to 32 output tokens. The three positions share a seed. Empty cells were never run. Responses flagged as truncated or rejected are excluded from retrieval accuracy. This pilot does not establish a quantization effect.</small>
+<footer><a href="comparison.html">Paired retrieval</a><a href="edge-reviewed.html">4,095-token cases</a><a href="boundary.html">Server refusals</a><a href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/STUDY.md">Expanded protocol</a></footer>
+<script>
+function render(){const k=document.querySelector(':checked').value==='all'?3:1
+const cell=t=>'<div class="cell '+t+'">'+(t?k+' × '+({hit:'Exact',edge:'Output limit',reject:'HTTP 400'})[t]:'Untested')+'</div>'
+document.getElementById('grid').innerHTML=[512,2048,4032,4095,4096,8192].map(n=>'<div class="row"><b>'+n.toLocaleString('en-US')+'</b>'+cell(n<4095?'hit':n===4095?'edge':'reject')+cell(n<=2048?'hit':'')+'</div>').join('')
+document.getElementById('counts').textContent=5*k+' exact matches · '+k+' output-limited · '+2*k+' refused · '+8*k+' requests shown'}
+document.querySelector('fieldset').addEventListener('change',render);render()
+</script></html>

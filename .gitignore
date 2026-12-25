@@ -1,0 +1,8 @@
+.cursor/
+.codegraph/
+AGENTS.md
+*.log
+__pycache__/
+*.gguf
+runs/
+private/
