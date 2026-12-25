@@ -1,0 +1,1049 @@
+{
+  "total": {
+    "n": 120,
+    "both": 16,
+    "neither": 86,
+    "full_only": 12,
+    "split_only": 6,
+    "flips": 18,
+    "alerts": {
+      "1": {
+        "flagged": 22,
+        "caught": 6,
+        "missed": 12,
+        "other": 16
+      },
+      "8": {
+        "flagged": 66,
+        "caught": 12,
+        "missed": 6,
+        "other": 54
+      },
+      "12": {
+        "flagged": 82,
+        "caught": 17,
+        "missed": 1,
+        "other": 65
+      },
+      "14": {
+        "flagged": 86,
+        "caught": 18,
+        "missed": 0,
+        "other": 68
+      },
+      "32": {
+        "flagged": 88,
+        "caught": 18,
+        "missed": 0,
+        "other": 70
+      }
+    }
+  },
+  "by_seed": {
+    "2001": {
+      "n": 6,
+      "both": 2,
+      "neither": 2,
+      "full_only": 2,
+      "split_only": 0,
+      "flips": 2,
+      "alerts": {
+        "1": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 2,
+          "other": 2
+        },
+        "8": {
+          "flagged": 4,
+          "caught": 2,
+          "missed": 0,
+          "other": 2
+        },
+        "12": {
+          "flagged": 4,
+          "caught": 2,
+          "missed": 0,
+          "other": 2
+        },
+        "14": {
+          "flagged": 4,
+          "caught": 2,
+          "missed": 0,
+          "other": 2
+        },
+        "32": {
+          "flagged": 4,
+          "caught": 2,
+          "missed": 0,
+          "other": 2
+        }
+      }
+    },
+    "2002": {
+      "n": 6,
+      "both": 0,
+      "neither": 5,
+      "full_only": 1,
+      "split_only": 0,
+      "flips": 1,
+      "alerts": {
+        "1": {
+          "flagged": 2,
+          "caught": 1,
+          "missed": 0,
+          "other": 1
+        },
+        "8": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 0,
+          "other": 2
+        },
+        "12": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 0,
+          "other": 2
+        },
+        "14": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        },
+        "32": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        }
+      }
+    },
+    "2003": {
+      "n": 6,
+      "both": 0,
+      "neither": 5,
+      "full_only": 1,
+      "split_only": 0,
+      "flips": 1,
+      "alerts": {
+        "1": {
+          "flagged": 1,
+          "caught": 1,
+          "missed": 0,
+          "other": 0
+        },
+        "8": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 0,
+          "other": 2
+        },
+        "12": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 0,
+          "other": 2
+        },
+        "14": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 0,
+          "other": 2
+        },
+        "32": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        }
+      }
+    },
+    "2004": {
+      "n": 6,
+      "both": 1,
+      "neither": 5,
+      "full_only": 0,
+      "split_only": 0,
+      "flips": 0,
+      "alerts": {
+        "1": {
+          "flagged": 1,
+          "caught": 0,
+          "missed": 0,
+          "other": 1
+        },
+        "8": {
+          "flagged": 4,
+          "caught": 0,
+          "missed": 0,
+          "other": 4
+        },
+        "12": {
+          "flagged": 4,
+          "caught": 0,
+          "missed": 0,
+          "other": 4
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        }
+      }
+    },
+    "2005": {
+      "n": 6,
+      "both": 1,
+      "neither": 5,
+      "full_only": 0,
+      "split_only": 0,
+      "flips": 0,
+      "alerts": {
+        "1": {
+          "flagged": 1,
+          "caught": 0,
+          "missed": 0,
+          "other": 1
+        },
+        "8": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "12": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        }
+      }
+    },
+    "2006": {
+      "n": 6,
+      "both": 0,
+      "neither": 6,
+      "full_only": 0,
+      "split_only": 0,
+      "flips": 0,
+      "alerts": {
+        "1": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "8": {
+          "flagged": 3,
+          "caught": 0,
+          "missed": 0,
+          "other": 3
+        },
+        "12": {
+          "flagged": 4,
+          "caught": 0,
+          "missed": 0,
+          "other": 4
+        },
+        "14": {
+          "flagged": 4,
+          "caught": 0,
+          "missed": 0,
+          "other": 4
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        }
+      }
+    },
+    "2007": {
+      "n": 6,
+      "both": 0,
+      "neither": 6,
+      "full_only": 0,
+      "split_only": 0,
+      "flips": 0,
+      "alerts": {
+        "1": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "8": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "12": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        }
+      }
+    },
+    "2008": {
+      "n": 6,
+      "both": 2,
+      "neither": 4,
+      "full_only": 0,
+      "split_only": 0,
+      "flips": 0,
+      "alerts": {
+        "1": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "8": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        },
+        "12": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        },
+        "14": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        },
+        "32": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        }
+      }
+    },
+    "2009": {
+      "n": 6,
+      "both": 2,
+      "neither": 3,
+      "full_only": 0,
+      "split_only": 1,
+      "flips": 1,
+      "alerts": {
+        "1": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 1,
+          "other": 0
+        },
+        "8": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 0,
+          "other": 2
+        },
+        "12": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 0,
+          "other": 2
+        },
+        "14": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        },
+        "32": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        }
+      }
+    },
+    "2010": {
+      "n": 6,
+      "both": 1,
+      "neither": 4,
+      "full_only": 1,
+      "split_only": 0,
+      "flips": 1,
+      "alerts": {
+        "1": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 0,
+          "other": 2
+        },
+        "8": {
+          "flagged": 5,
+          "caught": 1,
+          "missed": 0,
+          "other": 4
+        },
+        "12": {
+          "flagged": 5,
+          "caught": 1,
+          "missed": 0,
+          "other": 4
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 1,
+          "missed": 0,
+          "other": 4
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 1,
+          "missed": 0,
+          "other": 4
+        }
+      }
+    },
+    "2011": {
+      "n": 6,
+      "both": 0,
+      "neither": 3,
+      "full_only": 1,
+      "split_only": 2,
+      "flips": 3,
+      "alerts": {
+        "1": {
+          "flagged": 2,
+          "caught": 1,
+          "missed": 2,
+          "other": 1
+        },
+        "8": {
+          "flagged": 3,
+          "caught": 2,
+          "missed": 1,
+          "other": 1
+        },
+        "12": {
+          "flagged": 4,
+          "caught": 3,
+          "missed": 0,
+          "other": 1
+        },
+        "14": {
+          "flagged": 4,
+          "caught": 3,
+          "missed": 0,
+          "other": 1
+        },
+        "32": {
+          "flagged": 4,
+          "caught": 3,
+          "missed": 0,
+          "other": 1
+        }
+      }
+    },
+    "2012": {
+      "n": 6,
+      "both": 1,
+      "neither": 3,
+      "full_only": 2,
+      "split_only": 0,
+      "flips": 2,
+      "alerts": {
+        "1": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 2,
+          "other": 0
+        },
+        "8": {
+          "flagged": 1,
+          "caught": 0,
+          "missed": 2,
+          "other": 1
+        },
+        "12": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 1,
+          "other": 2
+        },
+        "14": {
+          "flagged": 4,
+          "caught": 2,
+          "missed": 0,
+          "other": 2
+        },
+        "32": {
+          "flagged": 4,
+          "caught": 2,
+          "missed": 0,
+          "other": 2
+        }
+      }
+    },
+    "2013": {
+      "n": 6,
+      "both": 0,
+      "neither": 5,
+      "full_only": 0,
+      "split_only": 1,
+      "flips": 1,
+      "alerts": {
+        "1": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 1,
+          "other": 0
+        },
+        "8": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        },
+        "12": {
+          "flagged": 5,
+          "caught": 1,
+          "missed": 0,
+          "other": 4
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 1,
+          "missed": 0,
+          "other": 4
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 1,
+          "missed": 0,
+          "other": 4
+        }
+      }
+    },
+    "2014": {
+      "n": 6,
+      "both": 0,
+      "neither": 5,
+      "full_only": 0,
+      "split_only": 1,
+      "flips": 1,
+      "alerts": {
+        "1": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 1,
+          "other": 0
+        },
+        "8": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        },
+        "12": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        },
+        "14": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        },
+        "32": {
+          "flagged": 4,
+          "caught": 1,
+          "missed": 0,
+          "other": 3
+        }
+      }
+    },
+    "2015": {
+      "n": 6,
+      "both": 0,
+      "neither": 4,
+      "full_only": 2,
+      "split_only": 0,
+      "flips": 2,
+      "alerts": {
+        "1": {
+          "flagged": 1,
+          "caught": 1,
+          "missed": 1,
+          "other": 0
+        },
+        "8": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 1,
+          "other": 2
+        },
+        "12": {
+          "flagged": 5,
+          "caught": 2,
+          "missed": 0,
+          "other": 3
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 2,
+          "missed": 0,
+          "other": 3
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 2,
+          "missed": 0,
+          "other": 3
+        }
+      }
+    },
+    "2016": {
+      "n": 6,
+      "both": 1,
+      "neither": 3,
+      "full_only": 1,
+      "split_only": 1,
+      "flips": 2,
+      "alerts": {
+        "1": {
+          "flagged": 1,
+          "caught": 1,
+          "missed": 1,
+          "other": 0
+        },
+        "8": {
+          "flagged": 3,
+          "caught": 1,
+          "missed": 1,
+          "other": 2
+        },
+        "12": {
+          "flagged": 5,
+          "caught": 2,
+          "missed": 0,
+          "other": 3
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 2,
+          "missed": 0,
+          "other": 3
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 2,
+          "missed": 0,
+          "other": 3
+        }
+      }
+    },
+    "2017": {
+      "n": 6,
+      "both": 1,
+      "neither": 5,
+      "full_only": 0,
+      "split_only": 0,
+      "flips": 0,
+      "alerts": {
+        "1": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        },
+        "8": {
+          "flagged": 4,
+          "caught": 0,
+          "missed": 0,
+          "other": 4
+        },
+        "12": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        }
+      }
+    },
+    "2018": {
+      "n": 6,
+      "both": 0,
+      "neither": 5,
+      "full_only": 1,
+      "split_only": 0,
+      "flips": 1,
+      "alerts": {
+        "1": {
+          "flagged": 1,
+          "caught": 0,
+          "missed": 1,
+          "other": 1
+        },
+        "8": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 1,
+          "other": 5
+        },
+        "12": {
+          "flagged": 6,
+          "caught": 1,
+          "missed": 0,
+          "other": 5
+        },
+        "14": {
+          "flagged": 6,
+          "caught": 1,
+          "missed": 0,
+          "other": 5
+        },
+        "32": {
+          "flagged": 6,
+          "caught": 1,
+          "missed": 0,
+          "other": 5
+        }
+      }
+    },
+    "2019": {
+      "n": 6,
+      "both": 4,
+      "neither": 2,
+      "full_only": 0,
+      "split_only": 0,
+      "flips": 0,
+      "alerts": {
+        "1": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "8": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "12": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        },
+        "14": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        },
+        "32": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        }
+      }
+    },
+    "2020": {
+      "n": 6,
+      "both": 0,
+      "neither": 6,
+      "full_only": 0,
+      "split_only": 0,
+      "flips": 0,
+      "alerts": {
+        "1": {
+          "flagged": 0,
+          "caught": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "8": {
+          "flagged": 2,
+          "caught": 0,
+          "missed": 0,
+          "other": 2
+        },
+        "12": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "14": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        },
+        "32": {
+          "flagged": 5,
+          "caught": 0,
+          "missed": 0,
+          "other": 5
+        }
+      }
+    }
+  },
+  "by_width": {
+    "8": {
+      "n": 40,
+      "both": 2,
+      "neither": 32,
+      "full_only": 2,
+      "split_only": 4,
+      "flips": 6,
+      "alerts": {
+        "1": {
+          "flagged": 8,
+          "caught": 2,
+          "missed": 4,
+          "other": 6
+        },
+        "8": {
+          "flagged": 27,
+          "caught": 5,
+          "missed": 1,
+          "other": 22
+        },
+        "12": {
+          "flagged": 31,
+          "caught": 6,
+          "missed": 0,
+          "other": 25
+        },
+        "14": {
+          "flagged": 31,
+          "caught": 6,
+          "missed": 0,
+          "other": 25
+        },
+        "32": {
+          "flagged": 32,
+          "caught": 6,
+          "missed": 0,
+          "other": 26
+        }
+      }
+    },
+    "10": {
+      "n": 40,
+      "both": 5,
+      "neither": 28,
+      "full_only": 6,
+      "split_only": 1,
+      "flips": 7,
+      "alerts": {
+        "1": {
+          "flagged": 6,
+          "caught": 2,
+          "missed": 5,
+          "other": 4
+        },
+        "8": {
+          "flagged": 21,
+          "caught": 3,
+          "missed": 4,
+          "other": 18
+        },
+        "12": {
+          "flagged": 29,
+          "caught": 7,
+          "missed": 0,
+          "other": 22
+        },
+        "14": {
+          "flagged": 30,
+          "caught": 7,
+          "missed": 0,
+          "other": 23
+        },
+        "32": {
+          "flagged": 30,
+          "caught": 7,
+          "missed": 0,
+          "other": 23
+        }
+      }
+    },
+    "12": {
+      "n": 40,
+      "both": 9,
+      "neither": 26,
+      "full_only": 4,
+      "split_only": 1,
+      "flips": 5,
+      "alerts": {
+        "1": {
+          "flagged": 8,
+          "caught": 2,
+          "missed": 3,
+          "other": 6
+        },
+        "8": {
+          "flagged": 18,
+          "caught": 4,
+          "missed": 1,
+          "other": 14
+        },
+        "12": {
+          "flagged": 22,
+          "caught": 4,
+          "missed": 1,
+          "other": 18
+        },
+        "14": {
+          "flagged": 25,
+          "caught": 5,
+          "missed": 0,
+          "other": 20
+        },
+        "32": {
+          "flagged": 26,
+          "caught": 5,
+          "missed": 0,
+          "other": 21
+        }
+      }
+    }
+  },
+  "by_position": {
+    "0": {
+      "n": 60,
+      "both": 9,
+      "neither": 39,
+      "full_only": 9,
+      "split_only": 3,
+      "flips": 12,
+      "alerts": {
+        "1": {
+          "flagged": 13,
+          "caught": 4,
+          "missed": 8,
+          "other": 9
+        },
+        "8": {
+          "flagged": 29,
+          "caught": 7,
+          "missed": 5,
+          "other": 22
+        },
+        "12": {
+          "flagged": 38,
+          "caught": 11,
+          "missed": 1,
+          "other": 27
+        },
+        "14": {
+          "flagged": 42,
+          "caught": 12,
+          "missed": 0,
+          "other": 30
+        },
+        "32": {
+          "flagged": 43,
+          "caught": 12,
+          "missed": 0,
+          "other": 31
+        }
+      }
+    },
+    "50": {
+      "n": 60,
+      "both": 7,
+      "neither": 47,
+      "full_only": 3,
+      "split_only": 3,
+      "flips": 6,
+      "alerts": {
+        "1": {
+          "flagged": 9,
+          "caught": 2,
+          "missed": 4,
+          "other": 7
+        },
+        "8": {
+          "flagged": 37,
+          "caught": 5,
+          "missed": 1,
+          "other": 32
+        },
+        "12": {
+          "flagged": 44,
+          "caught": 6,
+          "missed": 0,
+          "other": 38
+        },
+        "14": {
+          "flagged": 44,
+          "caught": 6,
+          "missed": 0,
+          "other": 38
+        },
+        "32": {
+          "flagged": 45,
+          "caught": 6,
+          "missed": 0,
+          "other": 39
+        }
+      }
+    }
+  },
+  "missed": []
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veritas · Testing a 14-token check</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3eb;color:#17342e;font:16px/1.55 system-ui,sans-serif}
+main{width:min(94%,960px);margin:0 auto;padding:20px 8px 50px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+header,footer{padding:14px 0;border-bottom:1px solid #bec6b7}
+header b,small{font:600 .8rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+footer{justify-content:flex-start;gap:1.1em;border-top:1px solid #bec6b7;border-bottom:0;margin-top:1.4rem}
+button{font:inherit;background:#fffef8;color:#184c40;border:1px solid #849e90;border-radius:7px;padding:.4rem .8rem;cursor:pointer}
+button[aria-pressed=true]{background:#134e43;color:#fff;border-color:#134e43}
+a{color:#144f43;text-underline-offset:3px}
+h1{font:500 clamp(2rem,5vw,3.8rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:1.7rem 0 .7rem}
+html[lang=zh-CN] h1{font:650 clamp(1.85rem,4vw,3rem)/1.24 system-ui;letter-spacing:-.02em}
+p{max-width:76ch;margin:.6rem 0 1.4rem}
+.group{border:1px solid #b4c3b7;background:#fffef9;border-radius:16px;overflow:hidden}
+.controls,.panel{padding:clamp(15px,3.1vw,28px)}
+.controls .row{justify-content:flex-start;gap:.4rem}
+#prompt{margin-right:auto;font-weight:600}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid #ccd3c7}
+.panel+ .panel{border-left:1px solid #ccd3c7;background:#eef6ef}
+h2{font-size:1.13rem;margin:.2rem 0 .75rem}
+.result{font:600 clamp(2rem,4.5vw,3rem)/1.3 ui-monospace,monospace;letter-spacing:-.07em}
+.matrix{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:14px 0}
+i{display:grid;place-content:center;border-radius:3px;font:700 12px system-ui;height:16px;color:white}
+.hit{background:#175946}.miss{background:#b14324}.other{background:#afccc0;color:#16332e}.none{background:#e1e4db}
+#legend{display:flex;gap:.5em 1em;flex-wrap:wrap;padding:16px 20px;font-size:.88rem}
+#legend span{display:flex;gap:.45em;align-items:center}
+#legend i{width:16px}
+#note{border-left:3px solid #b15e33;padding:.2em 1em;margin:1.35em 0}
+#details{display:flex;flex-wrap:wrap;gap:.45rem}
+#details code{background:white;padding:.3em .6em;border-radius:5px}
+@media(max-width:740px){#compare{grid-template-columns:auto}.panel+.panel{border-left:0;border-top:1px solid #ccd3c7}#prompt{flex-basis:100%}.matrix{gap:2px}.controls button{padding:.4rem .75rem}.panel{padding:13px 16px}.result{font-size:1.72rem}h2{margin:0 0 5px}.matrix{margin:8px 0}i{height:13px;font-size:10px}}
+</style>
+<main>
+<header><b>Veritas &nbsp; / &nbsp; 10</b><button id="lang">简体中文</button></header>
+<h1 id="title">How far should a check look?</h1>
+<p id="intro"></p>
+<div class="group">
+<div class="controls"><div class="row" id="steps"><span id="prompt"></span></div></div>
+<div id="compare" aria-live="polite"></div>
+<div id="legend"></div>
+</div>
+<p id="note"></p>
+<div id="details"></div>
+<footer>
+<a id="plan" href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/7183ce8/results/holdout/PLAN.md"></a>
+<a id="methods" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/holdout"></a>
+<a id="data" href="pairs.json"></a>
+<a id="old" href="../boundary/"></a>
+</footer>
+<noscript>Enable JavaScript to compare the two groups. 启用 JavaScript 比较两组结果。</noscript>
+</main>
+<script src="../boundary/records.js"></script>
+<script src="fresh.js"></script>
+<script>
+const id=k=>document.getElementById(k);
+let zh=location.search==='?zh'||(!location.search&&navigator.language.startsWith('zh')), step=14;
+const t=(a,b)=>zh?b:a;
+function add(parent,tag,s,cls){
+ const x=document.createElement(tag);
+ x.textContent=s;
+ if(cls)x.className=cls;
+ parent.append(x);
+ return x;
+}
+const symbol={hit:'✓',miss:'×',other:'·',none:''};
+function panel(title,rows){
+ const area=add(id('compare'),'div','','panel');
+ add(area,'h2',title);
+ const result=add(area,'div','','result');
+ const cells=add(area,'div','','matrix');
+ cells.setAttribute('aria-hidden','true');
+ const count={hit:0,miss:0,other:0,none:0},missed=[];
+ for(const [,n,flip,seed,widthPos] of rows){
+   const fire=n>0&&n<=step;
+   const kind=flip?(fire?'hit':'miss'):(fire?'other':'none');
+   count[kind]++;
+   add(cells,'i',symbol[kind],kind);
+   if(kind==='miss')missed.push([seed,widthPos,n]);
+ }
+ const {hit,miss,other}=count;
+ result.textContent=hit+' / '+(hit+miss)+t(' caught',' 已发现');
+ add(area,'div',t(miss+' missed · '+other+' other alerts','漏掉 '+miss+' 次 · 另有 '+other+' 次同分警报'));
+ return missed;
+}
+function render(){
+ for(const btn of id('steps').querySelectorAll('button'))btn.setAttribute('aria-pressed',Number(btn.value)===step);
+ id('compare').replaceChildren();
+ panel(t('Original · 120 pairs','原组 · 120 对'),records);
+ const missed=panel(t('Fresh seeds · 120 pairs','新种子 · 120 对'),fresh);
+ id('details').replaceChildren();
+ id('note').textContent=missed.length?t('Missed flips in the fresh group. Each entry gives the seed, answer width, target position and first differing step.','新组漏掉的正误翻转。每项依次给出种子、答案长度、目标位置和首次分叉步数。'):t('This window caught all flips in the fresh group. Count the additional alerts before using it to decide which outputs need review.','这个窗口捕捉到了新组所有正误翻转。决定要复核哪些输出时，还要考虑额外警报的数量。');
+ for(const [seed,wp,n] of missed)add(id('details'),'code',seed+' · '+wp+' → '+n);
+}
+function language(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ id('lang').textContent=t('简体中文','English');
+ document.title=id('title').textContent=t('Do 14 tokens catch every flip?','只看 14 步，能发现所有正误翻转吗？');
+ id('intro').textContent=t('Each tile compares the same 246 tokens processed in one pass or as 245 + 1. A flip means only one answer is correct. We picked 14 steps on the original group and froze the rule before running 20 new seeds. The groups share a task and model. Tiles in the two grids are in different orders.','每格比较同一串 246 个 token 一次送完和按 245 + 1 分两次送入时的答案。仅一边答对就算翻转。我们在原组选出 14 步，锁定规则，再跑 20 个新种子。两组沿用同一任务和模型，格子顺序各自独立。');
+ id('prompt').textContent=t('Generated tokens to compare','比较前几步');
+ id('legend').replaceChildren();
+ for(const [k,label] of Object.entries({hit:t('Caught','发现翻转'),miss:t('Missed','漏掉翻转'),other:t('Same score, flagged','同分却报警'),none:t('Same score, quiet','同分未报警')})){
+  const line=add(id('legend'),'span','');
+  add(line,'i',symbol[k],k);
+  line.append(label);
+ }
+ id('plan').textContent=t('Frozen plan ↗','实验前方案 ↗');
+ id('methods').textContent=t('Method ↗','方法 ↗');
+ id('data').textContent=t('Fresh pairs','新组数据');
+ id('old').textContent=t('Explore the original group','探索原组');
+ id('old').href='../boundary/'+t('','?zh');
+ render();
+}
+for(const n of [1,8,12,14,32]){
+ const btn=add(id('steps'),'button',String(n));
+ btn.value=n;
+ btn.onclick=()=>{step=n;render()};
+}
+id('lang').onclick=()=>{zh=!zh;language()};
+language();
+</script>
+</html>

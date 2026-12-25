@@ -131,6 +131,8 @@ def main():
     print("held-out seeds", check_seeds()["total"])
     from veritas.scale_audit import verify as check_scale
     print("scale", check_scale()["pooled"]["shift"])
+    from veritas.holdout_audit import verify as check_holdout
+    print("fresh 14", check_holdout()["total"]["alerts"]["14"])
 
 
 if __name__ == "__main__":

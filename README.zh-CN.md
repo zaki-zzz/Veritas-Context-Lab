@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**20 个新种子，检验 14 步规则**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/holdout/?zh) 比较前 14 步，120 对新输入中的 18 次正误翻转全部被发现。另外 68 对正误未变也触发了警报。 [方案与数据](results/holdout/README.md)
+
 [**后文能改变前面的预测吗？**](results/scale/README.md) 替换末尾 16 个 token，120 条输入的前缀分数全部改变，其中 3 条首选改变。只用前缀估计量化参数后，两项都降到零。
 
 [**答案从第几步开始不同？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/boundary/?zh) 只看首个 token 漏掉了 13 次正误翻转中的 12 次。拖动滑块，查看多比较几步会增加多少警报。[数据与实验方法](results/boundary/README.md)
