@@ -139,6 +139,8 @@ def main():
     print("whole seeds", compute())
     from veritas.host_tokens import reference as control_ids
     print("SmolLM2 generated IDs", sum(map(len, control_ids().values())))
+    from veritas.space_case import verify as check_space
+    print("Space example", check_space())
     from veritas.family_view import check_view
     check_view()
     from veritas.window_audit import verify as check_windows

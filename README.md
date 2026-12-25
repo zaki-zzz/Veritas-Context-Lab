@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[**Two wrong answers, one useful space**](results/replay/SPACE.md) In one SmolLM2 example, borrowing a single space recovered the code. Borrowing the next token too brought back the wrong answer. Four runs with identical 260 input IDs isolate a difference between prefill schedules.
+
 [**Across two CPUs**](results/family/LINUX.md) The Windows and Ubuntu digests agree over all 2,738 generated IDs in 240 SmolLM2 outputs. [Compare your own run](veritas/host_tokens.py)
 
 [**When did the outputs diverge?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/) [Method and data](results/family/README.md) On the same 120 texts, the two models flipped on just five texts in common. Every correct answer ended within 14 tokens. Only 11 of 18 Qwen flips and 12 of 24 SmolLM2 flips diverged before either answer stopped.

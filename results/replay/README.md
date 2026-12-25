@@ -1,6 +1,8 @@
 # Can one forced choice restore the rest of an answer?
 # 只换一步，后面能自行恢复吗？
 
+[Worked example · 两次都答错，换入一个空格后答对](SPACE.md) · [Raw trajectories · 逐步数据](space.json)
+
 [Protocol fixed before intervention / 干预前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/625938c3657135454203192e985b169449f669cd/results/replay/PLAN.md) · [Matched inputs / 同文对照](../family/README.md) · [Collector / 采集](../../veritas/replay.py) · [Audit / 复算](../../veritas/replay_audit.py)
 
 ## What counts as recovery? · 怎样算恢复？
