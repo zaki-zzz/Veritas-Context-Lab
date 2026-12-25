@@ -58,6 +58,9 @@ Each pair starts with two natural outputs. Different sequences trigger four furt
 
 ## Related experiments · 相近工作
 
+- [MarginGate, §2.5 and Table 5](https://arxiv.org/pdf/2605.30218#page=4) counts repairs at known divergences and writes the reference K/V column. Our two directions each retain the recipient's K/V state and exchange only an emitted ID. 该研究在分歧步写入参考缓存列并统计修复次数。这里双向交换输出 ID，各自保留自己的缓存。
+- [Du et al., Appendix II](https://arxiv.org/pdf/2609.26621#page=24) intervene on activations and cached states across precisions. We vary the prompt schedule within each export and observe the subsequent greedy IDs. 该文跨精度替换内部激活和缓存，本实验在同一导出内改变提示切分并跟踪后续生成。
+
 - [The Integer Alibi, pp. 2 and 7](https://arxiv.org/pdf/2608.13756) uses teacher forcing to localize numerical differences across kernels. 该研究用固定前缀区分不同内核的局部数值差异。
 - [HEAL, pp. 3 and 18](https://arxiv.org/pdf/2606.21023) aligns token histories to measure numerical errors. 该研究对齐 token 历史后测量数值误差。
 - [Precision changes in agents, p. 26](https://arxiv.org/pdf/2610.24346#page=26) studies interventions on whole actions. 该实验包含整步动作的替换。
