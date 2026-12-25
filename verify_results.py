@@ -137,6 +137,8 @@ def main():
     from veritas.seed_resample import compute
     print("matched texts", check_family()["flips_by_text"])
     print("whole seeds", compute())
+    from veritas.family_view import check_view
+    check_view()
 
 
 if __name__ == "__main__":

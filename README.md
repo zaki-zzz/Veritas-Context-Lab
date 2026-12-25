@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-[**When did the outputs diverge?**](results/family/README.md) On the same 120 texts, the two models flipped on just five texts in common. Every correct answer ended within 14 tokens. Only 11 of 18 Qwen flips and 12 of 24 SmolLM2 flips diverged before either answer stopped.
+[**When did the outputs diverge?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/) [Method and data](results/family/README.md) On the same 120 texts, the two models flipped on just five texts in common. Every correct answer ended within 14 tokens. Only 11 of 18 Qwen flips and 12 of 24 SmolLM2 flips diverged before either answer stopped.
 
 [**20 new seeds · test the 14-token rule**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/holdout/) The 14-token check caught 18 of 18 changes in answer correctness on 120 fresh pairs. It triggered 68 more alerts on pairs whose scores agreed. [Protocol and data](results/holdout/README.md)
 

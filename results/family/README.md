@@ -1,5 +1,7 @@
 # How early do two answers diverge? · 两路答案何时分叉？
 
+[Explore 120 timelines](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/) · [交互查看 120 组时间线](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/?zh)
+
 [Plan before inference / 实验前方案](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/467e82d06a482745173d1f65b833b9299a7b6db7/results/family/PLAN.md) · [Pairs / 逐对数据](pairs.json) · [Counts / 汇总](summary.json) · [Interactive Qwen comparison / Qwen 交互图](https://zaki-zzz.github.io/Veritas-Context-Lab/results/holdout/)
 
 ## English
@@ -24,7 +26,7 @@ We fixed a 14-token comparison before running SmolLM2. An alert means at least o
 |Qwen fresh / 新组|18|14|12|11|
 |SmolLM2 matched / 同文组|24|2|24|12|
 
-In 11 SmolLM2 flips the wrong response already contained a newline on its first ID. A step-one difference can coincide with the end of an answer. These are offline counts with access to both outputs. They do not measure a runtime saving.
+In 11 SmolLM2 flips the wrong response already contained a newline on its first ID. One more ended on the first ID with EOS. A step-one difference can coincide with the end of an answer. These are offline counts with access to both outputs. They do not measure a runtime saving.
 
 A synthetic counterexample shows why 14 cannot be inferred from the target width. Emit ABCDEF012345 and two spaces as 14 single-character IDs on both sides. Then emit a newline on one side and a period followed by a newline on the other. Only the first line passes after trimming. Both tokenizers can decode these ID sequences. This is a constructed test case.
 
@@ -45,7 +47,7 @@ On Qwen, split minus full exact matches changed from +7 to −6. For a descripti
 
 实验前锁定 14 步。比较同一模型两次生成的 ID，窗口内有差异就报警。第一张表依次列出窗口长度、报警数、发现的翻转、漏掉的翻转和同分警报。14 步抓住了全部 24 次翻转，也报出了 34 对同分答案。
 
-**能提前多久发现？** 这是事后分析。两路共用确定的停止规则。只要较短答案结束时 ID 还完全相同，两边就会同时停止、得到相同分数。因此要发生正误翻转，首次分歧最迟要在较短答案结束时出现。三组正确答案都在 14 步内结束，足以解释全覆盖。SmolLM2 有 11 次翻转是错误侧第一个 ID 就含换行。要求两边都还有后续输出时，能提前看到分歧的只剩 12 次。实际节省多少时间需要另测。
+**能提前多久发现？** 这是事后分析。两路共用确定的停止规则。只要较短答案结束时 ID 还完全相同，两边就会同时停止、得到相同分数。因此要发生正误翻转，首次分歧最迟要在较短答案结束时出现。三组正确答案都在 14 步内结束，足以解释全覆盖。SmolLM2 有 11 次翻转是错误侧第一个 ID 就含换行，另有 1 次在第一步直接输出结束标记。要求两边都还有后续输出时，能提前看到分歧的只剩 12 次。实际节省多少时间需要另测。
 
 目标码有 12 个字符，正确答案仍可能超过 14 步。构造两路逐字符输出相同的 ABCDEF012345 和两个空格，随后一路换行，另一路输出句点再换行。去掉首尾空白后只有前者正确，第 15 步才分歧。这是用两套分词器验证过的人工测试样例。
 

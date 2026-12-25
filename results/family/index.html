@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veritas · Matched prompts</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192e35;--muted:#47606b;--paper:#f8f7f2;--line:#ccd5d5;--q:#3153a0;--s:#08705b;--hot:#c53e1c}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.54 system-ui,"Microsoft Yahei",sans-serif}
+main{width:min(1080px,93%);margin:auto;padding:0 0 40px}
+header,footer,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:15px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+header b{letter-spacing:.13em}
+a{color:var(--q);text-underline-offset:3px}
+button{font:inherit;background:none;color:inherit;border:1px solid #97abaa;border-radius:6px;cursor:pointer;padding:.33em .85em}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button:hover{border-color:var(--ink)}
+h1{font-size:clamp(2rem,4.3vw,3.55rem);line-height:1.1;letter-spacing:-.045em;margin:30px 0 12px;max-width:990px;text-wrap:balance}
+:lang(zh-CN) h1{letter-spacing:0}
+p{margin:.5rem 0 1.2rem;max-width:890px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 15px}
+.filters button{border:1px solid transparent;font-size:.91rem;background:white;display:flex;align-items:center;gap:.45em;padding:.43em .8em}
+.filters button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.dot{width:.75em;height:.75em;border-radius:50%;display:inline-block}
+.q{background:var(--q)}.s{background:var(--s)}.both{background:#703f89}.none{background:#dce2e2;color:#40525a!important}.all{background:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+#grid button{font:600 12px/1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;border:0;padding:0;height:26px;color:white;border-radius:4px}
+#grid button:hover{box-shadow:inset 0 0 0 2px #161d23}
+#grid button[aria-pressed=true]{outline:2px solid var(--hot);outline-offset:1px}
+#grid button[aria-pressed=true]:focus-visible{outline:3px double var(--ink)}
+.board{margin:22px 0 16px;border-radius:12px;border:1px solid var(--line);background:white;overflow:hidden}
+.meta{background:#edf1f0;padding:12px 20px;font-size:.95rem}
+.controls{display:flex;gap:6px}
+.controls button{padding:.1em .8em;background:white;font-size:1rem}
+#charts{display:grid;grid-template-columns:1fr 1fr}
+article{padding:19px 22px 17px;min-width:0;border-bottom:1px solid var(--line)}
+article+article{border-left:1px solid var(--line)}
+h2{font-size:1.18rem;letter-spacing:-.02em;margin:0}
+.dim,small{font-size:.83rem;color:var(--muted)}
+.badge{font-size:.8rem;font-weight:600;color:var(--s);padding:.15em .6em;border-radius:4px;background:#e0f1ed}
+.shift{color:#893611;background:#ffebdb}
+.tokens{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;margin:5px 0 11px}
+.tokens i{height:18px;border-radius:2px;background:#edf0f1}
+.tokens .same{background:#637985}
+.tokens .different{background:var(--c)}
+.tokens .first{background:var(--hot)}
+.tokens .end{box-shadow:inset -3px 0 #142b34}
+.legend{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:.81rem;color:var(--muted);padding:12px 20px}
+.legend i{display:inline-block;vertical-align:middle;width:10px;height:12px;border-radius:2px;margin-right:5px}
+.summary{margin-top:11px;font-size:.96rem;font-weight:550}
+.dim{margin:3px 0 18px}
+.rule{padding:4px 0 4px 16px;border-left:3px solid var(--hot);margin:20px 0 12px}
+footer{justify-content:start;gap:10px 20px}
+@media(max-width:760px){#charts{grid-template-columns:1fr}article+article{border-left:0}#grid{grid-template-columns:repeat(10,minmax(0,1fr))}#grid button{height:28px;font-size:.72rem}.filters button{font-size:.82rem;padding:.35em .5em}header{padding:10px 0}article{padding:14px}.meta,.legend{padding:11px 14px}.meta{gap:8px;font-size:.85rem}h1{margin-top:22px}.row{gap:5px}.dim{margin-bottom:10px}body{font-size:15px}}
+</style>
+<main>
+<header><b>VERITAS &nbsp; / &nbsp; 11</b><button id="lang"></button></header>
+<h1 id="headline"></h1>
+<p id="intro"></p>
+<div class="filters" id="filters"></div>
+<div id="grid"></div>
+<section class="board" id="detail">
+<div class="meta"><b id="meta"></b><div class="controls"><button id="prev">←</button><button id="next">→</button></div></div>
+<div id="charts" aria-live="polite"></div>
+<div id="legend" class="legend"></div>
+</section>
+<p id="rule" class="rule"></p>
+<footer>
+<a id="method" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/family"></a>
+<a href="pairs.json">SmolLM2 JSON</a>
+<a href="../holdout/pairs.json">Qwen JSON</a>
+<a id="back" href="../holdout/"></a>
+</footer>
+<noscript>Enable JavaScript to inspect the data. 请启用 JavaScript 查看逐条对照。</noscript>
+</main>
+<script src="pairs.js"></script>
+<script>
+'use strict';
+const el=k=>document.getElementById(k);
+const params=new URLSearchParams(location.search);
+let zh=params.has('zh')||(!location.search&&navigator.language.startsWith('zh'));
+let selected=68, filter='all', active=[];
+const t=(a,b)=>zh?b:a;
+const flip=([,a,b])=>a[1]!==b[1];
+const group=r=>flip(r[5])?(flip(r[6])?'both':'q'):(flip(r[6])?'s':'none');
+function add(parent,tag,text,cls){
+ const n=document.createElement(tag);
+ if(cls)n.className=cls;
+ if(text)n.textContent=text;
+ parent.append(n);
+ return n;
+}
+function graph(data,name,color,size,width){
+ const [step,a,b]=data;
+ const panel=add(el('charts'),'article');
+ panel.style.setProperty('--c',color);
+ const title=add(panel,'div','','row');
+ add(title,'h2',name).style.color=color;
+ add(title,'span',flip(data)?t('Score flipped','正误翻转'):t('Same score','正误相同'),'badge'+(flip(data)?' shift':''));
+ add(panel,'div',t(size+' input IDs · '+width+' IDs per code',size+' 个输入 ID · 目标码单独编码为 '+width+' 个 ID'),'dim');
+ const stops={N:t('newline','换行'),E:t('EOS','结束标记'),C:t('limit','达到上限')};
+ for(const [label,[length,correct,stop]] of [[t('Full','整段'),a],[t('Split','分段'),b]]){
+  const row=add(panel,'div','','row');
+  add(row,'b',label);
+  add(row,'small',(correct?t('Correct','答对'):t('Incorrect','答错'))+' · '+length+' / 32 · '+stops[stop]);
+  const strip=add(panel,'div','','tokens');
+  strip.setAttribute('aria-hidden','true');
+  for(let i=1;i<=32;i++){
+   const cls=i>length?'':(!step||i<step?'same':i===step?'first':'different');
+   add(strip,'i','',cls+(i===length?' end':''));
+  }
+ }
+ const lead=Math.min(a[0],b[0])-step;
+ const when=!step?t('Identical generated IDs','生成的 ID 完全相同'):t('First difference at '+step,'第 '+step+' 步分歧')+' · '+
+ (lead?t(lead+(lead===1?' step':' steps')+' before first stop','距首次结束还有 '+lead+' 步'):t('at first stop','此时已有一侧结束'));
+ add(panel,'div',when,'summary');
+}
+function choose(i){
+ selected=i;
+ for(const btn of el('grid').children)btn.setAttribute('aria-pressed',Number(btn.value)===i);
+ const [seed,pos,w,size,sw,q,s]=pairs[i];
+ el('meta').textContent=t('Text #','原文 #')+(i+1)+t(' · Seed ',' · 种子 ')+seed+t(' · Position ',' · 位置 ')+pos+'%';
+ el('charts').replaceChildren();
+ graph(q,'Qwen2.5 · 0.5B','var(--q)',246,w);
+ graph(s,'SmolLM2 · 360M','var(--s)',size,sw);
+}
+function move(by){
+ choose(active[(active.indexOf(selected)+by+active.length)%active.length]);
+}
+function render(){
+ document.documentElement.lang=zh?'zh-CN':'en';
+ el('lang').textContent=t('简体中文','English');
+ el('headline').textContent=t('Both models flipped on just five texts','两种模型同时翻转的原文只有 5 条');
+ document.title='Veritas · '+el('headline').textContent;
+ el('intro').textContent=t('For each of 120 texts we compared sending the entire prompt with holding the final token for a second pass. A flip means only one schedule gave the right answer. Pick a text to see when the outputs diverged.','同一条提示可以一次送完，也可以把最后一个 token 留到第二次送入。仅一种方式答对就算翻转。点选原文编号，查看两种模型各自在第几步出现分歧。');
+ const labels={all:t('All texts','全部原文'),both:t('Both flip','都翻转'),q:t('Qwen only','仅 Qwen'),s:t('SmolLM2 only','仅 SmolLM2'),none:t('Neither','都未翻转')};
+ el('filters').replaceChildren();
+ for(const [key,label] of Object.entries(labels)){
+  const set=pairs.map((r,i)=>[r,i]).filter(([r])=>key==='all'||group(r)===key).map(([,i])=>i);
+  const b=add(el('filters'),'button');
+  add(b,'i','','dot '+key);
+  b.append(label+' '+set.length);
+  b.setAttribute('aria-pressed',filter===key);
+  if(key===filter)active=set;
+  b.onclick=()=>{filter=key;render();el('filters').querySelector('[aria-pressed=true]').focus()};
+ }
+ el('grid').replaceChildren();
+ for(const i of active){
+  const key=group(pairs[i]);
+  const b=add(el('grid'),'button',String(i+1),key);
+  b.value=i;
+  b.title=t('Text ','原文 ')+(i+1)+' · '+labels[key];
+  b.setAttribute('aria-label',b.title);
+  b.onclick=()=>{choose(i);if(el('detail').getBoundingClientRect().bottom>innerHeight)el('detail').scrollIntoView({block:'nearest'})};
+ }
+ el('prev').setAttribute('aria-label',t('Previous text','上一条'));
+ el('next').setAttribute('aria-label',t('Next text','下一条'));
+ el('legend').replaceChildren();
+ for(const [c,label] of [['#637985',t('Shared prefix','共同前缀')],['var(--hot)',t('First difference','首次分歧')],['linear-gradient(90deg,var(--q),var(--s))',t('Later IDs','分歧之后')],['linear-gradient(90deg,#edf0f1 70%,#142b34 70%)',t('Stop','结束')]]){
+  const n=add(el('legend'),'span');
+  add(n,'i').style.background=c;n.append(label);
+ }
+ el('rule').textContent=t('Every correct answer ended by step 14. How often did the outputs differ while both were still running? In 11 of 18 Qwen flips and 12 of 24 SmolLM2 flips. Each strip shows up to 32 generated IDs, including the stop.','正确答案都在 14 步内结束。两路都还没结束时就能发现多少次翻转？Qwen 有 11/18，SmolLM2 有 12/24。每行最多 32 个生成 ID，含结束步。');
+ el('method').textContent=t('Method & data ↗','方法与数据 ↗');
+ el('back').textContent=t('Test the 14-step rule','检验 14 步规则');
+ el('back').href='../holdout/'+t('','?zh');
+ choose(active.includes(selected)?selected:active[0]);
+}
+el('lang').onclick=()=>{zh=!zh;render()};
+el('prev').onclick=()=>move(-1);
+el('next').onclick=()=>move(1);
+render();
+</script>
+</html>
