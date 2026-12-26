@@ -31,19 +31,22 @@ def runner(name, path):
     presents=["present."+k.split(".",1)[1] for k in keys]
     empty={k:np.zeros((1,heads,0,64),np.float32) for k in keys}
 
-    def run(tokens, past=None, save=False):
+    def run(tokens, past=None, save=False, *, batched=False):
         past=empty if past is None else past
         start=past[keys[0]].shape[2]
-        end=start+len(tokens)
-        feed=dict(past,input_ids=np.asarray([tokens],np.int64),
-                  attention_mask=np.ones((1,end),np.int64),
-                  position_ids=np.arange(start,end,dtype=np.int64)[None,:])
+        ids=np.asarray(tokens if batched else [tokens],np.int64)
+        batch,length=ids.shape
+        check(past[keys[0]].shape[0]==batch,"cache batch")
+        end=start+length
+        positions=np.arange(start,end,dtype=np.int64)[None,:]
+        feed=dict(past,input_ids=ids,attention_mask=np.ones((batch,end),np.int64),
+                  position_ids=np.repeat(positions,batch,axis=0))
         x,*state=session.run(["logits"]+(presents if save else []),feed)
-        check(x.shape==(1,len(tokens),vocab) and x.dtype==np.float32,"logits")
+        check(x.shape==(batch,length,vocab) and x.dtype==np.float32,"logits")
         if save:
-            check(len(state)==len(keys) and all(t.shape==(1,heads,end,64) and
+            check(len(state)==len(keys) and all(t.shape==(batch,heads,end,64) and
                   t.dtype==np.float32 and np.isfinite(t).all() for t in state),"cache layout")
-        return x[0],dict(zip(keys,state))
+        return (x if batched else x[0]),dict(zip(keys,state))
     return run
 
 
