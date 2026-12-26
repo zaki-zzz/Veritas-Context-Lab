@@ -1,96 +1,86 @@
-# Veritas Context Lab · 上下文与推理可靠性实验
+# Veritas Context Lab · 大模型推理不变性与上下文实证实验室
 
-[English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
+**完全相同的输入 Token ID、温度设为 0，为什么贪心解码仍会给出不同答案？**
 
-[**换个搭档，第一名会变吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) 十个候选，五次调用。固定题面和行号，只换一起计算的词，本机 Windows 上量化 Qwen 有 **21/80** 题换了第一名，量化 SmolLM2 有 **10/80** 题。第 5 题可以切换到 Ubuntu 复测和逐行量化版本。[检查自己的分数表](results/replay/pairs/TOOLS.md) · [原始数据与对照](results/replay/pairs/README.md)
+[English](README.md) · [在线交互实验总览](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [最新配对换序交互图 (`v0.21`)](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) · [`llama.cpp` 评测方案](STUDY.md)
 
-[**一个换行符能改变多少答案？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/words/?zh&model=smol&row=6) 固定候选词得分，只用缓存重算结尾换行分，量化 Qwen 有 31/80 题、量化 SmolLM2 有 20/80 题换了首选。全精度 Qwen 为 0/80。[原始数据与对照](results/replay/words/README.md)。
+Veritas Context Lab 是一套零第三方依赖的 Python 命令行工具与可交互浏览器复现实验集，专门审计 **LLM 确定性推理中的隐蔽翻转与长上下文精确检索**：当输入 Token 数组逐位固定、`temperature = 0` 时，**同批搭档组合、KV 缓存结尾换行重算、分段预填充（Chunked Prefill）切分点、后文量化尺度统计以及槽位余量**如何改变模型的最终首选答案。
 
-[**相同的 11 个 token 能约掉吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/cancel/?zh&row=1&pair=46) 固定模型输出，只去掉共同项的得分，Qwen 有 4/68 条、SmolLM2 有 1/68 条提示改变了首选末位。Qwen 的第一条例子从 4 改选 6。[数据与对照](results/replay/cancel/README.md)。
+---
 
-[**只移动一处分词边界，九位数字后还会有影响吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/equal/?zh&mask=4) 在 Qwen 上保持文字、token 数和目标相同，612 个后续位置中有 28 处改变了两种读入方式的一致性。点击 AA 切换缓存来源，查看一条具体预测。[实验设计与数据](results/replay/equal/README.md)。
+## 核心实验发现（点击即可在浏览器免安装交互回放）
 
-[**平均值几乎没变，26 个位置却变了**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=fresh&row=30&after=3) 换一批提示，Qwen 的同文换码差值从 +2.551 变为 −0.011 个百分点。在 492 个共同位置中，14 处新增分歧，12 处消失。[原始数据与方法](results/replay/segment/README.md)。
+### 一、批处理配对、计分起点与 INT8 量化尺度敏感性（对比 FP32 零翻转基线）
 
-[**答案前加个空格有影响吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh) 给定正确前缀，Qwen 整段与分段输入的下一步分歧率从 3.801% 升至 4.751%。SmolLM2 的全部变化来自[第 90 条提示](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh&row=90)。[960 条条件预测轨迹与复算方法](results/replay/format/README.md)。
+| 实验专题 | 受控单一变量 | 固定题面上的实测翻转结果 | 交互回放与复算数据 |
+|---|---|---|---|
+| **同批搭档换序**（`v0.21`） | 每题 10 个候选词分 5 次调用，固定题面与行号，仅交换同次计算的搭档词 | Windows 本机 **Qwen INT8 有 21 / 80 题**换了第一名，**SmolLM2 INT8 有 10 / 80 题**换第一名，而 **Qwen FP32 为 0 / 80**；第 5 题可对比 Windows、Ubuntu 与逐行投影差异 | [交互回放 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) · [数据](results/replay/pairs/README.md) · [自测分数表](results/replay/pairs/TOOLS.md) |
+| **结尾换行符重算**（`v0.20`） | 固定候选词本身得分，仅切换整段前向与共用 KV 缓存分支重算末尾 `\n` 得分 | **Qwen INT8 改变 31 / 80 题**首选，**SmolLM2 INT8 改变 20 / 80 题**，**Qwen FP32 为 0 / 80** | [交互回放 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/words/?zh&model=smol&row=6) · [数据](results/replay/words/README.md) |
+| **共同前缀项相消**（`v0.19`） | 固定模型输出轨迹，仅调整计分起点去掉相同的 11 个共同 token 得分 | Qwen 在 **4 / 68 条**、SmolLM2 在 **1 / 68 条**提示上改变了首选数字（如首例 `4 → 6`） | [交互回放 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/cancel/?zh&row=1&pair=46) · [数据](results/replay/cancel/README.md) |
+| **后文改变前文量化分数** | 仅替换输入末尾 16 个 token，检查**前文位置**的预测分数向量 | **120 / 120 条**输入的前缀分数全部改变（其中 **3 / 120** 首选改变）；改为仅用前缀估计量化参数后，两项均降至 **0 / 120** | [实验方法与数据 →](results/scale/README.md) |
 
-[**换完能一致多久？**](results/replay/HORIZON.md) 固定同一批 29 条 Qwen 提示，22 条在两个方向上都跟对了下一步，连续八步都跟对的有 11 条。
+### 二、分段预填充（`246` vs. `245 + 1`）与分词边界漂移
 
-[**只换一个 token，后面能自己恢复吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/?zh) 换入对方第一个不同的 token 后，在仍需继续预测的方向中，Qwen 有 **55/130** 完整复现参考序列，SmolLM2 有 **63/86**。[查看全部 292 个方向和 76 次直接停止](results/replay/README.md)。
+| 实验专题 | 受控单一变量 | 固定题面上的实测翻转结果 | 交互回放与复算数据 |
+|---|---|---|---|
+| **末位 Token 分段送入** | 同一串 246 个输入 ID 一次送完 vs. 先送 245 个再用缓存补最后 1 个 | 120 对输出中 **77 对生成序列不同**，**13 对答案正误翻转**（3 道由对变错，10 道由错变对）；仅查首 token 会漏掉 13 次翻转中的 12 次 | [分段报告](results/prefill/README.md) · [分歧步数滑块 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/boundary/?zh)（[数据](results/boundary/README.md)） |
+| **移动一处分词边界**（`v0.18`） | 保持文字、token 总数与目标相同，仅移动一处分词边界 | 在 Qwen 后续 612 个位置中，有 **28 处**（最远跨越九位数字后）改变了两种读入方式的一致性 | [交互回放 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/equal/?zh&mask=4) · [数据](results/replay/equal/README.md) |
+| **均值掩盖的双向翻转** | 在新一批 492 个匹配位置上检验同文换码平均分差 | 平均差值跌至 `−0.011` 个百分点（看似无影响），实则掩盖了 **26 处双向翻转**（14 处新增分歧、12 处消失） | [交互回放 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/segment/?zh&set=fresh&row=30&after=3) · [数据](results/replay/segment/README.md) |
+| **前导空格与单 Token 纠偏** | 在答案前加一个空格，或换入对方第一个分歧 token | 加前导空格使 Qwen 分歧率由 `3.801%` 升至 `4.751%`；换入首个分歧 token 后，Qwen 有 **55 / 130**、SmolLM2 有 **63 / 86** 方向完整恢复参考序列 | [前导空格 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/format/?zh)（[数据](results/replay/format/README.md)） · [单步换入 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/?zh)（[数据](results/replay/README.md)、[持续长度](results/replay/HORIZON.md)、[空格案例](results/replay/SPACE.md)） |
+| **跨主机一致性与 14 步规则** | 对比 Windows 与 Ubuntu CPU 输出摘要，并在 20 个新种子上盲测 | SmolLM2 的 240 条输出（共 **2,738 个生成 ID**）跨双平台摘要完全一致；前 14 步检查在新样本上抓出全部 **18 / 18** 次正误翻转（另触发 68 次正误未变警报） | [双平台核对](results/family/LINUX.md)（`veritas/host_tokens.py`） · [模型对比 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/?zh)（[数据](results/family/README.md)） · [新种子盲测 →](https://zaki-zzz.github.io/Veritas-Context-Lab/results/holdout/?zh)（[数据](results/holdout/README.md)） |
 
-[**两次都答错，换入一个空格后答对**](results/replay/SPACE.md) 在一条 SmolLM2 提示上，借用第二个 token 又回到错误答案。另用完全相同的 260 个输入 ID 做四组切分对照。
+### 三、`llama.cpp` 长上下文精确检索与生成槽位余量
 
-[**两台 CPU 的输出一致吗？**](results/family/LINUX.md) Windows 和 Ubuntu 上 240 条 SmolLM2 输出共 2,738 个生成 ID，按输入和切分方案排序后，完整序列的摘要一致。[复核自己的结果](veritas/host_tokens.py)
+- **预分词整数数组防重分词漂移**：客户端预先分段取回 Token ID 并直接提交扁平整数数组，精确测量 12 位十六进制取回码在 `0%–100%` 不同深度下的命中率与流式吞吐：[24 次试跑演示](https://zaki-zzz.github.io/Veritas-Context-Lab/)（[PILOT.md](PILOT.md)） · [360 次主实验与 180 次复现](STUDY.md) · [全部实验导航](https://zaki-zzz.github.io/Veritas-Context-Lab/results/)（[results/README.md](results/README.md)）。
+- **输出上限与预留空间对照**：[10 与 32 token 输出上限](results/budget/README.md) · [答案词元宽度](https://zaki-zzz.github.io/Veritas-Context-Lab/results/width/)（[数据](results/width/README.md)） · [300 次槽位余量配对](https://zaki-zzz.github.io/Veritas-Context-Lab/results/headroom/)（[数据](results/headroom/README.md)） · [60 组固定输入对照](https://zaki-zzz.github.io/Veritas-Context-Lab/results/matched/)（[数据](results/matched/README.md)）。
 
-[**两路答案从哪一步开始不同？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/family/?zh) [方法与数据](results/family/README.md) 复用 120 条原文，两个模型只在其中 5 条上同时发生正误翻转。所有正确答案都在 14 步内结束。赶在任意一边结束前就出现分歧的，Qwen 有 11/18，SmolLM2 有 12/24。
+---
 
-[**20 个新种子，检验 14 步规则**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/holdout/?zh) 比较前 14 步，120 对新输入中的 18 次正误翻转全部被发现。另外 68 对正误未变也触发了警报。 [方案与数据](results/holdout/README.md)
+## 30 秒离线试用（仅需 Python 3.10+ 标准库）
 
-[**后文能改变前面的预测吗？**](results/scale/README.md) 替换末尾 16 个 token，120 条输入的前缀分数全部改变，其中 3 条首选改变。只用前缀估计量化参数后，两项都降到零。
+无需 `pip` 安装任何第三方依赖，直接生成合成基线与候选结果并输出独立 HTML 对比报告（合成候选中故意包含退化用例，`compare` 会按预期返回退出码 `1`）：
 
-[**答案从第几步开始不同？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/boundary/?zh) 只看首个 token 漏掉了 13 次正误翻转中的 12 次。拖动滑块，查看多比较几步会增加多少警报。[数据与实验方法](results/boundary/README.md)
-
-把同一串 246 个输入 token 一次送完，或者先送 245 个，再用缓存补最后一个，模型还会给出同一答案吗？
-
-在一组固定的 ONNX 实验里，120 对输出中有 77 对生成序列不同，13 对的答案正误发生变化。完整输入答对 29 道，分段答对 36 道，其中 3 道由对变错，10 道由错变对。[逐对数据与复现](results/prefill/README.md)
-
-已有研究比较了[前缀缓存与量化](https://arxiv.org/abs/2609.04748)和[推理配置差异](https://arxiv.org/abs/2506.09501)。本项目提供单模型、固定输入、明确切分位置的配对记录，可以追踪哪一条输出、哪一种停止事件和哪项评分发生了变化。
-
-## 离线试用
-
-使用 Python 3.10+ 在仓库根目录执行。以下命令只需标准库，合成样例用于熟悉报告。输出文件必须是新路径。
-
-~~~sh
+```sh
 python -m veritas fixture --variant baseline -o baseline.jsonl
 python -m veritas fixture --variant candidate -o candidate.jsonl
 python -m veritas report candidate.jsonl --baseline baseline.jsonl -o report.html
 python -m veritas compare baseline.jsonl candidate.jsonl -o changes.json
-~~~
+```
 
-打开 `report.html` 查看逐条变化。想核查前面的研究结论，可运行以下命令。
+运行内置实验核查器与单元测试套件：
 
-~~~sh
+```sh
 python -m veritas.prefill_audit
-python verify_results.py
 python -B -m unittest discover -v
-~~~
+```
 
-[输入固定对照](results/matched/README.md) · [预留空间](results/headroom/README.md) · [答案长度](results/width/README.md) · [生成上限](results/budget/README.md) · [分段处理](results/prefill/README.md)。多项实验复用了同一批提示，样本量按具体对照计算。
+---
 
-## 接入本地 llama.cpp
+## 接入本机 `llama.cpp` 服务
 
-先启动兼容的本机服务，确认上下文容量和输出预算适合自己的设备。以下网格运行 45 次。客户端只接受本机回环 HTTP，忽略代理并拒绝重定向。
+仅 `veritas run` 会发起网络请求，且严格限制为本机数字回环地址（`127.0.0.1` / `[::1]`，忽略代理环境变量并拒绝重定向）。启动开启了 `/tokenize` 与 `/completion` 的本机 `llama.cpp` 服务后执行：
 
-~~~sh
-python -m veritas run --url http://127.0.0.1:8080 --label "local build A" --lengths 2048,8192,32768 --positions 0,10,50,90,100 --trials 3 --seed 42 --max-output 32 --timeout 120 -o run-a.jsonl
+```sh
+python -m veritas run --url http://127.0.0.1:8080 --label "local build A" \
+    --lengths 2048,8192,32768 --positions 0,10,50,90,100 \
+    --trials 3 --seed 42 --max-output 32 --timeout 120 -o run-a.jsonl
 python -m veritas report run-a.jsonl -o run-a.html
-~~~
-
-每个试次从种子生成一条目标记录、一个 12 位十六进制答案及干扰记录。位置表示目标之前填充内容的百分比。程序先分词，再直接提交整数 ID 数组，保留完整输入的长度与摘要。每个案例完成后写入一条 JSONL。温度为零，遇换行停止。
-
-## 读懂结果
-
-| 标记 | 依据 |
-|---|---|
-| error | 构造、网络、解码或流式响应失败 |
-| truncated | 服务明确报告发生截断 |
-| input_shortfall | 服务报告的输入数量低于提交数量 |
-| unverified | 数量超出提交量，或缺乏可用的完整输入证据 |
-| hit | 输入证据完整，去除两端空白后区分大小写精确命中 |
-| output_limit | 未命中，服务报告达到生成上限 |
-| miss | 输入证据完整，未命中且未报告输出上限 |
-
-检索率只计入 hit 和 miss。单凭答错无法判断输入被截断。首 token 时间从发出请求计到首个含 ID 或非空内容的事件。端到端吞吐量包含输入处理，解码吞吐量使用服务器报告的解码时间。没有足够证据的指标留空。
-
-## 比较两个版本
-
-换一个标签和文件名重复相同网格，再运行以下命令。
-
-~~~sh
+# 换配置跑出 run-b.jsonl 后对比：
 python -m veritas compare run-a.jsonl run-b.jsonl --tolerance-pct 15
-python -m veritas report run-b.jsonl --baseline run-a.jsonl --tolerance-pct 15 -o comparison.html
-~~~
+```
 
-配对要求案例编号、输入摘要、预期答案和生成上限一致。命中变未命中、失去评分资格、首 token 等待时间增长或端到端吞吐量下降超过阈值，都会标记为退化。默认阈值为 20%，上例设为 15%。查看单条记录时留意计时噪声。
+## 输入证据与结果判定标准
 
-实验设计、开发、运行、分析与写作使用 AI 辅助。
+单凭模型答错不能推断上下文被截断。Veritas 结合服务端原生终止事件报告的 `evaluated_tokens` 与 `truncated` 按序严格归类（仅 `hit` 与 `miss` 计入有效检索率分母）：
+
+| 标记 | 判定依据 |
+|---|---|
+| `error` | 构造、本机回环连接、解码或流式响应失败（含缺少原生结束事件） |
+| `truncated` | 服务端明确报告发生上下文截断（即使碰巧猜中答案也归入此类） |
+| `input_shortfall` | 服务端报告的实际评估 token 数低于提交数组长度 |
+| `unverified` | 报告数量超出提交量，或缺少完整输入证据 |
+| `hit` | 完整输入证据确认 + 去除首尾空白后区分大小写精确命中 12 位目标码 |
+| `output_limit` | 完整输入证据确认 + 未命中且服务端报告达到生成长度上限 |
+| `miss` | 完整输入证据确认 + 未命中且未达到生成长度上限 |
+
+*适用边界说明：上述翻转计数均针对固定合成题面与特定量化 ONNX / `llama.cpp` 构建的受控成对实验（相关文献参见 [arXiv:2609.04748](https://arxiv.org/abs/2609.04748)、[arXiv:2506.09501](https://arxiv.org/abs/2506.09501)），不外推为通用聊天场景的整体质量排名。*
