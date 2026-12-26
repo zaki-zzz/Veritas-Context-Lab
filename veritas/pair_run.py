@@ -13,9 +13,14 @@ from .words_run import cache_digest, runner
 
 
 def measure(run, row, meta):
-    import numpy as np
     prefix = row["prompt"] + row["common"]
-    x, state = run(prefix, save=True)
+    return decode_pairs(run, row, meta, run(prefix, save=True))
+
+
+def decode_pairs(decode, row, meta, cached):
+    import numpy as np
+    x, state = cached
+    del cached
     check(np.isfinite(x[-1]).all(), "prefix logits")
     twins = {k: np.repeat(t, 2, axis=0) for k, t in state.items()}
     record = dict(meta=meta, cache=cache_digest(state), prefix=digest(x[-1]),
@@ -24,7 +29,7 @@ def measure(run, row, meta):
 
     def edge(i, j):
         ids = [[row["words"][i]], [row["words"][j]]]
-        out, _ = run(ids, past=twins, batched=True)
+        out, _ = decode(ids, past=twins, batched=True)
         check(np.isfinite(out).all(), "paired logits")
         return [i, j, *[logp(v, [row["newline"]])[0] for v in out[:, 0]],
                 *map(digest, out[:, 0])]

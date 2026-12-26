@@ -1,0 +1,64 @@
+{
+  "source": "Devin Ubuntu runs with independent Fraction analysis. Verified downloaded records locally. Matching files share the original JSONL. Differing records are included separately.",
+  "host": "Ubuntu 22.04.5, Linux 6.8.0-1060-aws x86_64",
+  "python": "3.13.12",
+  "ort": "1.32.0",
+  "numpy": "2.5.5",
+  "tokenizers": "1.0.1",
+  "threads": 5,
+  "smol": {
+    "collector": "3a2f8d9e01057c797ce39e20dee146ab3bc792ea",
+    "indices": [
+      1,
+      2,
+      21,
+      22,
+      41,
+      42,
+      61,
+      62
+    ],
+    "leaders": [
+      0,
+      9,
+      0,
+      2,
+      0,
+      9,
+      0,
+      9
+    ],
+    "schedules_per_leader": 120,
+    "reversals": [
+      1,
+      2,
+      21,
+      41,
+      42,
+      61,
+      62
+    ],
+    "varying": 8,
+    "repeated": 8,
+    "caches": 8,
+    "sha256": "87af935dda0aa239bcce0094a528973a8e15839626d88d9d1aa9b9705a9ced17",
+    "sha256_by_index": [
+      "5378b09caefca440752652aa608e711b3df6d897bf52533fb0bc3076e47d56cd",
+      "325f5347def2553a6ad5d03b6342daca27c17f0229b8a8feb9c0efc64ff7de1d",
+      "0a5ce3b7f72bb80ae11e4557372635278030ef7f9d6c778be4206843844c2b8d",
+      "8d02b425aa26ceeddae36601cfa2005206d0bd6fa22a1f86dada4e38c6b960b9",
+      "5fad03b2e086e8f4786854fba6f8e23716a7153750f9680d96d1caecfd1435bd",
+      "3770c35e425e75ad589498874d068e1ce88a8dfa46433f8e8fdebb8145ba7892",
+      "8aaf36f1879566a1131b948064cd77134f9942aec3d4960d49bc3bb6f4b0703b",
+      "404275a20cade933845a8689d4a6b367aede3693ca3aea96a1bed996894f6edd"
+    ]
+  },
+  "qwen": {
+    "collector": "013f87f97584ac044e0c26cc8a26db73c9ec78f3",
+    "index": 5,
+    "control": "dbc2f0f53a5b3466fad953c41e4b5d061603f0aa59981cabc29b124b64d3d89f",
+    "record": "8fe56ff7cbbf01e9d928da038ba568e219a38743c9aabffa7f503165bb59c87a",
+    "leader": 9,
+    "swaps": 0
+  }
+}

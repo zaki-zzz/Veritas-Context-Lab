@@ -132,6 +132,9 @@ def main():
     from veritas.cancel_audit import build as cancellation
     print("Fixed-logit reversals", {m: d["full"]["all"]["pairs"]["JS"]["prompts"]
                                      for m, d in cancellation().items()})
+    from veritas.pair_audit import build as check_assignments
+    assignments = check_assignments()
+    print("Fixed-slot leader changes", [item["fixed"]["changed"] for item in assignments.values()])
     from veritas.words_audit import build as check_words
     words = check_words()
     print('Newline winners changed', [words[m]['all']['pairs']['RK']['changed'] for m in ('qwen','smol','fp')])

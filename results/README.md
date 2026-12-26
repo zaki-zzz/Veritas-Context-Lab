@@ -1,5 +1,7 @@
 # At the edge of a context slot
 
+[Swap partners. Who wins? · 交换搭档实验](replay/pairs/README.md) · [Check your own score matrix · 检查自己的分数表](replay/pairs/TOOLS.md)
+
 [Fixed-length follow-up · answer tokenization](width/README.md) · [120 interactive pairs](https://zaki-zzz.github.io/Veritas-Context-Lab/results/width/)
 
 [Interactive results](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Study protocol](../STUDY.md) · [Separate pilot](../PILOT.md)

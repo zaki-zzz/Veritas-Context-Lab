@@ -2,6 +2,8 @@
 
 [English](README.md) · [交互图表](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [实验记录](results/README.md)
 
+[**换个搭档，第一名会变吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) 十个候选，五次调用。固定题面和行号，只换一起计算的词，本机 Windows 上量化 Qwen 有 **21/80** 题换了第一名，量化 SmolLM2 有 **10/80** 题。第 5 题可以切换到 Ubuntu 复测和逐行量化版本。[检查自己的分数表](results/replay/pairs/TOOLS.md) · [原始数据与对照](results/replay/pairs/README.md)
+
 [**一个换行符能改变多少答案？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/words/?zh&model=smol&row=6) 固定候选词得分，只用缓存重算结尾换行分，量化 Qwen 有 31/80 题、量化 SmolLM2 有 20/80 题换了首选。全精度 Qwen 为 0/80。[原始数据与对照](results/replay/words/README.md)。
 
 [**相同的 11 个 token 能约掉吗？**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/cancel/?zh&row=1&pair=46) 固定模型输出，只去掉共同项的得分，Qwen 有 4/68 条、SmolLM2 有 1/68 条提示改变了首选末位。Qwen 的第一条例子从 4 改选 6。[数据与对照](results/replay/cancel/README.md)。

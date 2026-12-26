@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veritas · Swap partners</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='12' width='19' height='19' rx='3' fill='%23ffba79'/%3E%3Crect x='1' y='1' width='19' height='19' rx='3' fill='%2300695f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="layout.css">
+<script src="data.js" defer></script>
+<script src="view.js" defer></script>
+</head>
+<body>
+<header><a href="https://github.com/zaki-zzz/Veritas-Context-Lab"><i></i> VERITAS <span>/</span> CONTEXT LAB</a><button id="lang">中文</button></header>
+<main>
+<div id="tag" class="mono"></div>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div class="bar">
+  <label><span id="modelLabel"></span><select id="model"></select></label>
+  <label><span id="rowLabel"></span><select id="row"></select></label>
+  <button id="example"></button><button id="next"></button>
+</div>
+<details><summary id="question"></summary><pre id="prompt"></pre></details>
+<div id="caseControls">
+  <div id="caseButtons"><button id="local"></button><button id="ubuntu"></button><button id="split"></button></div>
+  <p id="caseNote"></p>
+</div>
+<section class="lab">
+  <div class="board">
+    <div class="line"><h2 id="pairsHeading"></h2><span class="mono" id="order"></span></div>
+    <p id="guide"></p>
+    <div id="matrix"><div id="left"></div><svg viewBox="0 0 100 250" preserveAspectRatio="none" aria-hidden="true"></svg><div id="right"></div></div>
+    <div class="bar"><button id="swap"></button><button id="reset"></button></div>
+  </div>
+  <div class="result">
+    <div id="winning" aria-live="polite" aria-atomic="true"></div>
+    <div class="micro"><span>#</span><span id="wordText"></span><span id="scoreText"></span><span id="changeText"></span></div>
+    <ol id="ranking"></ol>
+    <p id="note"></p>
+  </div>
+</section>
+<section class="spread">
+  <div class="line"><h2 id="allHeading"></h2><span id="total" class="mono"></span></div>
+  <p id="summary"></p><div id="legend"></div>
+  <div id="cells" role="group" aria-labelledby="allHeading"></div>
+  <div class="line"><p id="exchange"></p><button id="worst"></button></div>
+  <p id="extra"></p>
+</section>
+<section class="methods">
+  <h2 id="method"></h2>
+  <p id="formula"></p>
+  <a id="raw" href="qwen.jsonl"></a> · <a id="tools" href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/results/replay/pairs/TOOLS.md"></a> · <a id="full" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/replay/pairs"></a>
+</section>
+</main>
+</body>
+</html>

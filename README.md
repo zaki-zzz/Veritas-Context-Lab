@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md)
 
+[**Swap partners. Who wins?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?en&row=5) Ten answers, five calls. Just changing which words shared a call changed the winner on **21/80 Qwen INT8** and **10/80 SmolLM2 INT8** questions on Windows. On question 5, try the second host and the experimental row-local decoder. [Test your own scorer](results/replay/pairs/TOOLS.md) · [Data and controls](results/replay/pairs/README.md)
+
 [**What can one newline change?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/words/?en&model=smol&row=6) Holding word scores fixed, rescoring the final newline from a saved cache changed the winner on 31/80 Qwen INT8, 20/80 SmolLM2 INT8 and 0/80 Qwen FP32 questions. [Scores and controls](results/replay/words/README.md).
 
 [**Can the same eleven tokens cancel?**](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/cancel/?en&row=1&pair=46) On fixed outputs, dropping the shared scores changed the top digit on 4/68 Qwen and 1/68 SmolLM2 prompts. In the first Qwen example, 4 gives way to 6. [Data and controls](results/replay/cancel/README.md).
