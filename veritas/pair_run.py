@@ -38,7 +38,7 @@ def measure(run, row, meta):
     return record
 
 
-def collect(name, root, output, indices):
+def setup(name, root):
     import numpy as np
     import onnxruntime as ort
     import tokenizers
@@ -50,7 +50,11 @@ def collect(name, root, output, indices):
     check((np.__version__, ort.__version__, tokenizers.__version__) ==
           (env["numpy"], env["ort"], env["tokenizers"]), "environment")
     tok = tokenizers.Tokenizer.from_file(str(tokpath)).compile()
-    run = runner(m, path)
+    return env, m, tok, runner(m, path)
+
+
+def collect(name, root, output, indices):
+    env, m, tok, run = setup(name, root)
     folder = output / name
     folder.mkdir(exist_ok=True, parents=True)
     start = time.monotonic()
