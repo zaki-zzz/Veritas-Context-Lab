@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veritas · One newline</title>
+<link rel="stylesheet" href="layout.css">
+<script defer src="data.js"></script>
+<script defer src="view.js"></script>
+</head>
+<body>
+<header><a href="https://github.com/zaki-zzz/Veritas-Context-Lab">VERITAS <b> / </b> CONTEXT LAB</a><button id="lang">中文</button></header>
+<main>
+<p class="eyebrow" id="kicker"></p>
+<h1 id="headline"></h1><p id="intro"></p>
+<nav id="models">
+<button data-model="smol">SmolLM2 360M <b>INT8</b></button>
+<button data-model="qwen">Qwen2.5 0.5B <b>INT8</b></button>
+<button data-model="fp">Qwen2.5 0.5B <b>FP32</b></button>
+</nav>
+<div class="spread">
+<section class="panel">
+<h2 id="overview"></h2>
+<p id="counts"></p>
+<div id="grid"></div>
+<div id="legend"></div>
+<p id="help" class="muted"></p>
+</section>
+<section id="right" class="panel">
+<div class="line"><span id="index"></span><button id="next"></button></div>
+<h2 id="question"></h2>
+<p id="expected"></p>
+<div id="winner"></div>
+<div id="margins"></div>
+<div class="mix">
+<label for="path" id="pathLabel"></label>
+<input type="range" id="path" min="0" max="1000" value="0">
+<output id="sim" for="path"></output><p id="contact"></p>
+</div>
+<details><summary id="show"></summary><pre id="prompt"></pre></details>
+</section>
+</div>
+<section class="panel sheet">
+<h2 id="scores"></h2><p id="guide"></p>
+<table>
+<thead id="labels"></thead>
+<tbody id="rank"></tbody>
+</table>
+<p class="muted" id="note"></p>
+</section>
+<footer><a id="report" href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/results/replay/words"></a>
+<a id="plan" href="https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/results/replay/WORDS-PLAN.md"></a>
+<a id="raw" download></a><a id="totals" href="summary.json"></a></footer>
+</main>
+</body>
+</html>

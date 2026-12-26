@@ -132,6 +132,9 @@ def main():
     from veritas.cancel_audit import build as cancellation
     print("Fixed-logit reversals", {m: d["full"]["all"]["pairs"]["JS"]["prompts"]
                                      for m, d in cancellation().items()})
+    from veritas.words_audit import build as check_words
+    words = check_words()
+    print('Newline winners changed', [words[m]['all']['pairs']['RK']['changed'] for m in ('qwen','smol','fp')])
     from veritas.cancel_extension import build as precision, check_ubuntu
     print("Matching candidate passes across hosts", check_ubuntu())
     print("Paired FP32 prompts", precision()["combined"]["full"]["all"]["prompts"])

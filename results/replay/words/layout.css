@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+:root{--ink:#142d32;--hint:#4e6567;--line:#d7e0df;--teal:#086650;--orange:#b54715;--purple:#63509f}
+body{background:#f5f6f1;color:var(--ink);margin:0;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main,header{width:min(1110px,94%);margin:auto}
+header,footer,nav,.line,#legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:1px}
+header a{text-decoration:none;font-weight:800}
+header b,.eyebrow,.r{color:var(--teal)}
+a{color:inherit;text-underline-offset:4px}
+button{border:1px solid var(--line);background:white;border-radius:7px;padding:8px 13px;color:inherit;font:600 14px/1.45 inherit;cursor:pointer;font-family:inherit;font-weight:600}
+button:hover{border-color:var(--ink)}
+button:focus-visible,summary:focus-visible{outline:3px dashed #136bb9;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button b{opacity:.8;font-size:11px}
+h1,h2,p{margin:0}
+h1{text-wrap:balance;font-size:clamp(32px,4.4vw,56px);line-height:1.14;letter-spacing:-.035em}
+h2{font-size:22px;line-height:1.35;margin-bottom:7px}
+.eyebrow,#index{font:bold 13px ui-monospace,monospace;letter-spacing:.06em}
+.eyebrow{margin:34px 0 12px}
+#intro,#guide,#counts,#expected{color:var(--hint)}
+#intro{margin:14px 0 23px;max-width:865px;font-size:17px}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+#grid{display:grid;grid-template-columns:auto repeat(10,1fr);align-items:center;gap:5px;margin:15px 0;font:600 13px system-ui,sans-serif}
+#grid span{padding-right:6px}
+#grid button{font:600 12px/1 ui-monospace,monospace;border-radius:4px;border:0;height:28px;padding:0}
+#grid button:hover,#grid button[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+#grid button:focus-visible{outline:2px dashed #176bae}
+.gain{background:var(--teal);color:white}.loss{background:var(--orange);color:white}.other{background:var(--purple);color:white}.same{background:#e6eeeb;color:#425759}
+#legend{font-size:13px;gap:6px 14px}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.muted{font-size:13px;color:var(--hint);margin-top:13px}
+#question{margin-top:20px}
+#winner{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 14px}
+#winner div{border-radius:8px;background:#eef6f2;padding:14px;font-size:14px}
+#winner div+div{background:#f4f1fc}
+#winner strong{display:block;font-size:clamp(20px,2.6vw,32px);line-height:1.35;overflow-wrap:anywhere}
+.k{color:#604194}
+#margins{font-size:14px}
+details{margin-top:16px}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f8f5;padding:12px}
+table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right}
+th:first-child{text-align:left}
+thead{background:#f4f7f5}
+td strong{background:#fff0c5;border-radius:4px;padding:2px}
+.bar{position:relative;background:linear-gradient(90deg,transparent 49.5%,#94a8a6 49.5% 50.5%,transparent 50.5%);height:15px}
+.bar i{position:absolute;top:3px;height:9px;border-radius:2px}
+footer{padding:20px 0 45px;gap:24px;font-size:14px}
+@media(max-width:900px){.spread{grid-template-columns:1fr}}
+@media(max-width:680px){
+.panel{padding:14px 12px}
+nav{gap:5px}nav button{flex:1;padding:8px 3px;font-size:12px}button b{display:block}
+#grid{gap:4px;font-size:11px}#grid span{padding-right:0}
+#grid button{font-size:10px}
+#intro{font-size:15px}.eyebrow{margin-top:22px}
+h2{font-size:19px}#legend{font-size:12px}
+th,td{padding:9px 2px}table{font-size:clamp(10px,2.75vw,13px)}
+.trace{display:none}#winner div{padding:10px}footer{gap:12px}
+#guide,#counts{font-size:14px}
+}
+.mix{margin:14px 0 5px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.mix input{display:block;width:100%;margin:9px 0;accent-color:var(--teal)}
+.mix output{font-weight:700}
+.mix p{color:var(--hint);margin-top:3px}

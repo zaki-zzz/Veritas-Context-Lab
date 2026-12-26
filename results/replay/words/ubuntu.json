@@ -1,0 +1,42 @@
+{
+  "source": "Devin agent report. Same collector, separate Fraction analysis. Only reported summaries retained here.",
+  "collector": "b1d6b281f25a7d7cee781b5d34e2d4fab72c81a4",
+  "model": "smol",
+  "host": "Ubuntu 22.04.5 LTS, Intel Xeon Processor, 2 logical CPUs",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "ort": "1.32.0",
+  "tokenizers": "1.0.1",
+  "seconds": 1027,
+  "n": 80,
+  "calls": 1680,
+  "sha256": "5d3c7b243310c8f9e88e5ac4fafb85a9e1f42f4cf065d439a7e221effd2fbe8f",
+  "reversals": 359,
+  "changed": 20,
+  "indices": [
+    6,
+    9,
+    12,
+    16,
+    22,
+    23,
+    28,
+    31,
+    33,
+    40,
+    53,
+    54,
+    58,
+    66,
+    70,
+    72,
+    74,
+    75,
+    76,
+    78
+  ],
+  "correct": {
+    "R": 45,
+    "K": 48
+  }
+}

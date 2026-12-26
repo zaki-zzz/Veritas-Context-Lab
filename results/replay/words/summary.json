@@ -1,0 +1,3576 @@
+{
+  "fp": {
+    "all": {
+      "contact": {
+        "first_outside": 0,
+        "median_t": null,
+        "n": 0,
+        "would_miss": 0
+      },
+      "correct": {
+        "J": 75,
+        "K": 75,
+        "P": 77,
+        "R": 75,
+        "S": 75
+      },
+      "max_drift": 1.4815574569837509e-05,
+      "median_drift": 2.9339800855510134e-06,
+      "n": 80,
+      "newline_changed": 800,
+      "newline_score_changed": 800,
+      "pairs": {
+        "JK": {
+          "both_positions": 0,
+          "changed": 0,
+          "clear": 0,
+          "gained": 0,
+          "indices": [],
+          "lost": 0,
+          "prompts": 0,
+          "registers": 0,
+          "reversals": 0,
+          "robust_pairs": 0,
+          "robust_prompts": 0,
+          "safe": 80,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "JS": {
+          "both_positions": 0,
+          "changed": 0,
+          "clear": 0,
+          "gained": 0,
+          "indices": [],
+          "lost": 0,
+          "prompts": 0,
+          "registers": 0,
+          "reversals": 0,
+          "robust_pairs": 0,
+          "robust_prompts": 0,
+          "safe": 80,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "RK": {
+          "both_positions": 0,
+          "changed": 0,
+          "clear": 0,
+          "gained": 0,
+          "indices": [],
+          "lost": 0,
+          "prompts": 0,
+          "registers": 0,
+          "reversals": 0,
+          "robust_pairs": 0,
+          "robust_prompts": 0,
+          "safe": 80,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "SK": {
+          "both_positions": 0,
+          "changed": 0,
+          "clear": 0,
+          "gained": 0,
+          "indices": [],
+          "lost": 0,
+          "prompts": 0,
+          "registers": 0,
+          "reversals": 0,
+          "robust_pairs": 0,
+          "robust_prompts": 0,
+          "safe": 80,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "SR": {
+          "both_positions": 0,
+          "changed": 0,
+          "clear": 0,
+          "gained": 0,
+          "indices": [],
+          "lost": 0,
+          "prompts": 0,
+          "registers": 0,
+          "reversals": 0,
+          "robust_pairs": 0,
+          "robust_prompts": 0,
+          "safe": 80,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "shared_changed": 0,
+      "tied": {
+        "J": 0,
+        "K": 0,
+        "P": 0,
+        "R": 0,
+        "S": 0
+      }
+    },
+    "calls": 1680,
+    "file_sha256": "dd344b16fc0180d0af3fb416b0b7d7a9929094f4bebf5e094253cec4db540d2e",
+    "groups": {
+      "animal": {
+        "contact": {
+          "first_outside": 0,
+          "median_t": null,
+          "n": 0,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 20,
+          "K": 20,
+          "P": 20,
+          "R": 20,
+          "S": 20
+        },
+        "max_drift": 1.4815574569837509e-05,
+        "median_drift": 3.6207360469830974e-06,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 0,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "city": {
+        "contact": {
+          "first_outside": 0,
+          "median_t": null,
+          "n": 0,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 20,
+          "K": 20,
+          "P": 20,
+          "R": 20,
+          "S": 20
+        },
+        "max_drift": 1.3215997640259047e-05,
+        "median_drift": 2.85108717523741e-06,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 0,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "color": {
+        "contact": {
+          "first_outside": 0,
+          "median_t": null,
+          "n": 0,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 20,
+          "K": 20,
+          "P": 20,
+          "R": 20,
+          "S": 20
+        },
+        "max_drift": 1.3617248816544247e-05,
+        "median_drift": 2.830861754787861e-06,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 0,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "first": {
+        "contact": {
+          "first_outside": 0,
+          "median_t": null,
+          "n": 0,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 40,
+          "K": 40,
+          "P": 40,
+          "R": 40,
+          "S": 40
+        },
+        "max_drift": 1.4815574569837509e-05,
+        "median_drift": 3.0996501978464153e-06,
+        "n": 40,
+        "newline_changed": 400,
+        "newline_score_changed": 400,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 0,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "last": {
+        "contact": {
+          "first_outside": 0,
+          "median_t": null,
+          "n": 0,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 35,
+          "K": 35,
+          "P": 37,
+          "R": 35,
+          "S": 35
+        },
+        "max_drift": 1.2247002834087084e-05,
+        "median_drift": 2.863144566767062e-06,
+        "n": 40,
+        "newline_changed": 400,
+        "newline_score_changed": 400,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 40,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 0,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "symbol": {
+        "contact": {
+          "first_outside": 0,
+          "median_t": null,
+          "n": 0,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 15,
+          "K": 15,
+          "P": 17,
+          "R": 15,
+          "S": 15
+        },
+        "max_drift": 1.2247002834087084e-05,
+        "median_drift": 2.9763072557642545e-06,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 0,
+            "clear": 0,
+            "gained": 0,
+            "indices": [],
+            "lost": 0,
+            "prompts": 0,
+            "registers": 0,
+            "reversals": 0,
+            "robust_pairs": 0,
+            "robust_prompts": 0,
+            "safe": 20,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 0,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      }
+    },
+    "sha256": "dea1cc99bfaa38a52e467fae3139ee637eb6a66ceaa5e75ac655a9dd8e39d118"
+  },
+  "qwen": {
+    "all": {
+      "contact": {
+        "first_outside": 10,
+        "median_t": 0.5971867724784953,
+        "n": 31,
+        "would_miss": 7
+      },
+      "correct": {
+        "J": 23,
+        "K": 30,
+        "P": 34,
+        "R": 24,
+        "S": 23
+      },
+      "max_drift": 8.512113561012715,
+      "median_drift": 0.7349310268943503,
+      "n": 80,
+      "newline_changed": 800,
+      "newline_score_changed": 800,
+      "pairs": {
+        "JK": {
+          "both_positions": 13,
+          "changed": 46,
+          "clear": 46,
+          "gained": 16,
+          "indices": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            32,
+            36,
+            37,
+            38,
+            39,
+            42,
+            44,
+            45,
+            47,
+            49,
+            51,
+            52,
+            55,
+            56,
+            57,
+            58,
+            62,
+            67,
+            68,
+            69,
+            70,
+            72,
+            73,
+            76,
+            77,
+            80
+          ],
+          "lost": 9,
+          "prompts": 80,
+          "registers": 33,
+          "reversals": 974,
+          "robust_pairs": 974,
+          "robust_prompts": 80,
+          "safe": 1,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "JS": {
+          "both_positions": 6,
+          "changed": 27,
+          "clear": 27,
+          "gained": 5,
+          "indices": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            13,
+            18,
+            21,
+            22,
+            27,
+            31,
+            32,
+            33,
+            34,
+            38,
+            39,
+            42,
+            44,
+            46,
+            53,
+            56,
+            58,
+            69,
+            70,
+            71,
+            75,
+            76
+          ],
+          "lost": 5,
+          "prompts": 79,
+          "registers": 21,
+          "reversals": 515,
+          "robust_pairs": 515,
+          "robust_prompts": 79,
+          "safe": 7,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "RK": {
+          "both_positions": 4,
+          "changed": 31,
+          "clear": 31,
+          "gained": 10,
+          "indices": [
+            1,
+            3,
+            5,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            26,
+            32,
+            34,
+            36,
+            37,
+            39,
+            47,
+            50,
+            52,
+            53,
+            55,
+            57,
+            58,
+            59,
+            62,
+            64,
+            70,
+            73,
+            75,
+            77,
+            80
+          ],
+          "lost": 4,
+          "prompts": 80,
+          "registers": 27,
+          "reversals": 637,
+          "robust_pairs": 637,
+          "robust_prompts": 80,
+          "safe": 7,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "SK": {
+          "both_positions": 12,
+          "changed": 44,
+          "clear": 44,
+          "gained": 16,
+          "indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            23,
+            24,
+            26,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            42,
+            45,
+            46,
+            47,
+            49,
+            51,
+            52,
+            53,
+            55,
+            57,
+            62,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            75,
+            77,
+            80
+          ],
+          "lost": 9,
+          "prompts": 80,
+          "registers": 32,
+          "reversals": 821,
+          "robust_pairs": 821,
+          "robust_prompts": 80,
+          "safe": 2,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "SR": {
+          "both_positions": 6,
+          "changed": 25,
+          "clear": 25,
+          "gained": 6,
+          "indices": [
+            1,
+            7,
+            9,
+            23,
+            24,
+            31,
+            32,
+            33,
+            38,
+            42,
+            45,
+            46,
+            49,
+            50,
+            51,
+            58,
+            59,
+            62,
+            64,
+            67,
+            68,
+            69,
+            71,
+            72,
+            80
+          ],
+          "lost": 5,
+          "prompts": 78,
+          "registers": 19,
+          "reversals": 392,
+          "robust_pairs": 392,
+          "robust_prompts": 78,
+          "safe": 20,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "shared_changed": 80,
+      "tied": {
+        "J": 0,
+        "K": 0,
+        "P": 0,
+        "R": 0,
+        "S": 0
+      }
+    },
+    "calls": 1680,
+    "file_sha256": "f6c7c68f39ef242c0ed598fdd3a47aa1d4cd0bf25c9714fae37f252028edefb2",
+    "groups": {
+      "animal": {
+        "contact": {
+          "first_outside": 2,
+          "median_t": 0.623716233556252,
+          "n": 6,
+          "would_miss": 1
+        },
+        "correct": {
+          "J": 6,
+          "K": 7,
+          "P": 9,
+          "R": 7,
+          "S": 5
+        },
+        "max_drift": 6.172070068793024,
+        "median_drift": 0.617821221100014,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 3,
+            "changed": 11,
+            "clear": 11,
+            "gained": 3,
+            "indices": [
+              21,
+              22,
+              23,
+              24,
+              26,
+              27,
+              32,
+              36,
+              37,
+              38,
+              39
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 8,
+            "reversals": 247,
+            "robust_pairs": 247,
+            "robust_prompts": 20,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 3,
+            "changed": 9,
+            "clear": 9,
+            "gained": 1,
+            "indices": [
+              21,
+              22,
+              27,
+              31,
+              32,
+              33,
+              34,
+              38,
+              39
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 6,
+            "reversals": 147,
+            "robust_pairs": 147,
+            "robust_prompts": 20,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 6,
+            "clear": 6,
+            "gained": 1,
+            "indices": [
+              26,
+              32,
+              34,
+              36,
+              37,
+              39
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 6,
+            "reversals": 161,
+            "robust_pairs": 161,
+            "robust_prompts": 20,
+            "safe": 4,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 4,
+            "changed": 11,
+            "clear": 11,
+            "gained": 3,
+            "indices": [
+              23,
+              24,
+              26,
+              31,
+              32,
+              33,
+              34,
+              36,
+              37,
+              38,
+              39
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 7,
+            "reversals": 214,
+            "robust_pairs": 214,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 2,
+            "changed": 6,
+            "clear": 6,
+            "gained": 2,
+            "indices": [
+              23,
+              24,
+              31,
+              32,
+              33,
+              38
+            ],
+            "lost": 0,
+            "prompts": 20,
+            "registers": 4,
+            "reversals": 105,
+            "robust_pairs": 105,
+            "robust_prompts": 20,
+            "safe": 4,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 20,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "city": {
+        "contact": {
+          "first_outside": 1,
+          "median_t": 0.38852661573281244,
+          "n": 8,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 6,
+          "K": 8,
+          "P": 10,
+          "R": 8,
+          "S": 6
+        },
+        "max_drift": 8.512113561012715,
+        "median_drift": 0.6952494479947178,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 3,
+            "changed": 11,
+            "clear": 11,
+            "gained": 4,
+            "indices": [
+              42,
+              44,
+              45,
+              47,
+              49,
+              51,
+              52,
+              55,
+              56,
+              57,
+              58
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 8,
+            "reversals": 227,
+            "robust_pairs": 227,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 6,
+            "clear": 6,
+            "gained": 1,
+            "indices": [
+              42,
+              44,
+              46,
+              53,
+              56,
+              58
+            ],
+            "lost": 1,
+            "prompts": 19,
+            "registers": 6,
+            "reversals": 129,
+            "robust_pairs": 129,
+            "robust_prompts": 19,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 1,
+            "changed": 8,
+            "clear": 8,
+            "gained": 1,
+            "indices": [
+              47,
+              50,
+              52,
+              53,
+              55,
+              57,
+              58,
+              59
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 7,
+            "reversals": 141,
+            "robust_pairs": 141,
+            "robust_prompts": 20,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 2,
+            "changed": 10,
+            "clear": 10,
+            "gained": 4,
+            "indices": [
+              42,
+              45,
+              46,
+              47,
+              49,
+              51,
+              52,
+              53,
+              55,
+              57
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 8,
+            "reversals": 174,
+            "robust_pairs": 174,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 2,
+            "changed": 8,
+            "clear": 8,
+            "gained": 3,
+            "indices": [
+              42,
+              45,
+              46,
+              49,
+              50,
+              51,
+              58,
+              59
+            ],
+            "lost": 1,
+            "prompts": 19,
+            "registers": 6,
+            "reversals": 89,
+            "robust_pairs": 89,
+            "robust_prompts": 19,
+            "safe": 3,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 20,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "color": {
+        "contact": {
+          "first_outside": 4,
+          "median_t": 0.5810129166819562,
+          "n": 10,
+          "would_miss": 3
+        },
+        "correct": {
+          "J": 6,
+          "K": 9,
+          "P": 8,
+          "R": 6,
+          "S": 8
+        },
+        "max_drift": 8.44211896754961,
+        "median_drift": 0.9551037365308783,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 5,
+            "changed": 14,
+            "clear": 14,
+            "gained": 6,
+            "indices": [
+              1,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9,
+              11,
+              12,
+              13,
+              14,
+              16,
+              17,
+              18
+            ],
+            "lost": 3,
+            "prompts": 20,
+            "registers": 9,
+            "reversals": 297,
+            "robust_pairs": 297,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 1,
+            "changed": 7,
+            "clear": 7,
+            "gained": 3,
+            "indices": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              13,
+              18
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 6,
+            "reversals": 139,
+            "robust_pairs": 139,
+            "robust_prompts": 20,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 3,
+            "changed": 10,
+            "clear": 10,
+            "gained": 5,
+            "indices": [
+              1,
+              3,
+              5,
+              11,
+              12,
+              13,
+              14,
+              16,
+              17,
+              18
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 7,
+            "reversals": 203,
+            "robust_pairs": 203,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 3,
+            "changed": 12,
+            "clear": 12,
+            "gained": 5,
+            "indices": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              12,
+              13,
+              14,
+              16,
+              17,
+              18
+            ],
+            "lost": 4,
+            "prompts": 20,
+            "registers": 9,
+            "reversals": 248,
+            "robust_pairs": 248,
+            "robust_prompts": 20,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 3,
+            "clear": 3,
+            "gained": 0,
+            "indices": [
+              1,
+              7,
+              9
+            ],
+            "lost": 2,
+            "prompts": 19,
+            "registers": 3,
+            "reversals": 81,
+            "robust_pairs": 81,
+            "robust_prompts": 19,
+            "safe": 8,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 20,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "first": {
+        "contact": {
+          "first_outside": 4,
+          "median_t": 0.6159565497065709,
+          "n": 16,
+          "would_miss": 3
+        },
+        "correct": {
+          "J": 13,
+          "K": 22,
+          "P": 21,
+          "R": 15,
+          "S": 12
+        },
+        "max_drift": 6.966998060505442,
+        "median_drift": 0.7320393581036342,
+        "n": 40,
+        "newline_changed": 400,
+        "newline_score_changed": 400,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 23,
+            "clear": 23,
+            "gained": 12,
+            "indices": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              17,
+              21,
+              23,
+              27,
+              37,
+              39,
+              45,
+              47,
+              49,
+              51,
+              55,
+              57,
+              67,
+              69,
+              73,
+              77
+            ],
+            "lost": 3,
+            "prompts": 40,
+            "registers": 23,
+            "reversals": 482,
+            "robust_pairs": 482,
+            "robust_prompts": 40,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 13,
+            "clear": 13,
+            "gained": 2,
+            "indices": [
+              1,
+              3,
+              5,
+              13,
+              21,
+              27,
+              31,
+              33,
+              39,
+              53,
+              69,
+              71,
+              75
+            ],
+            "lost": 3,
+            "prompts": 39,
+            "registers": 13,
+            "reversals": 267,
+            "robust_pairs": 267,
+            "robust_prompts": 39,
+            "safe": 5,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 16,
+            "clear": 16,
+            "gained": 8,
+            "indices": [
+              1,
+              3,
+              5,
+              11,
+              13,
+              17,
+              37,
+              39,
+              47,
+              53,
+              55,
+              57,
+              59,
+              73,
+              75,
+              77
+            ],
+            "lost": 1,
+            "prompts": 40,
+            "registers": 16,
+            "reversals": 317,
+            "robust_pairs": 317,
+            "robust_prompts": 40,
+            "safe": 5,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 26,
+            "clear": 26,
+            "gained": 13,
+            "indices": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              17,
+              23,
+              31,
+              33,
+              37,
+              39,
+              45,
+              47,
+              49,
+              51,
+              53,
+              55,
+              57,
+              67,
+              69,
+              71,
+              73,
+              75,
+              77
+            ],
+            "lost": 3,
+            "prompts": 40,
+            "registers": 26,
+            "reversals": 405,
+            "robust_pairs": 405,
+            "robust_prompts": 40,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 13,
+            "clear": 13,
+            "gained": 5,
+            "indices": [
+              1,
+              7,
+              9,
+              23,
+              31,
+              33,
+              45,
+              49,
+              51,
+              59,
+              67,
+              69,
+              71
+            ],
+            "lost": 2,
+            "prompts": 39,
+            "registers": 13,
+            "reversals": 198,
+            "robust_pairs": 198,
+            "robust_prompts": 39,
+            "safe": 9,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 40,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "last": {
+        "contact": {
+          "first_outside": 6,
+          "median_t": 0.57905432456852,
+          "n": 15,
+          "would_miss": 4
+        },
+        "correct": {
+          "J": 10,
+          "K": 8,
+          "P": 13,
+          "R": 9,
+          "S": 11
+        },
+        "max_drift": 8.512113561012715,
+        "median_drift": 0.7352003335325499,
+        "n": 40,
+        "newline_changed": 400,
+        "newline_score_changed": 400,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 23,
+            "clear": 23,
+            "gained": 4,
+            "indices": [
+              6,
+              8,
+              12,
+              14,
+              16,
+              18,
+              22,
+              24,
+              26,
+              32,
+              36,
+              38,
+              42,
+              44,
+              52,
+              56,
+              58,
+              62,
+              68,
+              70,
+              72,
+              76,
+              80
+            ],
+            "lost": 6,
+            "prompts": 40,
+            "registers": 23,
+            "reversals": 492,
+            "robust_pairs": 492,
+            "robust_prompts": 40,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 14,
+            "clear": 14,
+            "gained": 3,
+            "indices": [
+              6,
+              8,
+              18,
+              22,
+              32,
+              34,
+              38,
+              42,
+              44,
+              46,
+              56,
+              58,
+              70,
+              76
+            ],
+            "lost": 2,
+            "prompts": 40,
+            "registers": 14,
+            "reversals": 248,
+            "robust_pairs": 248,
+            "robust_prompts": 40,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 15,
+            "clear": 15,
+            "gained": 2,
+            "indices": [
+              12,
+              14,
+              16,
+              18,
+              26,
+              32,
+              34,
+              36,
+              50,
+              52,
+              58,
+              62,
+              64,
+              70,
+              80
+            ],
+            "lost": 3,
+            "prompts": 40,
+            "registers": 15,
+            "reversals": 320,
+            "robust_pairs": 320,
+            "robust_prompts": 40,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 18,
+            "clear": 18,
+            "gained": 3,
+            "indices": [
+              12,
+              14,
+              16,
+              18,
+              24,
+              26,
+              32,
+              34,
+              36,
+              38,
+              42,
+              46,
+              52,
+              62,
+              68,
+              70,
+              72,
+              80
+            ],
+            "lost": 6,
+            "prompts": 40,
+            "registers": 18,
+            "reversals": 416,
+            "robust_pairs": 416,
+            "robust_prompts": 40,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 12,
+            "clear": 12,
+            "gained": 1,
+            "indices": [
+              24,
+              32,
+              38,
+              42,
+              46,
+              50,
+              58,
+              62,
+              64,
+              68,
+              72,
+              80
+            ],
+            "lost": 3,
+            "prompts": 39,
+            "registers": 12,
+            "reversals": 194,
+            "robust_pairs": 194,
+            "robust_prompts": 39,
+            "safe": 11,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 40,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "symbol": {
+        "contact": {
+          "first_outside": 3,
+          "median_t": 0.7171548224471966,
+          "n": 7,
+          "would_miss": 3
+        },
+        "correct": {
+          "J": 5,
+          "K": 6,
+          "P": 7,
+          "R": 3,
+          "S": 4
+        },
+        "max_drift": 5.235219453086655,
+        "median_drift": 0.6688299399360202,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 2,
+            "changed": 10,
+            "clear": 10,
+            "gained": 3,
+            "indices": [
+              62,
+              67,
+              68,
+              69,
+              70,
+              72,
+              73,
+              76,
+              77,
+              80
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 8,
+            "reversals": 203,
+            "robust_pairs": 203,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 2,
+            "changed": 5,
+            "clear": 5,
+            "gained": 0,
+            "indices": [
+              69,
+              70,
+              71,
+              75,
+              76
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 3,
+            "reversals": 100,
+            "robust_pairs": 100,
+            "robust_prompts": 20,
+            "safe": 3,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 7,
+            "clear": 7,
+            "gained": 3,
+            "indices": [
+              62,
+              64,
+              70,
+              73,
+              75,
+              77,
+              80
+            ],
+            "lost": 0,
+            "prompts": 20,
+            "registers": 7,
+            "reversals": 132,
+            "robust_pairs": 132,
+            "robust_prompts": 20,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 3,
+            "changed": 11,
+            "clear": 11,
+            "gained": 4,
+            "indices": [
+              62,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              75,
+              77,
+              80
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 8,
+            "reversals": 185,
+            "robust_pairs": 185,
+            "robust_prompts": 20,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 2,
+            "changed": 8,
+            "clear": 8,
+            "gained": 1,
+            "indices": [
+              62,
+              64,
+              67,
+              68,
+              69,
+              71,
+              72,
+              80
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 6,
+            "reversals": 117,
+            "robust_pairs": 117,
+            "robust_prompts": 20,
+            "safe": 5,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 20,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      }
+    },
+    "sha256": "557e34f510fa7674dec24473950a05ba63410e621031af9188caa2e63f0e9172"
+  },
+  "smol": {
+    "all": {
+      "contact": {
+        "first_outside": 4,
+        "median_t": 0.5584736898874109,
+        "n": 20,
+        "would_miss": 3
+      },
+      "correct": {
+        "J": 28,
+        "K": 48,
+        "P": 48,
+        "R": 45,
+        "S": 49
+      },
+      "max_drift": 2.3223003693967286,
+      "median_drift": 0.48353832268157815,
+      "n": 80,
+      "newline_changed": 800,
+      "newline_score_changed": 800,
+      "pairs": {
+        "JK": {
+          "both_positions": 12,
+          "changed": 43,
+          "clear": 43,
+          "gained": 24,
+          "indices": [
+            2,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            19,
+            22,
+            24,
+            28,
+            29,
+            31,
+            33,
+            34,
+            37,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            51,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            63,
+            64,
+            66,
+            70,
+            72,
+            74,
+            75,
+            76,
+            78
+          ],
+          "lost": 4,
+          "prompts": 80,
+          "registers": 31,
+          "reversals": 1023,
+          "robust_pairs": 1023,
+          "robust_prompts": 80,
+          "safe": 1,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "JS": {
+          "both_positions": 8,
+          "changed": 36,
+          "clear": 36,
+          "gained": 24,
+          "indices": [
+            2,
+            5,
+            6,
+            8,
+            9,
+            11,
+            13,
+            14,
+            17,
+            19,
+            28,
+            29,
+            31,
+            33,
+            40,
+            41,
+            43,
+            44,
+            46,
+            47,
+            48,
+            51,
+            52,
+            53,
+            55,
+            56,
+            57,
+            58,
+            59,
+            64,
+            66,
+            70,
+            72,
+            74,
+            75,
+            76
+          ],
+          "lost": 3,
+          "prompts": 80,
+          "registers": 28,
+          "reversals": 814,
+          "robust_pairs": 814,
+          "robust_prompts": 80,
+          "safe": 3,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "RK": {
+          "both_positions": 2,
+          "changed": 20,
+          "clear": 20,
+          "gained": 6,
+          "indices": [
+            6,
+            9,
+            12,
+            16,
+            22,
+            23,
+            28,
+            31,
+            33,
+            40,
+            53,
+            54,
+            58,
+            66,
+            70,
+            72,
+            74,
+            75,
+            76,
+            78
+          ],
+          "lost": 3,
+          "prompts": 77,
+          "registers": 18,
+          "reversals": 359,
+          "robust_pairs": 359,
+          "robust_prompts": 77,
+          "safe": 19,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "SK": {
+          "both_positions": 2,
+          "changed": 24,
+          "clear": 24,
+          "gained": 8,
+          "indices": [
+            2,
+            5,
+            6,
+            10,
+            12,
+            16,
+            22,
+            24,
+            31,
+            34,
+            37,
+            40,
+            42,
+            43,
+            45,
+            46,
+            52,
+            53,
+            60,
+            63,
+            70,
+            72,
+            74,
+            78
+          ],
+          "lost": 9,
+          "prompts": 80,
+          "registers": 22,
+          "reversals": 645,
+          "robust_pairs": 645,
+          "robust_prompts": 80,
+          "safe": 7,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        },
+        "SR": {
+          "both_positions": 6,
+          "changed": 25,
+          "clear": 25,
+          "gained": 7,
+          "indices": [
+            2,
+            5,
+            9,
+            10,
+            23,
+            24,
+            28,
+            33,
+            34,
+            37,
+            40,
+            42,
+            43,
+            45,
+            46,
+            52,
+            53,
+            54,
+            58,
+            60,
+            63,
+            66,
+            74,
+            75,
+            76
+          ],
+          "lost": 11,
+          "prompts": 79,
+          "registers": 19,
+          "reversals": 528,
+          "robust_pairs": 528,
+          "robust_prompts": 79,
+          "safe": 16,
+          "tied_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "shared_changed": 80,
+      "tied": {
+        "J": 0,
+        "K": 0,
+        "P": 0,
+        "R": 0,
+        "S": 0
+      }
+    },
+    "calls": 1680,
+    "file_sha256": "e31ae5b0714e7b4a7e3a44f9ceea0668ebdc469affface4f83a25e01aebe433d",
+    "groups": {
+      "animal": {
+        "contact": {
+          "first_outside": 1,
+          "median_t": 0.4560165075800428,
+          "n": 6,
+          "would_miss": 1
+        },
+        "correct": {
+          "J": 7,
+          "K": 10,
+          "P": 12,
+          "R": 8,
+          "S": 12
+        },
+        "max_drift": 1.7131964031039113,
+        "median_drift": 0.6509142722148585,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 1,
+            "changed": 8,
+            "clear": 8,
+            "gained": 4,
+            "indices": [
+              22,
+              24,
+              28,
+              29,
+              31,
+              33,
+              34,
+              37
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 7,
+            "reversals": 267,
+            "robust_pairs": 267,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 5,
+            "clear": 5,
+            "gained": 5,
+            "indices": [
+              28,
+              29,
+              31,
+              33,
+              40
+            ],
+            "lost": 0,
+            "prompts": 20,
+            "registers": 5,
+            "reversals": 211,
+            "robust_pairs": 211,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 6,
+            "clear": 6,
+            "gained": 3,
+            "indices": [
+              22,
+              23,
+              28,
+              31,
+              33,
+              40
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 6,
+            "reversals": 75,
+            "robust_pairs": 75,
+            "robust_prompts": 20,
+            "safe": 5,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 6,
+            "clear": 6,
+            "gained": 1,
+            "indices": [
+              22,
+              24,
+              31,
+              34,
+              37,
+              40
+            ],
+            "lost": 3,
+            "prompts": 20,
+            "registers": 6,
+            "reversals": 168,
+            "robust_pairs": 168,
+            "robust_prompts": 20,
+            "safe": 3,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 2,
+            "changed": 7,
+            "clear": 7,
+            "gained": 1,
+            "indices": [
+              23,
+              24,
+              28,
+              33,
+              34,
+              37,
+              40
+            ],
+            "lost": 5,
+            "prompts": 20,
+            "registers": 5,
+            "reversals": 143,
+            "robust_pairs": 143,
+            "robust_prompts": 20,
+            "safe": 4,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 20,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "city": {
+        "contact": {
+          "first_outside": 0,
+          "median_t": 0.3425404549455491,
+          "n": 3,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 2,
+          "K": 11,
+          "P": 11,
+          "R": 11,
+          "S": 12
+        },
+        "max_drift": 1.3482550957932444,
+        "median_drift": 0.3856550571557509,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 6,
+            "changed": 14,
+            "clear": 14,
+            "gained": 10,
+            "indices": [
+              41,
+              42,
+              43,
+              44,
+              45,
+              47,
+              48,
+              51,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 8,
+            "reversals": 242,
+            "robust_pairs": 242,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 5,
+            "changed": 14,
+            "clear": 14,
+            "gained": 11,
+            "indices": [
+              41,
+              43,
+              44,
+              46,
+              47,
+              48,
+              51,
+              52,
+              53,
+              55,
+              56,
+              57,
+              58,
+              59
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 9,
+            "reversals": 200,
+            "robust_pairs": 200,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 1,
+            "changed": 3,
+            "clear": 3,
+            "gained": 0,
+            "indices": [
+              53,
+              54,
+              58
+            ],
+            "lost": 0,
+            "prompts": 18,
+            "registers": 2,
+            "reversals": 62,
+            "robust_pairs": 62,
+            "robust_prompts": 18,
+            "safe": 5,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 1,
+            "changed": 7,
+            "clear": 7,
+            "gained": 2,
+            "indices": [
+              42,
+              43,
+              45,
+              46,
+              52,
+              53,
+              60
+            ],
+            "lost": 3,
+            "prompts": 20,
+            "registers": 6,
+            "reversals": 138,
+            "robust_pairs": 138,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 2,
+            "changed": 9,
+            "clear": 9,
+            "gained": 2,
+            "indices": [
+              42,
+              43,
+              45,
+              46,
+              52,
+              53,
+              54,
+              58,
+              60
+            ],
+            "lost": 3,
+            "prompts": 20,
+            "registers": 7,
+            "reversals": 126,
+            "robust_pairs": 126,
+            "robust_prompts": 20,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 20,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "color": {
+        "contact": {
+          "first_outside": 1,
+          "median_t": 0.3550527273970988,
+          "n": 4,
+          "would_miss": 0
+        },
+        "correct": {
+          "J": 8,
+          "K": 14,
+          "P": 13,
+          "R": 15,
+          "S": 13
+        },
+        "max_drift": 2.0193011909624827,
+        "median_drift": 0.44980422205413695,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 3,
+            "changed": 12,
+            "clear": 12,
+            "gained": 7,
+            "indices": [
+              2,
+              6,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              16,
+              17,
+              19
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 9,
+            "reversals": 265,
+            "robust_pairs": 265,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 2,
+            "changed": 10,
+            "clear": 10,
+            "gained": 6,
+            "indices": [
+              2,
+              5,
+              6,
+              8,
+              9,
+              11,
+              13,
+              14,
+              17,
+              19
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 8,
+            "reversals": 225,
+            "robust_pairs": 225,
+            "robust_prompts": 20,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 4,
+            "clear": 4,
+            "gained": 1,
+            "indices": [
+              6,
+              9,
+              12,
+              16
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 4,
+            "reversals": 124,
+            "robust_pairs": 124,
+            "robust_prompts": 20,
+            "safe": 4,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 1,
+            "changed": 6,
+            "clear": 6,
+            "gained": 3,
+            "indices": [
+              2,
+              5,
+              6,
+              10,
+              12,
+              16
+            ],
+            "lost": 2,
+            "prompts": 20,
+            "registers": 5,
+            "reversals": 178,
+            "robust_pairs": 178,
+            "robust_prompts": 20,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 1,
+            "changed": 4,
+            "clear": 4,
+            "gained": 3,
+            "indices": [
+              2,
+              5,
+              9,
+              10
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 3,
+            "reversals": 126,
+            "robust_pairs": 126,
+            "robust_prompts": 20,
+            "safe": 4,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 20,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "first": {
+        "contact": {
+          "first_outside": 1,
+          "median_t": 0.6649927921853236,
+          "n": 6,
+          "would_miss": 1
+        },
+        "correct": {
+          "J": 21,
+          "K": 36,
+          "P": 38,
+          "R": 33,
+          "S": 37
+        },
+        "max_drift": 2.0193011909624827,
+        "median_drift": 0.4859703155223203,
+        "n": 40,
+        "newline_changed": 400,
+        "newline_score_changed": 400,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 19,
+            "clear": 19,
+            "gained": 16,
+            "indices": [
+              9,
+              11,
+              13,
+              17,
+              19,
+              29,
+              31,
+              33,
+              37,
+              41,
+              43,
+              45,
+              47,
+              51,
+              55,
+              57,
+              59,
+              63,
+              75
+            ],
+            "lost": 1,
+            "prompts": 40,
+            "registers": 19,
+            "reversals": 466,
+            "robust_pairs": 466,
+            "robust_prompts": 40,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 18,
+            "clear": 18,
+            "gained": 17,
+            "indices": [
+              5,
+              9,
+              11,
+              13,
+              17,
+              19,
+              29,
+              31,
+              33,
+              41,
+              43,
+              47,
+              51,
+              53,
+              55,
+              57,
+              59,
+              75
+            ],
+            "lost": 1,
+            "prompts": 40,
+            "registers": 18,
+            "reversals": 389,
+            "robust_pairs": 389,
+            "robust_prompts": 40,
+            "safe": 3,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 6,
+            "clear": 6,
+            "gained": 4,
+            "indices": [
+              9,
+              23,
+              31,
+              33,
+              53,
+              75
+            ],
+            "lost": 1,
+            "prompts": 39,
+            "registers": 6,
+            "reversals": 149,
+            "robust_pairs": 149,
+            "robust_prompts": 39,
+            "safe": 17,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 7,
+            "clear": 7,
+            "gained": 3,
+            "indices": [
+              5,
+              31,
+              37,
+              43,
+              45,
+              53,
+              63
+            ],
+            "lost": 4,
+            "prompts": 40,
+            "registers": 7,
+            "reversals": 263,
+            "robust_pairs": 263,
+            "robust_prompts": 40,
+            "safe": 6,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 10,
+            "clear": 10,
+            "gained": 3,
+            "indices": [
+              5,
+              9,
+              23,
+              33,
+              37,
+              43,
+              45,
+              53,
+              63,
+              75
+            ],
+            "lost": 7,
+            "prompts": 39,
+            "registers": 10,
+            "reversals": 224,
+            "robust_pairs": 224,
+            "robust_prompts": 39,
+            "safe": 15,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 40,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "last": {
+        "contact": {
+          "first_outside": 3,
+          "median_t": 0.4984648703574497,
+          "n": 14,
+          "would_miss": 2
+        },
+        "correct": {
+          "J": 7,
+          "K": 12,
+          "P": 10,
+          "R": 12,
+          "S": 12
+        },
+        "max_drift": 2.3223003693967286,
+        "median_drift": 0.4735028133941087,
+        "n": 40,
+        "newline_changed": 400,
+        "newline_score_changed": 400,
+        "pairs": {
+          "JK": {
+            "both_positions": 0,
+            "changed": 24,
+            "clear": 24,
+            "gained": 8,
+            "indices": [
+              2,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              22,
+              24,
+              28,
+              34,
+              42,
+              44,
+              48,
+              56,
+              58,
+              60,
+              64,
+              66,
+              70,
+              72,
+              74,
+              76,
+              78
+            ],
+            "lost": 3,
+            "prompts": 40,
+            "registers": 24,
+            "reversals": 557,
+            "robust_pairs": 557,
+            "robust_prompts": 40,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 0,
+            "changed": 18,
+            "clear": 18,
+            "gained": 7,
+            "indices": [
+              2,
+              6,
+              8,
+              14,
+              28,
+              40,
+              44,
+              46,
+              48,
+              52,
+              56,
+              58,
+              64,
+              66,
+              70,
+              72,
+              74,
+              76
+            ],
+            "lost": 2,
+            "prompts": 40,
+            "registers": 18,
+            "reversals": 425,
+            "robust_pairs": 425,
+            "robust_prompts": 40,
+            "safe": 0,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 0,
+            "changed": 14,
+            "clear": 14,
+            "gained": 2,
+            "indices": [
+              6,
+              12,
+              16,
+              22,
+              28,
+              40,
+              54,
+              58,
+              66,
+              70,
+              72,
+              74,
+              76,
+              78
+            ],
+            "lost": 2,
+            "prompts": 38,
+            "registers": 14,
+            "reversals": 210,
+            "robust_pairs": 210,
+            "robust_prompts": 38,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 17,
+            "clear": 17,
+            "gained": 5,
+            "indices": [
+              2,
+              6,
+              10,
+              12,
+              16,
+              22,
+              24,
+              34,
+              40,
+              42,
+              46,
+              52,
+              60,
+              70,
+              72,
+              74,
+              78
+            ],
+            "lost": 5,
+            "prompts": 40,
+            "registers": 17,
+            "reversals": 382,
+            "robust_pairs": 382,
+            "robust_prompts": 40,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 0,
+            "changed": 15,
+            "clear": 15,
+            "gained": 4,
+            "indices": [
+              2,
+              10,
+              24,
+              28,
+              34,
+              40,
+              42,
+              46,
+              52,
+              54,
+              58,
+              60,
+              66,
+              74,
+              76
+            ],
+            "lost": 4,
+            "prompts": 40,
+            "registers": 15,
+            "reversals": 304,
+            "robust_pairs": 304,
+            "robust_prompts": 40,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 40,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      },
+      "symbol": {
+        "contact": {
+          "first_outside": 2,
+          "median_t": 0.6787830985974582,
+          "n": 7,
+          "would_miss": 2
+        },
+        "correct": {
+          "J": 11,
+          "K": 13,
+          "P": 12,
+          "R": 11,
+          "S": 12
+        },
+        "max_drift": 2.3223003693967286,
+        "median_drift": 0.4939694976076062,
+        "n": 20,
+        "newline_changed": 200,
+        "newline_score_changed": 200,
+        "pairs": {
+          "JK": {
+            "both_positions": 2,
+            "changed": 9,
+            "clear": 9,
+            "gained": 3,
+            "indices": [
+              63,
+              64,
+              66,
+              70,
+              72,
+              74,
+              75,
+              76,
+              78
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 7,
+            "reversals": 249,
+            "robust_pairs": 249,
+            "robust_prompts": 20,
+            "safe": 1,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "JS": {
+            "both_positions": 1,
+            "changed": 7,
+            "clear": 7,
+            "gained": 2,
+            "indices": [
+              64,
+              66,
+              70,
+              72,
+              74,
+              75,
+              76
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 6,
+            "reversals": 178,
+            "robust_pairs": 178,
+            "robust_prompts": 20,
+            "safe": 3,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "RK": {
+            "both_positions": 1,
+            "changed": 7,
+            "clear": 7,
+            "gained": 2,
+            "indices": [
+              66,
+              70,
+              72,
+              74,
+              75,
+              76,
+              78
+            ],
+            "lost": 0,
+            "prompts": 19,
+            "registers": 6,
+            "reversals": 98,
+            "robust_pairs": 98,
+            "robust_prompts": 19,
+            "safe": 5,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SK": {
+            "both_positions": 0,
+            "changed": 5,
+            "clear": 5,
+            "gained": 2,
+            "indices": [
+              63,
+              70,
+              72,
+              74,
+              78
+            ],
+            "lost": 1,
+            "prompts": 20,
+            "registers": 5,
+            "reversals": 161,
+            "robust_pairs": 161,
+            "robust_prompts": 20,
+            "safe": 2,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          },
+          "SR": {
+            "both_positions": 1,
+            "changed": 5,
+            "clear": 5,
+            "gained": 1,
+            "indices": [
+              63,
+              66,
+              74,
+              75,
+              76
+            ],
+            "lost": 2,
+            "prompts": 19,
+            "registers": 4,
+            "reversals": 133,
+            "robust_pairs": 133,
+            "robust_prompts": 19,
+            "safe": 6,
+            "tied_pairs": [
+              0,
+              0
+            ]
+          }
+        },
+        "shared_changed": 20,
+        "tied": {
+          "J": 0,
+          "K": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0
+        }
+      }
+    },
+    "sha256": "5d3c7b243310c8f9e88e5ac4fafb85a9e1f42f4cf065d439a7e221effd2fbe8f"
+  }
+}
