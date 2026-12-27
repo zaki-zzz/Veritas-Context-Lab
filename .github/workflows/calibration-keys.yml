@@ -1,0 +1,75 @@
+name: Calibration answer keys
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/calibration-keys.yml
+      - HELDOUT.md
+      - evidence/mmlu-pro.tsv
+      - evidence/evaluation-v1.json
+      - evidence/calibration-*.jsonl
+      - evidence/calibration-correctness.json
+      - veritas/calibration*.py
+      - veritas/choice_coverage.py
+      - veritas/cohort.py
+      - veritas/heldout.py
+      - veritas/loss_frequency.py
+      - veritas/matching_guard.py
+      - veritas/pair_audit.py
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/calibration-keys.yml
+      - HELDOUT.md
+      - evidence/mmlu-pro.tsv
+      - evidence/evaluation-v1.json
+      - evidence/calibration-*.jsonl
+      - evidence/calibration-correctness.json
+      - veritas/calibration*.py
+      - veritas/choice_coverage.py
+      - veritas/cohort.py
+      - veritas/heldout.py
+      - veritas/loss_frequency.py
+      - veritas/matching_guard.py
+      - veritas/pair_audit.py
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      # DuckDB uses fsspec when scanning the exact in-memory bytes of the pinned file.
+      - name: Install the Parquet reader
+        run: |
+          python -I -m pip install --no-cache-dir --only-binary=:all: --no-deps duckdb==2.0.1 fsspec==2026.9.0
+      - name: Verify 200 calibration items against the pinned MMLU-Pro source
+        shell: bash
+        env:
+          SOURCE_URL: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
+          SOURCE_SHA256: 0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8
+        run: |
+          set -euo pipefail
+          file=$(mktemp "$RUNNER_TEMP/calibration.XXXXXXXX.parquet")
+          trap 'rm -f -- "$file"' EXIT
+          curl -q --fail --silent --show-error --location \
+            --proto '=https' --proto-redir '=https' --connect-timeout 15 \
+            --max-time 90 --retry 2 --retry-max-time 180 --max-filesize 8388608 \
+            --output "$file" "$SOURCE_URL"
+          if ! printf '%s  %s\n' "$SOURCE_SHA256" "$file" | sha256sum --check --status; then
+            echo 'MMLU-Pro Parquet SHA-256 mismatch' >&2
+            exit 1
+          fi
+          # Require both a clean exit and an explicit answer-backed replay.
+          python -B -m veritas.choice_coverage --source "$file" |
+            grep -Fx 'Source-backed calibration counts verified.'

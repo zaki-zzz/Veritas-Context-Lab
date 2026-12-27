@@ -24,7 +24,10 @@
     "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2026.138",
     "https://github.com/parag-labs/batch-invariant",
     "https://github.com/fastmachinelearning/qonnx",
-    "https://github.com/u7k4rs6/LockStep"
+    "https://github.com/u7k4rs6/LockStep",
+    "https://arxiv.org/html/2610.06251v1",
+    "https://arxiv.org/html/2608.06564v5",
+    "https://arxiv.org/html/2611.32848v1"
   ],
   "inputs": {
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
@@ -42,7 +45,10 @@
     "veritas/browser_replay.py": "0531820bc3bf057e032fa6130fd178261a2c04aaca704d9507904fabbed6f9a1",
     "stability/engine.js": "3ec3947e39bb13a9d4badd94c27f61543c34e344809b5eed840c0060db5115d0",
     "stability/tables.js": "7a900708d5442a6d7680833a48338857dc1e4afacdf0e95e66a964a4a8a8eeb8",
-    "stability/workbench.js": "1b93a6b9da84c4fc178df8e19e92c112939f3e5e54d0a60931552cd99c137d07"
+    "stability/workbench.js": "1b93a6b9da84c4fc178df8e19e92c112939f3e5e54d0a60931552cd99c137d07",
+    "veritas/choice_coverage.py": "415b274d470015e33a11d673fa5157d60ce0f26f57e602f2071d6d1124d72575",
+    "veritas/calibration_labels.py": "ef0f9efe19bb7f2b8a53f56a2faeddd8ab7272ffb6a8cc9f3e36a90de8019cf2",
+    "evidence/calibration-correctness.json": "61c76c76053fa62af71190eca099c011e4093c77f41e307a807a0961981ec74d"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -313,6 +319,44 @@
       "exports": 2,
       "scores_per_item": 90,
       "sha256": "7a900708d5442a6d7680833a48338857dc1e4afacdf0e95e66a964a4a8a8eeb8"
+    },
+    "choice_coverage": {
+      "int8": {
+        "possible_item_keys": 245,
+        "wheel_missed_item_keys": 76,
+        "items_missing_a_winner": 46,
+        "wheel_missed_winner_changes": 27,
+        "winner_change_items": 104,
+        "winner_change_events": 31143,
+        "top_tie_events": 0,
+        "distinct_winners": {
+          "1": 96,
+          "2": 79,
+          "3": 15,
+          "4": 8,
+          "5": 2
+        },
+        "missing_winner_95_ppm": [
+          173580,
+          294607
+        ]
+      },
+      "fp32": {
+        "possible_item_keys": 0,
+        "wheel_missed_item_keys": 0,
+        "items_missing_a_winner": 0,
+        "wheel_missed_winner_changes": 0,
+        "winner_change_items": 0,
+        "winner_change_events": 0,
+        "top_tie_events": 0,
+        "distinct_winners": {
+          "1": 200
+        },
+        "missing_winner_95_ppm": [
+          0,
+          18276
+        ]
+      }
     }
   }
 }
