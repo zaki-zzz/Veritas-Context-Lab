@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[**Try question 62 in your browser**](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62) · Nine rounds cover every pair. Explore the 135 losing matchings they miss. [Offline instructions](stability/README.md)
+
 **Same token IDs, temperature 0 — different greedy answers.**
 
 [200 real calibration items](CALIBRATION.md) · Check 945 schedules per question offline.

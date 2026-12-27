@@ -1,0 +1,13 @@
+# Veritas Context Lab
+
+> Local replays of fixed, archived model scores and separate synthetic controls. 本地复算公开校准分数与独立合成对照。
+
+## Reproduce / 复算
+
+- [Interactive replay / 交互复算](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?item=62): 200 calibration questions, two exports and 945 matchings each.
+- [Receipt format / 验证导出](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/stability): Verify a downloaded selection against the original archives.
+- [Frequency / 落败频率](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/FREQUENCY.md): Distinguish question counts, matching counts and observed serving traffic.
+- [Layer traces / 逐层极值](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/LAYER-TRACES.md): Exact synthetic example with 12 rows.
+- [Evidence contract / 证据范围](https://github.com/zaki-zzz/Veritas-Context-Lab/blob/main/SPEC.md): Scope and verification of published results.
+
+Run python reproduce.py from the repository root. The explorer excludes held-out outputs. 校准重放不读取留出结果。

@@ -88,3 +88,27 @@ primary endpoints and statistical unit unchanged.
 用独立整数穷举核对子集计数。分别报告固定轮转漏掉的题数与这些题对应的落败组合数。
 均匀权重是情景假设。另算九次独立有放回抽样的期望漏检题数，该抽样不保证覆盖全部边。
 此项为探索性复算，保留原留出方案、采集器、主指标与统计单位。
+
+## Browser replay · 浏览器复算
+
+Use the same two public calibration archives, ten fixed-oriented labels per item.
+The browser receives 90 exact endpoint scores per item in lexicographic edge
+order on a shared integer lattice. Verify the projection against the archives.
+Evaluate all 945 matchings of each item, tracking strict losses, ties, the
+fixed wheel and the worst witness for the adjacent leader. A point in the
+viewer must identify the matching and its exact signed lead. Export a
+self-contained selection with the source digest and a SHA-256 payload digest.
+Do not read evaluation outputs, run inference or require a remote backend.
+
+Separately, expose the twelve synthetic rows and their three projections.
+For each listed batch size and target, group exhaustive subsets by the exact
+maximum sequence. Show attained scores and a realizing subset. Compare both
+browser engines against the independent Python reference, including every
+schedule gap and every synthetic target-subset record. Test keyboard, narrow
+screens, Chinese and English. The controls use different data and assumptions.
+
+网页只用已公开的校准档案。将十个候选的 45 对得分按固定方向、字典序转为同分母整数，
+逐题比较全部 945 种配对、固定九轮及最差见证。每个点可回查配对与精确领先值。
+导出附原始档案摘要与载荷 SHA-256，离线可验，无需远端服务，不读取留出成绩。
+合成页对 12 行、3 层样例逐个重算，按极值序列归并，保留真实可达的批次和目标得分。
+浏览器程序按完整逐项结果与 Python 对照，检查中英文、小屏和键盘操作。

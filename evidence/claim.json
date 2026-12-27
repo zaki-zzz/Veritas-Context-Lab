@@ -21,7 +21,10 @@
     "https://onnx.ai/onnx/operators/onnx__DynamicQuantizeLinear.html",
     "https://arxiv.org/abs/2212.02781",
     "https://arxiv.org/abs/2211.16187",
-    "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2026.138"
+    "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2026.138",
+    "https://github.com/parag-labs/batch-invariant",
+    "https://github.com/fastmachinelearning/qonnx",
+    "https://github.com/u7k4rs6/LockStep"
   ],
   "inputs": {
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
@@ -35,7 +38,11 @@
     "veritas/heldout.py": "064c6c7f9791b610a3398a432bfdc16fccd8812633ff01dfeb5c59d4a4e7898f",
     "veritas/batch_guard.py": "c462a0ad26c880b1a9f99bbaa2fe59d412347ec32aacf79637bcedfdc7e4c6da",
     "evidence/layer-inputs.json": "3b30f08538c2a938bdc3ff04c632d4aa3cb9e13db388a192e1b9d7948df94bd5",
-    "veritas/loss_frequency.py": "f1df81f1b8e0167f7e5b79c78420f31cde3bb174af4715f06f9e24861b426266"
+    "veritas/loss_frequency.py": "f1df81f1b8e0167f7e5b79c78420f31cde3bb174af4715f06f9e24861b426266",
+    "veritas/browser_replay.py": "0531820bc3bf057e032fa6130fd178261a2c04aaca704d9507904fabbed6f9a1",
+    "stability/engine.js": "3ec3947e39bb13a9d4badd94c27f61543c34e344809b5eed840c0060db5115d0",
+    "stability/tables.js": "7a900708d5442a6d7680833a48338857dc1e4afacdf0e95e66a964a4a8a8eeb8",
+    "stability/workbench.js": "1b93a6b9da84c4fc178df8e19e92c112939f3e5e54d0a60931552cd99c137d07"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -300,6 +307,12 @@
         "fixed_events": 0,
         "expected_misses_nine_draws": "0"
       }
+    },
+    "browser_projection": {
+      "items": 200,
+      "exports": 2,
+      "scores_per_item": 90,
+      "sha256": "7a900708d5442a6d7680833a48338857dc1e4afacdf0e95e66a964a4a8a8eeb8"
     }
   }
 }

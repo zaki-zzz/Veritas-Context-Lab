@@ -4,6 +4,7 @@ from pathlib import Path
 from fractions import Fraction
 from itertools import combinations, permutations, product
 from collections import Counter
+from veritas.browser_replay import check as browser_check
 from veritas.matching_guard import certify
 from veritas.loss_frequency import calibration as calibration_frequency
 from veritas.heldout import lock, LOCK, normalized
@@ -273,7 +274,7 @@ def replay():
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},
                 per_model=models, measured_pairs_per_item=45,
                 schedules_verified=len(schedules)*240, batches=batches(),
-                layer_control=layer_control(),
+                layer_control=layer_control(), browser_projection=browser_check(),
                 frequency={t:calibration_frequency(Path(f"evidence/calibration-{t}.jsonl"))
                            for t in ("int8", "fp32")})
 
