@@ -32,6 +32,8 @@
     "https://collaborate.princeton.edu/en/publications/algorithms-for-two-bottleneck-optimization-problems/"
   ],
   "inputs": {
+    "veritas/fallback_witnesses.py": "cdc1babd3ffe5ac6fe63bf4981693b402d5a212f2268eb0fdbfff6b784985f84",
+    "fallback.html": "177df239bfb42280f6f0023af572b53d809ed1bf17dc038196cb63ca38ee8dd4",
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
     "results/replay/pairs/smol.jsonl": "d4f78fe7381fc44307a8282e211841c2fa23b7396feea5a254b147eb05a1d580",
     "results/replay/pairs/fp.jsonl": "951af29376791bed26caf8aea0813bc8bc6889e39388b2e6dcb0aba3beefdf7b",
@@ -72,6 +74,32 @@
   },
   "checked": "2026-12-27",
   "expected": {
+    "fallback_witnesses": {
+      "range_routes": 517,
+      "exact_routes": 503,
+      "conflicts": {
+        "leader paired with rival": 4,
+        "rival paired with leader": 7,
+        "same third candidate": 3
+      },
+      "different_solo_on_saved": 0,
+      "range_only_ids": [
+        20,
+        111,
+        226,
+        271,
+        293,
+        416,
+        473,
+        569,
+        639,
+        686,
+        698,
+        843,
+        844,
+        859
+      ]
+    },
     "anchored_miss_histogram": {
       "10": 35,
       "11": 10,
