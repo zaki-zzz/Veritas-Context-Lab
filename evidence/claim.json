@@ -7,6 +7,7 @@
   "unit": "Missed strict losses across 240 item/export records",
   "limits": "Archived scores only. Same 80 items across exports, fixed edge orientation. No inference speed, serving or model accuracy claim.",
   "sources": [
+    "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
     "https://arxiv.org/abs/2612.01085",
     "https://arxiv.org/html/2601.17768v2",
     "https://arxiv.org/abs/2611.32848",
@@ -67,7 +68,7 @@
     "evidence/llama-inputs.json": "7e47b4a0e00f0ce8d35adc9f4583243267f57289847142ba5eb07409466c2dfe",
     "evidence/llama-layout.json": "54064fdb5e15a482c4638c71b26a9e4fa647a75fd38506e77764a888a781715f",
     "veritas/llama_integration.py": "a0bec13c7e66bfa82d0290e12ad8cf9156e5ff81fcd0d9d508b42a6113dcc5ec",
-    "veritas/words_run.py": "7bbc3fede9ef92d2af5a8c039d3a77532817b597116accf43b7cfa472be0c6c1",
+    "veritas/words_run.py": "df35ff783feedf755c053bab25437bf43e0f85e0abd26d9fada2bde150daa503",
     "evidence/llama-check.json": "f206c6603631f25a8456d203682411bcacb6db52f821419686d2cc339b980abb",
     "evidence/primary-qwen.jsonl": "423a727dab6e2b319820bb608023804a81dae5a4e3528d5cfaf3e5a62a6e4841",
     "evidence/primary-fp.jsonl": "bbab934d3ef65df5f793e0671321fe66850a4936b4c97eb7f20edeabbe9bf52a",
@@ -92,7 +93,14 @@
     "veritas/orientation.py": "b34cad3973f953b658d3a2a07b33a84a381d37cf474c69cba06e623c72171b7d",
     "evidence/ordered-qwen.jsonl": "eac0684891e453a879884b90ac440a358c3f9e7819ab522d0930b69b769ab606",
     "evidence/ordered-fp.jsonl": "762a522f203f300cd9d6e72483abfb2781e77b9b682960f55d6d42857b70cce6",
-    "evidence/ordered-smol.jsonl": "ce57584c7ab1a5adcae4677563d50be44f0877dd8a21f29f86feaea8b1a861f4"
+    "evidence/ordered-smol.jsonl": "ce57584c7ab1a5adcae4677563d50be44f0877dd8a21f29f86feaea8b1a861f4",
+    "veritas/pair_run.py": "937e855741863ba9c32bbfc8eae42e45d209d03677d9e5fbcd64209efb41f24a",
+    "veritas/adjacent_precision.py": "17a5152d424beb16a8c9d90750de00609543db4466f0fa8ea68bbd5a73d81891",
+    ".github/workflows/adjacent-precision.yml": "947c9a838fad15ff5d21e19769dcf65f78f52df7043c19907e84720ef4ca91ee",
+    "veritas/job_overlap.py": "d6a9f1f9a07b2a85d101122b3685774a5be5247bf8645bdda8b041bbc5e7f22e",
+    "evidence/adjacent-run.json": "27f1a3da65a2f4568bbb7b9be639c221b283afcf4b3a394fb7e3c3a4aedf7b01",
+    "evidence/adjacent-1.json": "20c043a44930c8561a70bf2e6496503df91d0321c1c73c56c07c22477a6bc5d8",
+    "evidence/adjacent-2.json": "8018d572617a274d90af767e5f605e6894eb4e91b41574a9330084245e25f93c"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -1549,6 +1557,376 @@
         "items": 200,
         "matchings": 189000
       }
-    }
+    },
+    "adjacent_history": {
+      "prefix": 200,
+      "cache": 200,
+      "letters": 200,
+      "newline": 200,
+      "outputs": 200,
+      "top": 191,
+      "scores": 200
+    },
+    "job_agreement": {
+      "qwen": {
+        "counts": {
+          "already": 9,
+          "disjoint": 180,
+          "one_job": 10,
+          "both_jobs": 1,
+          "different_singletons": 55,
+          "some_same_matching": 20
+        },
+        "single_substitutions": {
+          "label_only": 79,
+          "newline_only": 29,
+          "both": 5,
+          "neither": 78
+        }
+      },
+      "fp": {
+        "counts": {
+          "already": 200,
+          "disjoint": 0,
+          "one_job": 0,
+          "both_jobs": 0,
+          "different_singletons": 0,
+          "some_same_matching": 200
+        },
+        "single_substitutions": {
+          "label_only": 0,
+          "newline_only": 0,
+          "both": 0,
+          "neither": 0
+        }
+      },
+      "smol": {
+        "counts": {
+          "already": 198,
+          "disjoint": 2,
+          "one_job": 0,
+          "both_jobs": 0,
+          "different_singletons": 2,
+          "some_same_matching": 198
+        },
+        "single_substitutions": {
+          "label_only": 2,
+          "newline_only": 0,
+          "both": 0,
+          "neither": 0
+        }
+      }
+    },
+    "precision_jobs": [
+      {
+        "calibration": [
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          }
+        ],
+        "calls": 5600,
+        "contrasts": {
+          "0:1": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "0:3": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "1:2": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "3:2": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          }
+        },
+        "controls": [
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          }
+        ],
+        "cpu": {
+          "flags": [
+            "avx",
+            "avx2",
+            "avx512_vnni",
+            "avx512bw",
+            "avx512f",
+            "fma"
+          ],
+          "model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+        },
+        "lane": 1,
+        "ordered": [
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          }
+        ],
+        "stable_switch": 0,
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "calibration": [
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          }
+        ],
+        "calls": 5600,
+        "contrasts": {
+          "0:1": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "0:3": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "1:2": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "3:2": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          }
+        },
+        "controls": [
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          }
+        ],
+        "cpu": {
+          "flags": [
+            "avx",
+            "avx2",
+            "avx512_vnni",
+            "avx512bw",
+            "avx512f",
+            "avx_vnni",
+            "fma"
+          ],
+          "model": "AMD EPYC 9V45 96-Core Processor"
+        },
+        "lane": 2,
+        "ordered": [
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          }
+        ],
+        "stable_switch": 0,
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
   }
 }

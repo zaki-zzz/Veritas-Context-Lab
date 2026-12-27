@@ -495,3 +495,76 @@ effect of precision can be recovered from these pairs of jobs.
 跨任务对照为采集后追加。按同一导出和相同输入对齐，只比较小编号在前的块。
 先核对前缀和缓存，再逐题核对相邻配对及全部 945 种配对的首选。
 这里限定首位无并列的档案，有并列则停止。缺少早期 CPU 记录，不能推断硬件或精度的因果作用。
+
+## Adjacent decisions under a CPU precision setting · 同机精度选项对照
+
+Review 2026-12-27. [ONNX Runtime quantization](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html)
+and its [session option](https://github.com/microsoft/onnxruntime/blob/v1.32.0/include/onnxruntime/core/session/onnxruntime_session_options_config_keys.h)
+describe saturation and a precision path. Our 3B study already varied this
+option on two inputs. Here we test whether this intervention changes the
+**same adjacent decision** in two fresh-process contrasts per Linux job on
+all 200 Qwen INT8 calibration items, after observing historical drift.
+No changes to the held-out study, cutoffs or tests.
+
+Run two independent jobs, retaining both regardless of CPU or outcome.
+Within each job launch four separate processes in A B B A order.
+A leaves the session at default. B sets session.x64quantprecision to 1.
+Keep the export, tokenizer, 5/1 threads, cohort, input order and CPU provider
+fixed. Each process evaluates the same 200 items in their original order.
+One prefix, five adjacent pairs (AB CD EF GH IJ, reversed call order on
+even indices, never swap rows) and a first-pair repeat cost seven calls.
+That gives 5,600 model calls per job. Keep the separate safe and extreme
+integer product controls. Record CPU model and selected flags only.
+
+Compare 0:1 and 3:2 as setting contrasts, 0:3 and 1:2 as repeat controls.
+Record changes to prefix logits and cache digests, letter and newline
+components, and exact top sets. Count ties and whether both A runs agree,
+both B runs agree and the two answers differ on the same item. Separately
+compare each process with both historical forward blocks (adjacent pairs
+only). Same decisions need not imply identical scores. Process history and
+other differences can remain. An option may have no effect on a host.
+Neither an isolated product nor a matching answer identifies a kernel.
+
+在每个 Linux 任务内用四个新进程按默认、开启、开启、默认的顺序测量。
+同一批 200 道校准题，固定相邻搭档，保留并列、负结果和同设置复测差异。
+分别核查两轮都随设置改变的题、各阶段分数与历史档案。单个乘法对照不能
+判定语言模型内部的算子路径。题面、答案、模型文件、目录和主机标识均不入库。
+
+### Can independent re-pairing yield agreement? · 各自重配后能否一致
+
+Post hoc follow-up to ORDERED.md. The existing calibration comparison
+holds the matching fixed. Here each archived job can independently choose
+any of its 945 forward matchings. For each item form both sets of attainable
+winners. Record disjoint sets and different singleton sets. Where adjacent
+winners differ, partition the items into no possible agreement, changes to
+just one job suffice, or both jobs must change. Return one witness when
+agreement is possible. Report same-matching agreement separately.
+
+Also combine the earlier letter scores with the later newline scores and
+vice versa for the adjacent pairs only. Count which of the two single
+substitutions recovers the later choice on changed items. Reject top ties in
+this specific diagnostic. These mixtures are algebraic, not new inferences.
+Verify observed and mixed sums exactly. Use only the same three historical
+calibration contrasts. No key joins, no new questions or new model calls.
+
+分别枚举两轮可达的首选集合。区分各自重配仍不相交、只需一轮改变、两轮都须
+改变。另做固定相邻配对的字母项与换行项互换，只解释已存分数的运算结果。
+
+### Replay the two adjacent jobs · 两组同机对照复算
+
+Bind both complete Linux jobs to the collection revision, artifact digests
+and exact bytes. Replay four fresh processes in each job and require eight
+distinct process IDs, complete coverage, validated controls and a separate
+summary for each job. Keep the earlier and ordered archives fixed and
+compare only the five adjacent pairs in their forward order. Retain score
+changes even when the top set does not change. No pooling, exclusions or
+changes to the primary evaluation.
+
+核对两份完整档案与首次采集的提交、工件摘要及文件字节。八个进程各自绑定
+原始输入和运行条件。每个任务分别复算两组设置差异与两次同设置复测。
+
+Exploratory addition after both jobs completed. Compare like process
+slots between jobs on the same input order. Require exact agreement of
+prefix and cache digests, all label and newline scores, per-candidate
+output digests and winner sets with the archived contrast counts.
+追加核对两台机器同序号进程的分数及摘要，按进程分别报告。

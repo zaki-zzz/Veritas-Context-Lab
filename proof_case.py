@@ -1,5 +1,7 @@
 """Independent exhaustive integer oracle over the original binary64 scores."""
+import hashlib
 import json
+from veritas import adjacent_precision, job_overlap
 from veritas.fallback_witnesses import check as fallback_check
 from veritas.row_exchanges import replay as row_exchange_replay
 from pathlib import Path
@@ -256,6 +258,29 @@ def between_jobs(model, earlier, later):
     return dict(counts, items=200, matchings=200 * 945)
 
 
+def precision_jobs():
+    record = read_row(Path("evidence/adjacent-run.json").read_bytes())
+    require(record["head"] == "cd3668acf02b69839b1acdc039b3d88e10c37648" and
+            record["run"] == "https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52124643079",
+            "collection revision or job changed")
+    seen, results, tables = set(), [], []
+    previous = adjacent_precision.history()
+    for lane, artifact in zip((1, 2), record["artifacts"], strict=True):
+        raw = Path(f"evidence/adjacent-{lane}.json").read_bytes().replace(b"\r\n", b"\n")
+        require(artifact["lane"] == lane and hashlib.sha256(raw).hexdigest() == artifact["sha256"],
+                "unexpected adjacent archive")
+        receipt = read_row(raw)
+        require(receipt["lane"] == lane, "adjacent lane")
+        results.append(adjacent_precision.verify(receipt, previous))
+        tables.append([[adjacent_precision.endpoint(row) for row in run["records"]]
+                       for run in receipt["runs"]])
+        seen.update(run["plan"]["process"] for run in receipt["runs"])
+    require(len(seen) == 8, "shared process across jobs")
+    for a, b in zip(*tables, strict=True):
+        require(a == b, "archived cross-job scores or digests differ")
+    return results
+
+
 def replay():
     schedules = list(matchings(range(10)))
     if len(set(schedules)) != 945:
@@ -314,7 +339,10 @@ def replay():
     for metric, counts in families["paired"].items():
         if counts["both"] + counts["qwen_only"] != int8[metric]:
             raise ValueError("paired Qwen totals disagree with enumeration")
-    return dict(fallback_witnesses=fallback_check(),
+    return dict(precision_jobs=precision_jobs(),
+                job_agreement={m: job_overlap.replay(m) for m in job_overlap.TAGS},
+                adjacent_history=adjacent_precision.contrast(*adjacent_precision.history()),
+                fallback_witnesses=fallback_check(),
                 row_exchanges=row_exchange_replay(),
                 input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
                 calibration_int8=int8, evaluation_lock=frozen, primary=primary_replay(),
