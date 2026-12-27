@@ -5,6 +5,7 @@ from fractions import Fraction
 from itertools import combinations, permutations, product
 from collections import Counter
 from veritas.matching_guard import certify
+from veritas.calibration_report import audit_rotations
 from veritas.scale_envelope import counterexample
 from veritas.cohort import MANIFEST, verify
 
@@ -19,7 +20,7 @@ def matchings(vertices):
             yield ((a, b),) + suffix
 
 
-def oracle(ref, edges, schedules, candidate, *, trace=None):
+def oracle(ref, edges, schedules, candidate, *, trace=None, observe=None):
     """Scale binary64 inputs to an integer lattice before summing or subtracting."""
     d = max(v.as_integer_ratio()[1] for v in list(ref) + [x for e in edges for x in e[2:]])
 
@@ -32,20 +33,27 @@ def oracle(ref, edges, schedules, candidate, *, trace=None):
     if set(scores) != set(combinations(range(len(ref)), 2)):
         raise ValueError("incomplete grid")
 
-    def margin(schedule):
+    if candidate is None:
+        first = [value for i in range(0,len(ref),2) for value in scores[i,i+1]]
+        candidate = first.index(max(first))
+
+    def margin(schedule, collect=True):
         values = [None] * len(ref)
         for i, j in schedule:
             values[i], values[j] = scores[i, j]
         if any(x is None for x in values) or len(schedule)*2 != len(ref):
             raise ValueError("invalid witness")
         own = values.pop(candidate)
-        return own - max(values)
+        gap = own - max(values)
+        if collect and observe is not None:
+            observe(schedule, gap)
+        return gap
 
     low = min(map(margin, schedules))
     proof = certify(ref, edges, candidate)
     if trace is not None:
         trace.append(low < 0 and proof["gap"] >= 0)
-    if margin(proof["matching"]) != low or proof["gap"] != Fraction(low, d):
+    if margin(proof["matching"], collect=False) != low or proof["gap"] != Fraction(low, d):
         raise ValueError("guard or witness disagrees with enumeration")
     return (low > 0) - (low < 0)
 
@@ -127,6 +135,7 @@ def replay():
     # Both methods see the same 45 pairs. A miss means no sampled loss
     # for the adjacent-pair leader even though a strict losing schedule exists.
     return dict(input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
+                calibration_int8=audit_rotations(Path('evidence/calibration-int8.jsonl')),
                 baseline=sum(len(m["sample_misses"]) for m in models.values()),
                 observed=sum(guard_misses), envelope=counterexample(),
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},

@@ -33,3 +33,13 @@ Lock 200 calibration and 1,000 evaluation IDs before inference. Accept exactly t
 The cohort is an input commitment. A successful replay of its manifest cannot serve as a result on real questions. Keep the empirical comparison on archived synthetic scores separate.
 
 题单只固定输入。清单通过不代表真实题推理完成，与已归档的合成题测量分开报告。
+
+## Calibration · 校准
+
+Before opening evaluation outcomes, validate the pinned source and manifest, then verify exact token boundaries for all 200 calibration prompts. Lock the order, tokenizer and token digests. Use the 45 measured conditional pairs plus the repeated first edge, record cache equality and elapsed time, and compute the margin cutoff only on the calibration split. Each result belongs to one process and one export. Keep incomplete attempts separate. No raw text, labels or file paths enter public results.
+
+读取留出集成绩前先验证原始文件和题单，检查全部 200 道校准题的分词边界，固定顺序、分词器及词元摘要。逐题记录 45 对条件分、重复首对、缓存一致性和耗时。阈值只用校准集计算。每组结果限定为同一进程和同一导出，未完成的批次另存。公开结果不包含原文、答案或本机路径。
+
+The calibration replay also evaluates all 640 anchored rotations as a sensitivity analysis. The fixed 0–9 wheel is primary. For each rotation count items with a strict loss missed by all nine schedules. Treat each question as one unit. Report two-sided exact 95% binomial intervals on the fixed-wheel miss count and the count of strict losses. The fitted route fraction describes this calibration set only.
+
+附加复算覆盖全部 640 套含相邻配对的轮转方案。主比较固定为 0 到 9 的初始次序。按题统计九轮都未发现的严格落败，并对固定轮转漏检数及严格落败数给出双侧 95% 精确二项区间。拟合所得回退比例仅描述校准样本。

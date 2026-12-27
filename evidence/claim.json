@@ -13,13 +13,17 @@
     "https://github.com/zaki-zzz/Veritas-Context-Lab/blob/9bb673e/veritas/pairing.py",
     "https://arxiv.org/html/2610.09111v1",
     "https://arxiv.org/abs/2406.01574",
-    "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/tree/b189ec765aa7ed75c8acfea42df31fdae71f97be"
+    "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/tree/b189ec765aa7ed75c8acfea42df31fdae71f97be",
+    "https://arxiv.org/abs/2605.30218",
+    "https://arxiv.org/abs/2601.17768",
+    "https://arxiv.org/abs/2608.14376"
   ],
   "inputs": {
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
     "results/replay/pairs/smol.jsonl": "d4f78fe7381fc44307a8282e211841c2fa23b7396feea5a254b147eb05a1d580",
     "results/replay/pairs/fp.jsonl": "951af29376791bed26caf8aea0813bc8bc6889e39388b2e6dcb0aba3beefdf7b",
-    "evidence/mmlu-pro.tsv": "037310a130a584ebdd65981d8f4854cc4eb449f28ff33f7c949a979dddc99c9d"
+    "evidence/mmlu-pro.tsv": "037310a130a584ebdd65981d8f4854cc4eb449f28ff33f7c949a979dddc99c9d",
+    "evidence/calibration-int8.jsonl": "31d71cb037364f82d5831ca93209b0323c0fc276bb51c73e41c045b7b8973928"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -102,6 +106,52 @@
         "physics": 145,
         "psychology": 79
       }
+    },
+    "calibration_int8": {
+      "calls": 9400,
+      "cutoff_exact": "156678746279263/140737488355328",
+      "elapsed_ms": 1555858,
+      "export": "qwen",
+      "extra_range_abstentions": 4,
+      "initial_ties": 0,
+      "items": 200,
+      "loss_ci_ppm": [
+        448412,
+        590987
+      ],
+      "median_ms": 7572.0,
+      "miss_ci_ppm": [
+        90887,
+        190310
+      ],
+      "missed_by_wheel": 27,
+      "p95_ms": 9407,
+      "routed_on_calibration": 174,
+      "sha256": "31d71cb037364f82d5831ca93209b0323c0fc276bb51c73e41c045b7b8973928",
+      "strict_losses": 104,
+      "wheel_misses": {
+        "18": 1,
+        "19": 6,
+        "20": 5,
+        "21": 17,
+        "22": 19,
+        "23": 38,
+        "24": 60,
+        "25": 69,
+        "26": 90,
+        "27": 79,
+        "28": 71,
+        "29": 73,
+        "30": 39,
+        "31": 29,
+        "32": 15,
+        "33": 16,
+        "34": 5,
+        "35": 4,
+        "36": 3,
+        "38": 1
+      },
+      "worst_ties": 0
     }
   }
 }
