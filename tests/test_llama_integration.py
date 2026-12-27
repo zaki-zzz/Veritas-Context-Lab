@@ -132,6 +132,14 @@ class InferenceBoundaryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mod.validate_inputs(raw)
 
+    def test_measured_compatibility_receipt(self):
+        from veritas import llama_integration as mod
+        data = mod.read((mod.ROOT / "llama-check.json").read_bytes())
+        self.assertEqual([x["length"] for x in mod.verify(data)], [48, 670])
+        data["records"][0]["repeat"][2] -= 1.0
+        with self.assertRaises((ValueError, AssertionError)):
+            mod.verify(data)
+
     def test_complete_receipt(self):
         from veritas import llama_integration as mod
         from tests.test_smol_calibration import synthetic_row

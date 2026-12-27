@@ -58,7 +58,8 @@
     "evidence/llama-inputs.json": "7e47b4a0e00f0ce8d35adc9f4583243267f57289847142ba5eb07409466c2dfe",
     "evidence/llama-layout.json": "54064fdb5e15a482c4638c71b26a9e4fa647a75fd38506e77764a888a781715f",
     "veritas/llama_integration.py": "ae47b4ee88bbb7f99f93c26617fb847c563472b18051d898cb143d1fbeaf5e64",
-    "veritas/words_run.py": "1d950addbf85fe79bf5b58ea3ff691f1ad104ee753caae77b0474b8c442b5a6d"
+    "veritas/words_run.py": "1d950addbf85fe79bf5b58ea3ff691f1ad104ee753caae77b0474b8c442b5a6d",
+    "evidence/llama-check.json": "f206c6603631f25a8456d203682411bcacb6db52f821419686d2cc339b980abb"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -444,6 +445,22 @@
         "input": "357d5809aa79f084f89a9bffc6a58acc3447b93fc63f144ddeca875bf247a9bf",
         "length": 670,
         "qid": 11408
+      }
+    ],
+    "llama_projection": [
+      {
+        "index": 167,
+        "length": 48,
+        "margin_checks": 945,
+        "target": 6,
+        "worst": "1260739892662992995/2305843009213693952"
+      },
+      {
+        "index": 99,
+        "length": 670,
+        "margin_checks": 945,
+        "target": 3,
+        "worst": "23356322921288781/36028797018963968"
       }
     ]
   }

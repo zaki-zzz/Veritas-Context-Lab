@@ -217,3 +217,7 @@ No incidence, quality, host speed or held-out claim follows.
 等长取最前题号。每题验证完整的 47 次调用、缓存不变、首对复测及 945 套配对下的
 最差分差和反例。只上传元数据、摘要、核验结果和分数，不分发模型。两点兼容性测试
 不用于估计发生率或准确率。保持原有执行配置和千题留出流程不变。
+
+Bind the first successful Linux receipt to the input commitments. Replay
+the raw pair scores and the two integer-oracle checks on every release.
+首份 Linux 成功回执绑定原始输入承诺。每次复算同时检查原始分数及两次穷举结果。

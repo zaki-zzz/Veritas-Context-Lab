@@ -6,6 +6,18 @@ The [pinned ONNX export](https://huggingface.co/onnx-community/Llama-3.2-3B-Inst
 
 [固定的计算图](evidence/llama-layout.json)包含 28 层、8 个 KV 头、每头宽 128。旧执行器的头宽为 64。预检不加载外部权重，检查输入输出、外部张量引用和两组题单的分词承诺。实际推理仅取校准集第 167 和第 99 题，分别对应最短和最长提示。每题 47 次调用，验证缓存、重复首对和全部 945 套配对的最差分差。两点检查只能验证兼容性。
 
+## Measured check · 实测回执
+
+[Linux CPU run](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52092658152) · [Two score records](evidence/llama-check.json)
+
+Both prompts passed all 47 calls, including the repeated pair. The two target margins and witnesses agreed with exhaustive enumeration. To replay the measured scores without installing ONNX or downloading weights, use the following command.
+
+长短两题均通过首对复测和缓存检查，两个最差分差与反例均由穷举核对。复算现有回执只需 Python 标准库。
+
+```sh
+python -B -m veritas.llama_integration --verify evidence/llama-check.json
+```
+
 ## Run · 运行
 
 Use the pinned CPU wheels, model files and dataset from the workflow. Keep the three metadata files and external weights in one directory. Follow the [model provider's terms](https://www.llama.com/llama3_2/license/). This repository contains no weights or tokenizer.
