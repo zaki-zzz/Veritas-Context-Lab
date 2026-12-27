@@ -4,6 +4,8 @@
 
 [200 道真实校准题](CALIBRATION.md) · 离线复算每题 945 种调度。
 
+[测遍每对为何仍会漏检？六候选反例与三、四人批次](BATCHES.md)
+
 [English](README.md) · [在线交互实验总览](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [最新配对换序交互图 (`v0.21`)](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) · [`llama.cpp` 评测方案](STUDY.md)
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py` · [最坏配对实验](MATCHING.md)

@@ -53,3 +53,13 @@ Add the paired FP32 calibration as a separate control with identical tokens and 
 Each fresh process collects the original 47 calls and ten one-row cached continuations per evaluation item. Alternate whether the ten calls run first or last by item parity. Require unmodified one-row and duplicated caches, matching first-edge repeat, finite scores and validated token commitments. Preserve nanosecond stage timings, checksums and ordering. A prefill or decode failure keeps the incomplete process separate. Log verified progress between atomic records. Only complete processes may enter aggregate analyses. Rerunning starts a new process and output directory.
 
 每个独立进程在每题 47 次调用外，再实测十次单行缓存续写。按题序奇偶交替先后。核对单行与双行缓存、首对重复、分数有效性及词元承诺。逐阶段保留纳秒计时和摘要。出错保留未完成进程，禁止拼接。仅完整进程可以汇总。重跑须用新进程和新目录。
+
+## Exact fixed batches · 完整固定分组表
+
+Given K labeled candidates and a complete table of integer total scores for every size-B subset in increasing row order, compute a designated candidate's worst lead over all equal-size partitions. Use 2 ≤ B ≤ 4 and K divisible by B. Assume context-independent reuse of each measured group. Return an attaining partition, whether the worst lead is positive, zero or negative, and the number of representative external groups. Reject malformed and incomplete tables. Preserve the frozen pair protocol unchanged.
+
+输入为 K 个编号和每个 B 元子集按编号升序一次测得的整数总分。B 取 2 至 4 且整除 K。假设每个分组的分数可跨调度复用。对指定候选求所有等大分组划分中的最坏领先值，给出达到该值的完整划分、正负及并列状态和外部代表组数量。拒绝缺漏与格式错误，不修改已冻结的两两配对方案。
+
+Use a weighted representative family after removing the target. Compare its disjoint maximum with the full external table on the same companion sets and every returned margin and witness with independent enumeration on small synthetic tables. Count retained rows separately from measured groups. This prototype does not bound unmeasured activations or reduce model calls.
+
+删除目标后采用加权代表集。对相同搭档集合比较压缩前后的可行最大对手分，另用小规模合成分数全枚举核对最差值与见证。分别报告保留行数与原始测量组数。不对未测激活给界，不减少模型调用。

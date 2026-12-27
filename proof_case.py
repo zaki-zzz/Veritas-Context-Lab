@@ -101,6 +101,67 @@ def controls():
     return results["qwen"], dict(fp32=results["fp"],lock=normalized(LOCK))
 
 
+def partitions(nodes, b):
+    if not nodes:
+        yield ()
+        return
+    for other in combinations(nodes[1:], b-1):
+        group = (nodes[0],) + other
+        for tail in partitions([x for x in nodes if x not in group], b):
+            yield (group,) + tail
+
+
+def batches():
+    from veritas.batch_guard import certify_batches, _representatives
+    from math import comb
+    import hashlib
+    records = {}
+    for k,b in ((10,2),(9,3),(12,4)):
+        # Synthetic signed integers. No model or held-out observations.
+        table = {c:tuple(x-128 for x in hashlib.sha256(bytes(c)).digest()[:b])
+                 for c in combinations(range(k), b)}
+        best = [None] * k
+        def leads(schedule):
+            values = [None] * k
+            for block in schedule:
+                for index,score in zip(block,table[block]):
+                    if values[index] is not None:
+                        raise ValueError("overlapping groups")
+                    values[index] = score
+            if None in values:
+                raise ValueError("incomplete partition")
+            return [x-max(values[:i]+values[i+1:]) for i,x in enumerate(values)]
+        count = 0
+        for schedule in partitions(list(range(k)), b):
+            count += 1
+            for i,x in enumerate(leads(schedule)):
+                if best[i] is None or x < best[i]:
+                    best[i] = x
+        if count != {2:945,3:280,4:5775}[b]:
+            raise ValueError("oracle coverage")
+        sizes = []
+        queries = 0
+        for target in range(k):
+            result = certify_batches(table, k, b, target)
+            if (result["margin"] != best[target] or
+                    leads(result["witness"])[target] != best[target]):
+                raise ValueError("minimum or witness differs from full enumeration")
+            keep = _representatives(table,target,b)
+            sizes.append(len(keep))
+            for group in table:
+                if target not in group:
+                    continue
+                allowed = set(group).isdisjoint
+                full = max(max(table[c]) for c in table if allowed(c))
+                if full != max(max(table[c]) for c in keep if allowed(c)):
+                    raise ValueError("incorrect maximum after compression")
+                queries += 1
+        records[str(b)] = dict(k=k, measured_groups=len(table), partitions=count,
+                               external_rows=comb(k-1,b), max_retained=max(sizes),
+                               queries_verified=queries, targets_verified=len(best))
+    return records
+
+
 def replay():
     schedules = list(matchings(range(10)))
     if len(set(schedules)) != 945:
@@ -161,7 +222,7 @@ def replay():
                 observed=sum(guard_misses), envelope=counterexample(),
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},
                 per_model=models, measured_pairs_per_item=45,
-                schedules_verified=len(schedules)*240)
+                schedules_verified=len(schedules)*240, batches=batches())
 
 
 if __name__ == "__main__":
