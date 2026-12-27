@@ -16,6 +16,37 @@ Run `python reproduce.py` from the repository root with Python 3.10+ and the sta
 
 Python 3.10+ 标准库即可在仓库根目录离线复算。每次公开宣传前须复核原始来源并在对应提交重新执行推广检查。
 
+## Row-preserving partner exchanges · 固定行位交换搭档
+
+2026-12-27. [LLM-42, Figure 7](https://arxiv.org/html/2601.17768v2)
+discusses position invariance. [Abbas et al.](https://arxiv.org/html/2611.32848v1)
+compare batch compositions. Our existing pairing code enumerates fixed slots or
+all pairings. This post hoc control compares two schedules at a time, holding
+the row of every label fixed. Use only the two frozen 1,000-item primary
+tables. Exclude labels from the answer key, calibration, restarts, prompts,
+model calls and changes to the five frozen tests.
+
+Group the 945 schedules by the five smaller endpoints in their pairs. The
+adjacent winner (smallest index on a tie) must lead strictly in one schedule
+and trail strictly in the other. Count items with any such pair, with just
+two pairs exchanged, and with a reversal in the A–E first group. Report
+intersections with fixed-rotation misses. Compare that single group with all
+42 groups on the same items. Count per-exchange hits separately. For a single
+exchange also check whether the leader's partner, or the unique winner's
+partner in the losing schedule, can stay unchanged. Count overlapping sets
+and the subset keeping the leader's original adjacent pair. Record top ties
+and exceptions. Compare integer sums of stored binary64 terms. The item CLI
+must show complete schedules and exact margins, or report no qualifying
+witness. Validate against exhaustive enumeration and run python reproduce.py.
+This controls row positions within each witness, not runtime state or accuracy.
+
+只读两份主轮分数。按各对中编号较小的五个选项分组。同一组内每个选项的行位
+保持不变。相邻配对首选须在一套调度中严格领先，在另一套中严格落后。分开统计
+任意组内反转、仅交换两对、固定 A–E 在首行、九轮漏检交集。另查首选的搭档
+不动、首选原相邻搭档不动、反超者搭档不动三种可重叠条件。每题可选不同见证，
+另报同一交换在全部题上的范围。已存分数精确相加，逐题展示配对与分差，保留
+并列与反例。这是事后诊断，不改变冻结实验和检验，不推断底层算子或答题正确性。
+
 ## Primary fallback witnesses · 主轮回退分歧
 
 Review dated 2026-12-27. [Kasa et al., Appendix B.22](https://arxiv.org/html/2610.09111v1)

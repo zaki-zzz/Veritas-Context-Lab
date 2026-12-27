@@ -1,6 +1,7 @@
 """Independent exhaustive integer oracle over the original binary64 scores."""
 import json
 from veritas.fallback_witnesses import check as fallback_check
+from veritas.row_exchanges import replay as row_exchange_replay
 from pathlib import Path
 from fractions import Fraction
 from itertools import combinations, permutations, product
@@ -280,6 +281,7 @@ def replay():
         if counts["both"] + counts["qwen_only"] != int8[metric]:
             raise ValueError("paired Qwen totals disagree with enumeration")
     return dict(fallback_witnesses=fallback_check(),
+                row_exchanges=row_exchange_replay(),
                 input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
                 calibration_int8=int8, evaluation_lock=frozen, primary=primary_replay(),
                 solo_reachability=solo_reachability(),
