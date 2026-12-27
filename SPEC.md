@@ -63,3 +63,11 @@ Given K labeled candidates and a complete table of integer total scores for ever
 Use a weighted representative family after removing the target. Compare its disjoint maximum with the full external table on the same companion sets and every returned margin and witness with independent enumeration on small synthetic tables. Count retained rows separately from measured groups. This prototype does not bound unmeasured activations or reduce model calls.
 
 删除目标后采用加权代表集。对相同搭档集合比较压缩前后的可行最大对手分，另用小规模合成分数全枚举核对最差值与见证。分别报告保留行数与原始测量组数。不对未测激活给界，不减少模型调用。
+
+## Attainable layer maxima · 多层可达极值
+
+For synthetic nonnegative integer rows and one to four signed integer matrices, alternate shared unsigned 8-bit nearest-even quantization and row-local linear maps with ReLU. Use ideal rational arithmetic, no bias, and fixed-size subsets of distinct row IDs. Track which rows can jointly attain all prior maxima. Return one attaining batch and an exact final sum per target and reachable maximum sequence. Equal rows with different IDs remain selectable.
+
+Compare against independent rational forward passes on all subsets. Check every target, trace, score and batch witness, including ties, insufficient slots and all-zero inputs. Count target-batch pairs and distinct target-trace pairs separately. Do not interpret the difference as runtime improvement. This synthetic test leaves the held-out protocol and frozen model inputs unchanged.
+
+对合成非负整数行，交替计算共享无符号 8 位最近偶数舍入与逐行整数矩阵投影、ReLU，限一至四层，无偏置。对每个目标及可达的逐层最大值序列，返回一组同时满足各层约束的批次与最终坐标和。以精确有理数穷举所有子集，对照每条序列、分数及见证。分别计数目标与批次组合、目标与极值序列组合。计数差不能解释为实测提速。该实验独立于留出评测。

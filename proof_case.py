@@ -162,6 +162,55 @@ def batches():
     return records
 
 
+def rational_batch(rows, layers, ids):
+    """Subset-first oracle. Use Fraction and built-in ties-to-even rounding."""
+    values = [[Fraction(x) for x in rows[i]] for i in ids]
+    peaks = []
+    for weights in layers:
+        high = max(map(max, values))
+        peaks.append(high)
+        step = high / 255 if high else Fraction(1)
+        rounded = [[step * round(x / step) for x in row] for row in values]
+        values = [[max(Fraction(), sum(a*b for a, b in zip(row, w))) for w in weights]
+                  for row in rounded]
+    return tuple(peaks), dict(zip(ids, map(sum, values)))
+
+
+def verify_traces(rows, layers, batch):
+    from veritas.layer_traces import traces
+    from hashlib import sha256
+    table = {}
+    expected = [{} for _ in rows]
+    for ids in combinations(range(len(rows)), batch):
+        key, scores = rational_batch(rows, layers, ids)
+        table[ids] = key, scores
+        for i, score in scores.items():
+            previous = expected[i].setdefault(key, score)
+            if score != previous:
+                raise ValueError("more than one target score for a trace")
+    frozen = []
+    for i, wanted in enumerate(expected):
+        got = traces(rows, layers, batch, i)
+        if set(got) != set(wanted):
+            raise ValueError("missing or spurious maximum sequence")
+        for key in sorted(got):
+            score, witness = got[key]
+            if (witness not in table or i not in witness or score != wanted[key]
+                    or table[witness][0] != key or table[witness][1][i] != score):
+                raise ValueError("invalid target or batch witness")
+            frozen.append([i, list(map(str, key)), str(score)])
+    return dict(subsets=len(table), target_subsets=len(table)*batch,
+                target_traces=len(frozen),
+                variable_scores=sum(len(set(r.values())) > 1 for r in expected),
+                score_sha256=sha256(json.dumps(frozen, separators=(",", ":")).encode()).hexdigest())
+
+
+def layer_control():
+    data = json.loads(Path("evidence/layer-inputs.json").read_bytes())
+    return {str(batch): verify_traces(data["rows"], data["layers"], batch)
+            for batch in data["batches"]}
+
+
 def replay():
     schedules = list(matchings(range(10)))
     if len(set(schedules)) != 945:
@@ -222,7 +271,8 @@ def replay():
                 observed=sum(guard_misses), envelope=counterexample(),
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},
                 per_model=models, measured_pairs_per_item=45,
-                schedules_verified=len(schedules)*240, batches=batches())
+                schedules_verified=len(schedules)*240, batches=batches(),
+                layer_control=layer_control())
 
 
 if __name__ == "__main__":

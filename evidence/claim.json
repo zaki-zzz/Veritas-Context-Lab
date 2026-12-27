@@ -17,7 +17,10 @@
     "https://arxiv.org/abs/2605.30218",
     "https://arxiv.org/abs/2601.17768",
     "https://arxiv.org/abs/2608.14376",
-    "https://sites.cs.ucsb.edu/~daniello/papers/efficientRepSetJ.pdf"
+    "https://sites.cs.ucsb.edu/~daniello/papers/efficientRepSetJ.pdf",
+    "https://onnx.ai/onnx/operators/onnx__DynamicQuantizeLinear.html",
+    "https://arxiv.org/abs/2212.02781",
+    "https://arxiv.org/abs/2211.16187"
   ],
   "inputs": {
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
@@ -29,7 +32,8 @@
     "evidence/evaluation-v1.json": "363610305b5705d723f02e27ae6b4bbd69aeb97ff2c94736f84dbe0f7dcd2583",
     "EVALUATION.md": "fbf553880014a15c4f691aa8d831dbd28a2a547a4c4efb6e8aa51d58d426ec0e",
     "veritas/heldout.py": "064c6c7f9791b610a3398a432bfdc16fccd8812633ff01dfeb5c59d4a4e7898f",
-    "veritas/batch_guard.py": "c462a0ad26c880b1a9f99bbaa2fe59d412347ec32aacf79637bcedfdc7e4c6da"
+    "veritas/batch_guard.py": "c462a0ad26c880b1a9f99bbaa2fe59d412347ec32aacf79637bcedfdc7e4c6da",
+    "evidence/layer-inputs.json": "3b30f08538c2a938bdc3ff04c632d4aa3cb9e13db388a192e1b9d7948df94bd5"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -216,6 +220,50 @@
         "partitions": 5775,
         "queries_verified": 1980,
         "targets_verified": 12
+      }
+    },
+    "layer_control": {
+      "1": {
+        "subsets": 12,
+        "target_subsets": 12,
+        "target_traces": 12,
+        "variable_scores": 0,
+        "score_sha256": "a2ba820c9e7f261b4eabc65e51b7083f07daca991d2dd889aace4624aab6ce21"
+      },
+      "2": {
+        "subsets": 66,
+        "target_subsets": 132,
+        "target_traces": 87,
+        "variable_scores": 11,
+        "score_sha256": "53aa44422c936bdec11b4400eb3eee4c04c561a48d5ddea51a90eb6f649db93c"
+      },
+      "3": {
+        "subsets": 220,
+        "target_subsets": 660,
+        "target_traces": 181,
+        "variable_scores": 11,
+        "score_sha256": "7276f0082b27dc5f387ab421602956f0a45f90374937178f63f264986c33862c"
+      },
+      "6": {
+        "subsets": 924,
+        "target_subsets": 5544,
+        "target_traces": 156,
+        "variable_scores": 11,
+        "score_sha256": "a009415b399444e3fa25b7e3fd71d85b4fc9f8c7ca3621a5bb8465a909b36e25"
+      },
+      "8": {
+        "subsets": 495,
+        "target_subsets": 3960,
+        "target_traces": 123,
+        "variable_scores": 11,
+        "score_sha256": "0a54ca493f0e75738638dc082b6c643b5138f2551f3a2ccf5884f8bafef93e8e"
+      },
+      "12": {
+        "subsets": 1,
+        "target_subsets": 12,
+        "target_traces": 12,
+        "variable_scores": 0,
+        "score_sha256": "3f25c5c1c5ea7806e899b2bff93efdbcf03b857f784881ce440d01c50b81ba35"
       }
     }
   }

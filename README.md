@@ -6,6 +6,8 @@
 
 [Do all pairs suffice? Try the six-candidate example and larger groups](BATCHES.md)
 
+[Which layer maxima can one batch actually reach?](LAYER-TRACES.md)
+
 [简体中文](README.zh-CN.md) · [Interactive Browser Replays](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Latest Batch-Pairing Replay](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?en&row=5) · [Full `llama.cpp` Study Protocol](STUDY.md)
 
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py` · [Matching results](MATCHING.md)
