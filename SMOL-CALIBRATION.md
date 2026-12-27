@@ -4,6 +4,46 @@ This integration test exercises [the same collector and scoring path](CALIBRATIO
 
 相同题号、文本和顺序，使用 SmolLM2-360M-Instruct 的量化 ONNX 导出。对照已有 Qwen 校准记录。模型、分词器和运行平台均可能变化，不单独归因于某个因素。
 
+## What the nine rounds missed · 九轮漏掉了哪些题
+
+**Only one missed question was shared.** The same nine rounds measured all 45 pairs on every question. Relative to all 945 complete matchings, they missed 27 strict losses on Qwen and 10 on Smol. Rechecking only the 27 Qwen misses on Smol would find one of Smol's ten misses.
+
+**两套配置只共同漏了 1 道题。** 固定九轮测完全部 45 对，对照每题 945 套完整配对，Qwen 漏了 27 题，Smol 漏了 10 题。只拿前者的漏检清单去检查后者，会错过后者 10 道中的 9 道。
+
+| Questions out of 200 / 按题统计 | Qwen2.5-0.5B INT8 · Windows | SmolLM2-360M INT8 · Linux |
+|---|---:|---:|
+| Strict loss possible / 存在首选严格落败 | 104 (52%, 95% CI 44.84–59.10%) | 52 (26%, 20.07–32.66%) |
+| Strict loss missed / 九轮漏掉严格落败 | 27 (13.5%, 9.09–19.03%) | 10 (5%, 2.42–9.00%) |
+| At least one winner unseen / 至少漏掉一个可达首选 | 46 | 13 |
+| Initially correct / 初始答对 | 22 | 10 |
+| Correctness can change / 对错可变 | 22 | 11 |
+| Correctness change missed / 九轮漏掉对错变化 | 10 | 3 |
+
+| Event / 事件 | Both / 共有 | Qwen only / 仅 Qwen | Smol only / 仅 Smol | Neither / 都没有 |
+|---|---:|---:|---:|---:|
+| Strict loss / 严格落败 | 28 | 76 | 24 | 72 |
+| Missed strict loss / 漏检 | 1 | 26 | 9 | 164 |
+
+The initial leader wins the adjacent pairing. A strict loss requires a higher-scoring rival in some matching. Each pair keeps its measured row order and the score includes the newline after the letter. Both exports had zero top ties. The table gives descriptive 95% Clopper–Pearson intervals across 200 questions, with no test of a model effect. Each question is counted once per row. The 945 matchings reuse the same scores.
+
+On Smol, 6 questions could switch from correct to incorrect, 5 in the reverse direction and 41 only between wrong answers. Initial accuracy was low on both exports. These are calibration observations under one scoring protocol. They do not quantify deployment risk, and leave the separate evaluation lock unchanged.
+
+首选取自相邻配对。只要一种配对让其他选项分数更高，就计作严格落败。各对保留实测行序，得分包含字母后的换行。两套配置均未出现最高分平局。区间为按 200 题计算的描述性 95% Clopper–Pearson 区间。每行每题只计一次，945 套配对共用原始得分。
+
+Smol 有 6 题可由对转错、5 题可由错转对、41 题只在错误选项间切换。两个配置的初始正确率均较低。这些数据限于当前计分方式和校准题集，不能据此估计上线风险或模型优劣。独立留出方案保持不变。
+
+[Linux run](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52089740478) · [Smol scores](evidence/calibration-smol.jsonl) · [Smol aggregates](evidence/smol-summary.json) · [Qwen scores](evidence/calibration-int8.jsonl) · [Qwen correctness](evidence/calibration-correctness.json)
+
+```sh
+python -B reproduce.py
+python -B -m veritas.choice_coverage --source ../test.parquet
+python -B -m veritas.family_comparison --source ../test.parquet
+```
+
+The first command checks score-based counts, the paired tables and aggregate arithmetic. Only the last two commands verify the correctness results against the original answer key. They require DuckDB and fsspec.
+
+首条命令离线核对得分、交集和汇总恒等式。后两条使用原题库逐题核对真实答案，需要 DuckDB 与 fsspec。
+
 ## Input check · 输入预检
 
 | MMLU-Pro split | Items | Minimum | Median | Maximum |

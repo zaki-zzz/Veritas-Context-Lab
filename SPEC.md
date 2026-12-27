@@ -183,3 +183,19 @@ causal attribution or evidence about unmeasured orientations or models.
 真实答案只参加得分归档完成后的汇总核验。分别报告严格落败、首选变化和对错变化。
 允许无翻转结果。保留平台与模型差异，禁止把结果归因于单一因素。
 千题仅校验输入，不读取推理结果，不修改原留出方案。
+
+### Paired calibration replay · 配对校准复算
+
+Join the two INT8 archives only on the identical ordered 200 calibration IDs.
+Report paired counts (both, Qwen only, Smol only, neither) for a strict loss
+of the adjacent leader and for a strict loss missed by all nine wheel rounds.
+A tie is not a strict loss. Compare the exact guard with all 945 matchings
+per item. Report configuration overlap descriptively. Differences can include
+host and tokenizer effects. Do not tune the locked Qwen cutoff or access
+held-out scores. Offline replay verifies the aggregate identities. The
+optional pinned source additionally verifies all correctness counts.
+
+两份 INT8 记录须按同一顺序逐题配对。分别统计相邻配对首选严格落败、
+固定九轮漏检在两个配置的交集、两侧独有数及均未发生数。平局单列。
+跨环境差异仅作描述，保持原阈值和留出实验不变。离线复算检查统计恒等式，
+指定原始题库后再核对全部正确性计数。

@@ -12,6 +12,10 @@ on:
       - evidence/calibration-correctness.json
       - veritas/calibration*.py
       - veritas/choice_coverage.py
+      - veritas/smol_calibration.py
+      - veritas/family_comparison.py
+      - evidence/smol-inputs.json
+      - evidence/smol-summary.json
       - veritas/cohort.py
       - veritas/heldout.py
       - veritas/loss_frequency.py
@@ -28,6 +32,10 @@ on:
       - evidence/calibration-correctness.json
       - veritas/calibration*.py
       - veritas/choice_coverage.py
+      - veritas/smol_calibration.py
+      - veritas/family_comparison.py
+      - evidence/smol-inputs.json
+      - evidence/smol-summary.json
       - veritas/cohort.py
       - veritas/heldout.py
       - veritas/loss_frequency.py
@@ -73,3 +81,5 @@ jobs:
           # Require both a clean exit and an explicit answer-backed replay.
           python -B -m veritas.choice_coverage --source "$file" |
             grep -Fx 'Source-backed calibration counts verified.'
+          python -B -m veritas.family_comparison --source "$file" |
+            grep -Fx 'Source-backed Smol calibration counts verified.'

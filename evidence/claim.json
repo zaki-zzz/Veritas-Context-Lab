@@ -51,7 +51,10 @@
     "veritas/calibration_labels.py": "ef0f9efe19bb7f2b8a53f56a2faeddd8ab7272ffb6a8cc9f3e36a90de8019cf2",
     "evidence/calibration-correctness.json": "61c76c76053fa62af71190eca099c011e4093c77f41e307a807a0961981ec74d",
     "veritas/smol_calibration.py": "6701cd60cd483e1c0b54d1f03ff70e78a15bb4905a6bdc6fdce9aa67b562cd3f",
-    "evidence/smol-inputs.json": "d835df500d26c28766fdf827a5431c60e72fae70360d473013c5741cca3abf9e"
+    "evidence/smol-inputs.json": "d835df500d26c28766fdf827a5431c60e72fae70360d473013c5741cca3abf9e",
+    "evidence/calibration-smol.jsonl": "157e43722a1ada186c23f6209d83fb91dd5eee845c440ffe969e0dc1865581e8",
+    "evidence/smol-summary.json": "aa282015b4917a49f53acc22687cdc6f0e704c04821162a278db8009dbfb5616",
+    "veritas/family_comparison.py": "84f3a38c5209c5a0f3450e2d190f587495ef6e603d782d91bb69693250d0a607"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -375,6 +378,54 @@
         "median": 166.0,
         "maximum": 1669,
         "sha256": "db2f3d3b5a0244fc40a5986b17d6834220f89105450c10a4ba00a24195b0ba0b"
+      }
+    },
+    "family_comparison": {
+      "smol": {
+        "calls": 9400,
+        "choices": {
+          "distinct_winners": {
+            "1": 148,
+            "2": 47,
+            "3": 4,
+            "5": 1
+          },
+          "items_missing_a_winner": 13,
+          "possible_item_keys": 111,
+          "top_tie_events": 0,
+          "wheel_missed_item_keys": 24,
+          "wheel_missed_winner_changes": 10,
+          "winner_change_events": 13653,
+          "winner_change_items": 52
+        },
+        "initial_ties": 0,
+        "items": 200,
+        "missed_by_wheel": 10,
+        "missed_by_wheel_95_ppm": [
+          24234,
+          90028
+        ],
+        "sha256": "157e43722a1ada186c23f6209d83fb91dd5eee845c440ffe969e0dc1865581e8",
+        "strict_loss_95_ppm": [
+          200684,
+          326578
+        ],
+        "strict_losses": 52,
+        "worst_ties": 0
+      },
+      "paired": {
+        "missed_by_wheel": {
+          "both": 1,
+          "neither": 164,
+          "qwen_only": 26,
+          "smol_only": 9
+        },
+        "strict_losses": {
+          "both": 28,
+          "neither": 72,
+          "qwen_only": 76,
+          "smol_only": 24
+        }
       }
     }
   }
