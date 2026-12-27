@@ -6,7 +6,7 @@ from pathlib import Path
 from random import Random
 import unittest
 
-from proof_case import matchings
+from proof_case import between_jobs, matchings
 from veritas import orientation as o
 from veritas.matching_guard import certify_ordered
 
@@ -72,3 +72,33 @@ class Orders(unittest.TestCase):
             block["reverse"]["prefix"] = "a"*64
             with self.assertRaisesRegex(ValueError, "prefix or cache"):
                 o.check_row(block, plan["tokens"][0], plan["process"])
+
+    def test_measured_directions(self):
+        for model in o.MODELS:
+            with (ROOT / f"ordered-{model}.jsonl").open("rb") as source:
+                plan = o.read(source.readline())
+                o.check_plan(plan, model)
+                with self.assertRaises(ValueError):
+                    o.check_plan(plan, "smol" if model != "smol" else "fp")
+                for stamp in plan["tokens"][:2]:
+                    block = o.read(source.readline())
+                    o.check_row(block, stamp, plan["process"])
+                    # One odd and one even collection order per export.
+                    observed = o.inspect(block)
+                    self.assertEqual(observed["changed_logits"], 0)
+                    self.assertEqual(observed["changed_scores"], 0)
+                    self.assertEqual(observed["fixed"], observed["ordered"])
+                    block["reverse"]["pairs"].pop()
+                    with self.assertRaises(ValueError):
+                        o.check_row(block, stamp, plan["process"])
+
+    def test_between_jobs(self):
+        archive = ROOT / "ordered-smol.jsonl"
+        result = between_jobs("smol", ROOT / "calibration-smol.jsonl", archive)
+        self.assertEqual(result["adjacent_changed"], 2)
+        self.assertEqual(result["items_with_change"], 3)
+        self.assertEqual(result["changed_matchings"], 945 * 2 + 645)
+        with self.assertRaisesRegex(ValueError, "distinct calibration jobs"):
+            between_jobs("smol", archive, archive)
+        with self.assertRaisesRegex(ValueError, "unaligned calibration jobs"):
+            between_jobs("smol", ROOT / "calibration-int8.jsonl", archive)

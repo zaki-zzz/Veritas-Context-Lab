@@ -468,3 +468,30 @@ the 1,000-item evaluation. No threshold or evaluation lock changes.
 八种交集，严格落败与九轮漏检分开统计。前两套配置的投影须与已验证的双模型
 结果一致。单独检查各配置边际计数，允许零次变化。真实答案只在复算时参与，
 仅保留校准结果和汇总。千题留出方案及其阈值保持不变。
+
+### Ordered-pair replay · 双向行序复算
+
+Bind the three LF archives to their own hashes and export names. Each one
+must contain the original 200 calibration IDs and 90 measured directions
+per item, plus the two repeats. Recompute both signed minima per item,
+validate the witnesses and report exact per-export counts separately from
+the synthetic controls. A different partner is a different intervention
+from changing row order within an otherwise identical pair.
+
+三份回执逐一绑定摘要、模型和 200 个原始校准编号。逐题核对 90 个实测方向和
+两个重复调用，重算两组最坏分差并核验见证。分别报告每份导出的实测数据，
+区分更换搭档与同一对换行，保留非对称的合成对照。
+
+**Exploratory comparison added after collection.** Hold row order fixed.
+For each export, compare its earlier calibration archive with just the
+forward block of the new job. Require equal model metadata and input
+commitments, different process IDs, all 200 items and all 945 matchings.
+Report prefix and cache changes before pairing, changes to the adjacent
+winner, and items with any changed winner. The score tables here have no
+top ties. Stop on a top tie instead of silently applying an index rule.
+Earlier jobs lack CPU metadata. Neither host identity nor a causal
+effect of precision can be recovered from these pairs of jobs.
+
+跨任务对照为采集后追加。按同一导出和相同输入对齐，只比较小编号在前的块。
+先核对前缀和缓存，再逐题核对相邻配对及全部 945 种配对的首选。
+这里限定首位无并列的档案，有并列则停止。缺少早期 CPU 记录，不能推断硬件或精度的因果作用。

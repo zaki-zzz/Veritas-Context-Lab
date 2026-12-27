@@ -1,5 +1,74 @@
 # Does swapping two rows expose a loss? · 把两行对调会漏掉反转吗？
 
+## Fixed partners, reversed rows · 搭档不变，只换行
+
+[Run and jobs](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52115579900) · [Collection revision](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/17ad8ea9813cda9ee325857676290f399c1388e8) · [Protocol](SPEC.md)
+
+Changing partners can change the leader. Swapping the two rows of a
+fixed pair produced **zero** changes in the aligned logit digests here.
+Each row below covers 200 calibration items, 9,000 paired comparisons
+and 18,600 model calls. All jobs used ONNX Runtime CPU with five intra-op
+threads. The jobs share questions. Their counts are reported separately.
+
+| Export | Logit pairs changed | Score pairs changed | Minima changed | Strict losses | Zero minima | New losses |
+|---|---:|---:|---:|---:|---:|---:|
+| [Qwen2.5 0.5B INT8](evidence/ordered-qwen.jsonl) | 0 | 0 | 0 | 70 → 70 | 0 → 0 | 0 |
+| [Qwen2.5 0.5B FP32](evidence/ordered-fp.jsonl) | 0 | 0 | 0 | 0 → 0 | 0 → 0 | 0 |
+| [SmolLM2 360M INT8](evidence/ordered-smol.jsonl) | 0 | 0 | 0 | 51 → 51 | 0 → 0 | 0 |
+
+Arrows compare 945 fixed-order matchings with 30,240 oriented matchings
+for the same adjacent leader. An item counts once if any schedule beats
+that leader. These are measured finite tables. They say nothing about
+untested batches, GPUs or a new forward pass on another machine.
+
+换搭档能使原首选落败。固定搭档只对调两行时，三份导出各 9,000 对的完整
+输出摘要及目标分数均未变。每行对应同一批 200 道校准题，各自调用模型
+18,600 次。箭头比较 945 种固定行序与 30,240 种可交换行序的配对。
+严格落败按题计数，只要有一种调度超过原首选就计一次。零分差另列。
+数据只覆盖表中硬件任务和模型，不能据此宣称换行在其他环境总是无影响。
+
+Run one archive offline with Python 3.10+ / 单份离线复算
+
+    python -B -m veritas.orientation verify evidence/ordered-smol.jsonl --model smol --item 1
+
+Use `python reproduce.py` for all three exports and the asymmetric controls.
+
+## Comparing jobs with the row order held fixed · 固定行序后换任务
+
+This **exploratory** check came after the measurements. Match each
+[earlier calibration](CALIBRATION.md) record to the lower-ID-first block
+of its newer job. The exported model, runtime and tokenizer metadata,
+thread count and input commitments agree within each comparison.
+The table counts changed winners over the same 945 matchings on the
+same 200 items. No first-place ties occurred.
+
+| Export | New job CPU | Prefix and cache changed, items | Adjacent winner changed | Any matching changed, items | Changed matchings / 189,000 |
+|---|---|---:|---:|---:|---:|
+| Qwen INT8 | AMD EPYC 7763 | 200 | 191 | 197 | 180,268 |
+| Qwen FP32 | Intel Xeon Platinum 8573C | 200 | 0 | 0 | 0 |
+| SmolLM2 INT8 | AMD EPYC 9V74 | 3 | 2 | 3 | 2,535 |
+
+On SmolLM2 item 86, the adjacent leader stayed A. In the earlier job
+645 matchings picked D. In the later job all 945 picked A. On items 99
+and 157, all 945 matchings agreed *within* each job, yet the two jobs
+gave different winners (A → D, H → G). The prefix and cache digests
+already differed on those three items before any pair was scored.
+
+The earlier jobs did not record CPU model. Each newer job ran on one
+host. The three rows cannot isolate a processor, kernel or quantization
+effect. There are 200 calibration items per row. The 945 matchings per
+item reuse 45 observations. Read the `between_jobs` field of
+`python reproduce.py` alongside the `ordered_measurements` field.
+
+这项对照在采集后追加。每份旧档只与对应新任务里小编号在前的块比较。
+每行是相同的 200 道题。每题的 945 种配对共用 45 个观测。第 86 题在两轮
+SmolLM2 默认配对下都选 A，但有 645 种配对从选 D 变成选 A。第 99、157 题
+每一轮内部都全票一致，跨轮却分别从 A 变 D、从 H 变 G。这三题的前缀和缓存摘要
+在配对前就有差异。Qwen FP32 的 200 题前缀和缓存摘要全部改变，首选依然相同。
+旧任务未记录 CPU 型号。不能用这张表推断硬件、算子或量化的因果效应。
+
+## Synthetic controls · 合成对照
+
 ```sh
 python -B -m veritas.orientation demo
 ```

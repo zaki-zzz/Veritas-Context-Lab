@@ -18,7 +18,10 @@ from veritas.llama_calibration import endpoint_check
 from veritas.llama_replay import replay as replay_llama
 from veritas.cpu_repeat import history as cpu_history
 from veritas.cpu_evidence import replay as cpu_evidence
-from veritas.orientation import controls as ordered_controls
+from veritas import orientation
+from veritas.calibration_audit import require, validate_one
+from veritas.llama_replay import compare_rows
+from veritas.pair_audit import read as read_row
 from veritas.llama_integration import frozen_inputs as llama_boundaries, verify as check_llama
 from veritas.solo_reachability import replay as solo_reachability
 from veritas.primary_replay import replay as primary_replay
@@ -226,6 +229,33 @@ def layer_control():
             for batch in data["batches"]}
 
 
+def between_jobs(model, earlier, later):
+    """Post hoc comparison of fixed-order winners on the same 200 inputs."""
+    first, *old = earlier.read_bytes().splitlines()
+    second, *new = later.read_bytes().splitlines()
+    a, b = read_row(first), read_row(second)
+    orientation.check_plan(b, model)
+    require(a["process"] != b["process"], "need distinct calibration jobs")
+    require(all(a[key] == b[key] for key in ("source", "split", "manifest", "env", "tokens")),
+            "unaligned calibration jobs")
+    require(len(old) == len(new) == 200, "incomplete calibration jobs")
+    counts = Counter()
+    for stamp, previous, measured in zip(b["tokens"], old, new, strict=True):
+        baseline, block = read_row(previous), read_row(measured)
+        validate_one(baseline, stamp, a["process"])
+        orientation.check_row(block, stamp, b["process"])
+        current = block["forward"]
+        diff = compare_rows(baseline, current)
+        require(not diff["old"]["top_ties"] and not diff["new"]["top_ties"],
+                "between-job comparison needs unique winners")
+        counts["prefix_changed"] += baseline["prefix"] != current["prefix"]
+        counts["cache_changed"] += baseline["cache"] != current["cache"]
+        counts["adjacent_changed"] += diff["old"]["winner"] != diff["new"]["winner"]
+        counts["items_with_change"] += diff["changed_winners"] > 0
+        counts["changed_matchings"] += diff["changed_winners"]
+    return dict(counts, items=200, matchings=200 * 945)
+
+
 def replay():
     schedules = list(matchings(range(10)))
     if len(set(schedules)) != 945:
@@ -298,7 +328,12 @@ def replay():
                 llama_projection=check_llama(json.loads(Path("evidence/llama-check.json").read_bytes())),
                 llama_endpoints=endpoint_check(), llama_boundaries=llama_boundaries(),
                 llama_calibration=replay_llama(), cpu_history=cpu_history(),
-                cpu_evidence=cpu_evidence(), ordered_controls=ordered_controls(),
+                cpu_evidence=cpu_evidence(), ordered_controls=orientation.controls(),
+                ordered_measurements={m: orientation.verify(Path(f"evidence/ordered-{m}.jsonl"), m)
+                                      for m in orientation.MODELS},
+                between_jobs={m: between_jobs(m, Path(f"evidence/calibration-{tag}.jsonl"),
+                                               Path(f"evidence/ordered-{m}.jsonl"))
+                              for m, tag in (("qwen", "int8"), ("fp", "fp32"), ("smol", "smol"))},
                 smol_inputs=input_summary(json.loads(COMMITMENT.read_bytes())),
                 family_comparison=families, choice_coverage=choice_coverage(),
                 frequency={t:calibration_frequency(Path(f"evidence/calibration-{t}.jsonl"))

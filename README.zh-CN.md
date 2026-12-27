@@ -1,6 +1,6 @@
 # Veritas Context Lab · 大模型推理不变性与上下文实证实验室
 
-[一对候选换个行序，首选会变吗？](ORDERED.md) 用 `python -B -m veritas.orientation demo` 复算两个合成对照。
+[只把一对候选换行，结果会变吗？](ORDERED.md) 同一批 200 题，三套 CPU 配置各测 9,000 对，换行前后完整输出摘要均一致。另附两个行序会影响结果的合成对照。
 
 [同一张表上的 945 种配对全部同意，换个任务却选了另一个答案。](CPU-REPEAT.md) 用 `python -B -m veritas.cpu_evidence` 复算两道题的 40 张表。
 

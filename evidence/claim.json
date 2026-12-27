@@ -89,7 +89,10 @@
     "evidence/cpu-run.json": "239c1c9ebd2e1684f3cbb8b35576affc503cb843dc00b4d080d852c1672ac10d",
     "veritas/matching_guard.py": "61b75386b76382fcbf6e15f83fb3b0e7f3fd3969cc50fa8060f92c9f65cf3dd7",
     "veritas/slot_run.py": "92f38646f3f527cab4bca58e64d1b7d2e7422d552c9dc730b1a8954a888bde9d",
-    "veritas/orientation.py": "b34cad3973f953b658d3a2a07b33a84a381d37cf474c69cba06e623c72171b7d"
+    "veritas/orientation.py": "b34cad3973f953b658d3a2a07b33a84a381d37cf474c69cba06e623c72171b7d",
+    "evidence/ordered-qwen.jsonl": "eac0684891e453a879884b90ac440a358c3f9e7819ab522d0930b69b769ab606",
+    "evidence/ordered-fp.jsonl": "762a522f203f300cd9d6e72483abfb2781e77b9b682960f55d6d42857b70cce6",
+    "evidence/ordered-smol.jsonl": "ce57584c7ab1a5adcae4677563d50be44f0877dd8a21f29f86feaea8b1a861f4"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -1421,6 +1424,130 @@
           ]
         ],
         "rival": 1
+      }
+    },
+    "ordered_measurements": {
+      "qwen": {
+        "model": "qwen",
+        "cpu": {
+          "flags": [
+            "avx",
+            "avx2",
+            "fma"
+          ],
+          "model": "AMD EPYC 7763 64-Core Processor"
+        },
+        "archive_sha256": "eac0684891e453a879884b90ac440a358c3f9e7819ab522d0930b69b769ab606",
+        "items": 200,
+        "pairs": 9000,
+        "calls": 18600,
+        "schedules_per_item": 30240,
+        "counts": {
+          "changed_scores": 0,
+          "changed_logits": 0,
+          "changed_minimum": 0,
+          "fixed_loss": 70,
+          "ordered_loss": 70,
+          "fixed_zero": 0,
+          "ordered_zero": 0,
+          "new_loss": 0,
+          "items_with_score_change": 0,
+          "items_with_logit_change": 0
+        },
+        "selected": null
+      },
+      "fp": {
+        "model": "fp",
+        "cpu": {
+          "flags": [
+            "avx",
+            "avx2",
+            "avx512_vnni",
+            "avx512bw",
+            "avx512f",
+            "fma"
+          ],
+          "model": "INTEL(R) XEON(R) PLATINUM 8573C"
+        },
+        "archive_sha256": "762a522f203f300cd9d6e72483abfb2781e77b9b682960f55d6d42857b70cce6",
+        "items": 200,
+        "pairs": 9000,
+        "calls": 18600,
+        "schedules_per_item": 30240,
+        "counts": {
+          "changed_scores": 0,
+          "changed_logits": 0,
+          "changed_minimum": 0,
+          "fixed_loss": 0,
+          "ordered_loss": 0,
+          "fixed_zero": 0,
+          "ordered_zero": 0,
+          "new_loss": 0,
+          "items_with_score_change": 0,
+          "items_with_logit_change": 0
+        },
+        "selected": null
+      },
+      "smol": {
+        "model": "smol",
+        "cpu": {
+          "flags": [
+            "avx",
+            "avx2",
+            "avx512_vnni",
+            "avx512bw",
+            "avx512f",
+            "fma"
+          ],
+          "model": "AMD EPYC 9V74 80-Core Processor"
+        },
+        "archive_sha256": "ce57584c7ab1a5adcae4677563d50be44f0877dd8a21f29f86feaea8b1a861f4",
+        "items": 200,
+        "pairs": 9000,
+        "calls": 18600,
+        "schedules_per_item": 30240,
+        "counts": {
+          "changed_scores": 0,
+          "changed_logits": 0,
+          "changed_minimum": 0,
+          "fixed_loss": 51,
+          "ordered_loss": 51,
+          "fixed_zero": 0,
+          "ordered_zero": 0,
+          "new_loss": 0,
+          "items_with_score_change": 0,
+          "items_with_logit_change": 0
+        },
+        "selected": null
+      }
+    },
+    "between_jobs": {
+      "qwen": {
+        "prefix_changed": 200,
+        "cache_changed": 200,
+        "adjacent_changed": 191,
+        "items_with_change": 197,
+        "changed_matchings": 180268,
+        "items": 200,
+        "matchings": 189000
+      },
+      "fp": {
+        "prefix_changed": 200,
+        "cache_changed": 200,
+        "adjacent_changed": 0,
+        "items_with_change": 0,
+        "changed_matchings": 0,
+        "items": 200,
+        "matchings": 189000
+      },
+      "smol": {
+        "prefix_changed": 3,
+        "cache_changed": 3,
+        "adjacent_changed": 2,
+        "items_with_change": 3,
+        "changed_matchings": 2535,
+        "items": 200,
+        "matchings": 189000
       }
     }
   }

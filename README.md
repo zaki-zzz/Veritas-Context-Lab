@@ -1,6 +1,6 @@
 # Veritas Context Lab
 
-[Can reversing one pair change the winner?](ORDERED.md) Test both row orders on two synthetic controls with `python -B -m veritas.orientation demo`.
+[Do row swaps explain the losses?](ORDERED.md) On 200 calibration items per export, each of three CPU runs found 0 changed logit digests in 9,000 pairs. The synthetic controls show when row order can matter.
 
 [All 945 schedules agree on each run. The two jobs still pick different answers.](CPU-REPEAT.md) Replay 40 tables from two prompts with `python -B -m veritas.cpu_evidence`.
 
