@@ -1,5 +1,7 @@
 # Veritas Context Lab · 大模型推理不变性与上下文实证实验室
 
+[1,000 道留出题主轮结果](PRIMARY.md) · INT8 有 503 题可严格落败，固定九轮漏掉 104 题。精确边距比独立极值少回退 14 题。
+
 [**打开第 62 题交互复算**](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62) · 九轮覆盖了全部搭档，仍漏掉 135 套让首选落败的配对。[离线使用](stability/README.md)
 
 **完全相同的输入 Token ID、温度设为 0，为什么贪心解码仍会给出不同答案？**

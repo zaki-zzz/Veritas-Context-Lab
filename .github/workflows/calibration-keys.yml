@@ -12,6 +12,11 @@ on:
       - evidence/calibration-correctness.json
       - veritas/calibration*.py
       - veritas/choice_coverage.py
+      - veritas/primary_replay.py
+      - veritas/evaluation_stats.py
+      - veritas/evaluation_audit.py
+      - evidence/primary-*.jsonl
+      - evidence/primary-summary.json
       - veritas/smol_calibration.py
       - veritas/family_comparison.py
       - evidence/smol-inputs.json
@@ -32,6 +37,11 @@ on:
       - evidence/calibration-correctness.json
       - veritas/calibration*.py
       - veritas/choice_coverage.py
+      - veritas/primary_replay.py
+      - veritas/evaluation_stats.py
+      - veritas/evaluation_audit.py
+      - evidence/primary-*.jsonl
+      - evidence/primary-summary.json
       - veritas/smol_calibration.py
       - veritas/family_comparison.py
       - evidence/smol-inputs.json
@@ -61,7 +71,7 @@ jobs:
       - name: Install the Parquet reader
         run: |
           python -I -m pip install --no-cache-dir --only-binary=:all: --no-deps duckdb==2.0.1 fsspec==2026.9.0
-      - name: Verify 200 calibration items against the pinned MMLU-Pro source
+      - name: Verify calibration and primary answers against the pinned MMLU-Pro source
         shell: bash
         env:
           SOURCE_URL: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
@@ -83,3 +93,5 @@ jobs:
             grep -Fx 'Source-backed calibration counts verified.'
           python -B -m veritas.family_comparison --source "$file" |
             grep -Fx 'Source-backed Smol calibration counts verified.'
+          python -B -m veritas.primary_replay --source "$file" |
+            grep -Fx 'Source-backed primary pair verified.'
