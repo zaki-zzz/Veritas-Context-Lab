@@ -6,6 +6,7 @@ from itertools import combinations, permutations, product
 from collections import Counter
 from veritas.matching_guard import certify
 from veritas.scale_envelope import counterexample
+from veritas.cohort import MANIFEST, verify
 
 
 def matchings(vertices):
@@ -125,7 +126,8 @@ def replay():
                    for variant in anchored_rotations())
     # Both methods see the same 45 pairs. A miss means no sampled loss
     # for the adjacent-pair leader even though a strict losing schedule exists.
-    return dict(baseline=sum(len(m["sample_misses"]) for m in models.values()),
+    return dict(input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
+                baseline=sum(len(m["sample_misses"]) for m in models.values()),
                 observed=sum(guard_misses), envelope=counterexample(),
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},
                 per_model=models, measured_pairs_per_item=45,

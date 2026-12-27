@@ -1,6 +1,6 @@
 {
   "scope": "Frozen 80 synthetic questions x 3 exports, per-item strict losses for the adjacent-pair leader, K=10.",
-  "overlap": "Measurements of quantization and batch context already exist. This repository already enumerates 945 schedules for K=10.",
+  "overlap": "Measurements of quantization and batch context already exist. This repository already enumerates 945 schedules for K=10. Low-margin canonical recomputation was tested in Kasa et al. Appendix B.22.",
   "difference": "Compare a single-target quadratic guard with complete edge coverage by round robin. Validate its exact margin and witness against all matchings.",
   "baseline": "Nine rotations of the wheel initially ordered 0 through 9",
   "method": "Exact single-target matching guard",
@@ -10,12 +10,16 @@
     "https://arxiv.org/abs/2611.32848",
     "https://arxiv.org/abs/2610.09111",
     "https://arxiv.org/abs/2611.10611",
-    "https://github.com/zaki-zzz/Veritas-Context-Lab/blob/9bb673e/veritas/pairing.py"
+    "https://github.com/zaki-zzz/Veritas-Context-Lab/blob/9bb673e/veritas/pairing.py",
+    "https://arxiv.org/html/2610.09111v1",
+    "https://arxiv.org/abs/2406.01574",
+    "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/tree/b189ec765aa7ed75c8acfea42df31fdae71f97be"
   ],
   "inputs": {
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
     "results/replay/pairs/smol.jsonl": "d4f78fe7381fc44307a8282e211841c2fa23b7396feea5a254b147eb05a1d580",
-    "results/replay/pairs/fp.jsonl": "951af29376791bed26caf8aea0813bc8bc6889e39388b2e6dcb0aba3beefdf7b"
+    "results/replay/pairs/fp.jsonl": "951af29376791bed26caf8aea0813bc8bc6889e39388b2e6dcb0aba3beefdf7b",
+    "evidence/mmlu-pro.tsv": "037310a130a584ebdd65981d8f4854cc4eb449f28ff33f7c949a979dddc99c9d"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -76,6 +80,28 @@
         "zero": 0
       }
     },
-    "schedules_verified": 226800
+    "schedules_verified": 226800,
+    "input_commitment_only": {
+      "counts": {
+        "calibration": 200,
+        "evaluation": 1000
+      },
+      "evaluation_categories": {
+        "biology": 52,
+        "business": 77,
+        "chemistry": 100,
+        "computer science": 30,
+        "economics": 70,
+        "engineering": 95,
+        "health": 49,
+        "history": 16,
+        "law": 75,
+        "math": 110,
+        "other": 73,
+        "philosophy": 29,
+        "physics": 145,
+        "psychology": 79
+      }
+    }
   }
 }
