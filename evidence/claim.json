@@ -27,7 +27,8 @@
     "https://github.com/u7k4rs6/LockStep",
     "https://arxiv.org/html/2610.06251v1",
     "https://arxiv.org/html/2608.06564v5",
-    "https://arxiv.org/html/2611.32848v1"
+    "https://arxiv.org/html/2611.32848v1",
+    "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951"
   ],
   "inputs": {
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
@@ -48,7 +49,12 @@
     "stability/workbench.js": "1b93a6b9da84c4fc178df8e19e92c112939f3e5e54d0a60931552cd99c137d07",
     "veritas/choice_coverage.py": "415b274d470015e33a11d673fa5157d60ce0f26f57e602f2071d6d1124d72575",
     "veritas/calibration_labels.py": "ef0f9efe19bb7f2b8a53f56a2faeddd8ab7272ffb6a8cc9f3e36a90de8019cf2",
-    "evidence/calibration-correctness.json": "61c76c76053fa62af71190eca099c011e4093c77f41e307a807a0961981ec74d"
+    "evidence/calibration-correctness.json": "61c76c76053fa62af71190eca099c011e4093c77f41e307a807a0961981ec74d",
+    "veritas/smol_calibration.py": "6701cd60cd483e1c0b54d1f03ff70e78a15bb4905a6bdc6fdce9aa67b562cd3f",
+    "evidence/smol-inputs.json": "d835df500d26c28766fdf827a5431c60e72fae70360d473013c5741cca3abf9e",
+    "evidence/calibration-smol.jsonl": "157e43722a1ada186c23f6209d83fb91dd5eee845c440ffe969e0dc1865581e8",
+    "evidence/smol-summary.json": "aa282015b4917a49f53acc22687cdc6f0e704c04821162a278db8009dbfb5616",
+    "veritas/family_comparison.py": "84f3a38c5209c5a0f3450e2d190f587495ef6e603d782d91bb69693250d0a607"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -356,6 +362,70 @@
           0,
           18276
         ]
+      }
+    },
+    "smol_inputs": {
+      "calibration": {
+        "items": 200,
+        "minimum": 48,
+        "median": 172.5,
+        "maximum": 693,
+        "sha256": "5aeb52f54db6e75c558e29ed5b72a10dc82eeb0e6bc04f4e26b343484236811b"
+      },
+      "evaluation": {
+        "items": 1000,
+        "minimum": 50,
+        "median": 166.0,
+        "maximum": 1669,
+        "sha256": "db2f3d3b5a0244fc40a5986b17d6834220f89105450c10a4ba00a24195b0ba0b"
+      }
+    },
+    "family_comparison": {
+      "smol": {
+        "calls": 9400,
+        "choices": {
+          "distinct_winners": {
+            "1": 148,
+            "2": 47,
+            "3": 4,
+            "5": 1
+          },
+          "items_missing_a_winner": 13,
+          "possible_item_keys": 111,
+          "top_tie_events": 0,
+          "wheel_missed_item_keys": 24,
+          "wheel_missed_winner_changes": 10,
+          "winner_change_events": 13653,
+          "winner_change_items": 52
+        },
+        "initial_ties": 0,
+        "items": 200,
+        "missed_by_wheel": 10,
+        "missed_by_wheel_95_ppm": [
+          24234,
+          90028
+        ],
+        "sha256": "157e43722a1ada186c23f6209d83fb91dd5eee845c440ffe969e0dc1865581e8",
+        "strict_loss_95_ppm": [
+          200684,
+          326578
+        ],
+        "strict_losses": 52,
+        "worst_ties": 0
+      },
+      "paired": {
+        "missed_by_wheel": {
+          "both": 1,
+          "neither": 164,
+          "qwen_only": 26,
+          "smol_only": 9
+        },
+        "strict_losses": {
+          "both": 28,
+          "neither": 72,
+          "qwen_only": 76,
+          "smol_only": 24
+        }
       }
     }
   }

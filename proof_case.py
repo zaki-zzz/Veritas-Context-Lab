@@ -12,6 +12,8 @@ from veritas.heldout import lock, LOCK, normalized
 from veritas.calibration_report import audit_rotations
 from veritas.scale_envelope import counterexample
 from veritas.cohort import MANIFEST, verify
+from veritas.smol_calibration import COMMITMENT, input_summary
+from veritas.family_comparison import replay as compare_families
 
 
 def matchings(vertices):
@@ -268,6 +270,10 @@ def replay():
     # Both methods see the same 45 pairs. A miss means no sampled loss
     # for the adjacent-pair leader even though a strict losing schedule exists.
     int8, frozen = controls()
+    families = compare_families()
+    for metric, counts in families["paired"].items():
+        if counts["both"] + counts["qwen_only"] != int8[metric]:
+            raise ValueError("paired Qwen totals disagree with enumeration")
     return dict(input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
                 calibration_int8=int8, evaluation_lock=frozen,
                 baseline=sum(len(m["sample_misses"]) for m in models.values()),
@@ -276,7 +282,8 @@ def replay():
                 per_model=models, measured_pairs_per_item=45,
                 schedules_verified=len(schedules)*240, batches=batches(),
                 layer_control=layer_control(), browser_projection=browser_check(),
-                choice_coverage=choice_coverage(),
+                smol_inputs=input_summary(json.loads(COMMITMENT.read_bytes())),
+                family_comparison=families, choice_coverage=choice_coverage(),
                 frequency={t:calibration_frequency(Path(f"evidence/calibration-{t}.jsonl"))
                            for t in ("int8", "fp32")})
 
