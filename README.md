@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[Can reversing one pair change the winner?](ORDERED.md) Test both row orders on two synthetic controls with `python -B -m veritas.orientation demo`.
+
 [All 945 schedules agree on each run. The two jobs still pick different answers.](CPU-REPEAT.md) Replay 40 tables from two prompts with `python -B -m veritas.cpu_evidence`.
 
 [B keeps A as its partner and still loses](ROW-EXCHANGES.md) · On item 100 only two other pairs change. Run `python -m veritas.row_exchanges --item 100` to inspect both scores.

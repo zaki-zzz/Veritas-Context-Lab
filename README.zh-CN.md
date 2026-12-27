@@ -1,5 +1,7 @@
 # Veritas Context Lab · 大模型推理不变性与上下文实证实验室
 
+[一对候选换个行序，首选会变吗？](ORDERED.md) 用 `python -B -m veritas.orientation demo` 复算两个合成对照。
+
 [同一张表上的 945 种配对全部同意，换个任务却选了另一个答案。](CPU-REPEAT.md) 用 `python -B -m veritas.cpu_evidence` 复算两道题的 40 张表。
 
 [B 一直和 A 同批，为什么还是输了？](ROW-EXCHANGES.md) 第 100 题只交换另外两对搭档。运行 `python -m veritas.row_exchanges --item 100` 查看两套配对和分数。

@@ -33,7 +33,8 @@
     "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951",
     "https://collaborate.princeton.edu/en/publications/algorithms-for-two-bottleneck-optimization-problems/",
     "https://onnxruntime.ai/docs/performance/quantization.html",
-    "https://github.com/microsoft/onnxruntime/issues/34809"
+    "https://github.com/microsoft/onnxruntime/issues/34809",
+    "https://arxiv.org/abs/1304.4626"
   ],
   "inputs": {
     "veritas/row_exchanges.py": "fe512a2df0634e6680d113ef10c9f39a0210d51f0710f21a2301934d6c977364",
@@ -85,7 +86,10 @@
     "veritas/cpu_evidence.py": "a3b9e2d842306e4f2f55f95cd87bb72e5935b62682e521d08d2faf5178faacf2",
     "evidence/cpu-repeat-1.json": "3cd861670067a6d88f1c31cec28e330bcee431cd75ac3c03a08c078f3098a346",
     "evidence/cpu-repeat-2.json": "1c44dd27af76e3b27933882e6afe5c786b924d579ce238564ccfe86f3e5df650",
-    "evidence/cpu-run.json": "239c1c9ebd2e1684f3cbb8b35576affc503cb843dc00b4d080d852c1672ac10d"
+    "evidence/cpu-run.json": "239c1c9ebd2e1684f3cbb8b35576affc503cb843dc00b4d080d852c1672ac10d",
+    "veritas/matching_guard.py": "61b75386b76382fcbf6e15f83fb3b0e7f3fd3969cc50fa8060f92c9f65cf3dd7",
+    "veritas/slot_run.py": "92f38646f3f527cab4bca58e64d1b7d2e7422d552c9dc730b1a8954a888bde9d",
+    "veritas/orientation.py": "b34cad3973f953b658d3a2a07b33a84a381d37cf474c69cba06e623c72171b7d"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -1345,6 +1349,78 @@
         "changed_winners": 14175,
         "changed_reference": 200,
         "changed_conditionals": 1800
+      }
+    },
+    "ordered_controls": {
+      "synthetic": true,
+      "schedules_per_table": 30240,
+      "reversal": {
+        "target": 0,
+        "fixed": "3",
+        "ordered": "-7/2",
+        "changed_minimum": true,
+        "fixed_loss": false,
+        "ordered_loss": true,
+        "fixed_zero": false,
+        "ordered_zero": false,
+        "new_loss": true,
+        "witness": [
+          [
+            9,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "rival": 9
+      },
+      "coupled": {
+        "target": 0,
+        "fixed": "1",
+        "ordered": "1/4",
+        "changed_minimum": true,
+        "fixed_loss": false,
+        "ordered_loss": false,
+        "fixed_zero": false,
+        "ordered_zero": false,
+        "new_loss": false,
+        "witness": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "rival": 1
       }
     }
   }

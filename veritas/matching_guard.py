@@ -1,4 +1,4 @@
-"""Exact target margin in a complete even graph with one orientation per edge."""
+"""Exact target margin with one or both measured orientations per edge."""
 import argparse
 from fractions import Fraction
 import json
@@ -14,18 +14,33 @@ def certify(reference, rows, candidate=None):
     reference + conditional. The default target leads (0,1),(2,3),... .
     Every pair must be present once. No symmetry across row slots is assumed.
     """
+    return _certify(reference, rows, candidate, ordered=False)
+
+
+def certify_ordered(reference, rows, candidate=None):
+    """Each ordered edge (i, j) must be present once, scored in that order.
+
+    The default target still comes from (0,1), (2,3), ... . The witness
+    preserves the two row slots, including for the edge containing the target.
+    """
+    return _certify(reference, rows, candidate, ordered=True)
+
+
+def _certify(reference, rows, candidate, *, ordered):
     if not isinstance(reference, (tuple, list)) or not reference or len(reference) % 2:
         raise ValueError("a positive even number of candidates is required")
     k = len(reference)
     base = [Fraction(*x) for x in _vector(reference, k)]
-    if not isinstance(rows, (tuple, list)) or len(rows) != k*(k-1)//2:
-        raise ValueError("expected exactly K choose 2 rows")
+    size = k*(k-1) if ordered else k*(k-1)//2
+    if not isinstance(rows, (tuple, list)) or len(rows) != size:
+        raise ValueError("expected all ordered rows" if ordered else "expected exactly K choose 2 rows")
     table = {}
     for row in rows:
         if not isinstance(row, (list, tuple)) or len(row) != 4:
             raise ValueError("expected [i,j,score_i,score_j]")
         i, j, x, y = row
-        if type(i) is not int or type(j) is not int or not 0 <= i < j < k or (i,j) in table:
+        if (type(i) is not int or type(j) is not int or not (0 <= i < k and 0 <= j < k)
+                or i == j or (not ordered and i > j) or (i,j) in table):
             raise ValueError("invalid or duplicate edge")
         a, b = _vector((x, y), 2)
         table[i, j] = base[i] + Fraction(*a), base[j] + Fraction(*b)
@@ -44,11 +59,14 @@ def certify(reference, rows, candidate=None):
     # Only the two endpoints of the best edge can block it.
     backups = {v: best_disjoint(v) for v in best[2]} if best else {}
     worst = None
-    for partner in range(k):
-        if partner == candidate:
+    for own, pair in table.items():
+        if candidate not in own:
             continue
-        own = (min(candidate, partner), max(candidate, partner))
-        mine, theirs = table[own] if candidate < partner else table[own][::-1]
+        # Never combine the target's low score in one direction with its
+        # partner's high score in the opposite direction.
+        slot = own.index(candidate)
+        partner = own[1-slot]
+        mine, theirs = pair[slot], pair[1-slot]
         rival = (theirs, partner, own)
         outside = backups.get(partner, best)
         if outside is not None:

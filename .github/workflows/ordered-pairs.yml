@@ -1,0 +1,101 @@
+name: Ordered pair calibration
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/ordered-pairs]
+    paths:
+      - veritas/slot_run.py
+      - .github/workflows/ordered-pairs.yml
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, fp, smol]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      MODEL: ${{ matrix.model }}
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install CPU inference and Parquet wheels
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: \
+            numpy==2.5.5 onnxruntime==1.32.0 tokenizers==1.0.1 duckdb==2.0.1 fsspec==2026.9.0
+      - name: Measure both pair orders and verify the score archive
+        shell: bash
+        env:
+          QWEN_URL: https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e
+          SMOL_URL: https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/a10cc1512eabd3dde888204e902eca88bddb4951
+          SOURCE_URL: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/ordered.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          model="$work/model"
+          source="$work/test.parquet"
+          out="$RUNNER_TEMP/ordered-$MODEL"
+          mkdir -- "$model" "$out"
+
+          # Never log redirect URLs, which may carry temporary signatures.
+          fetch_checked() {
+            local url=$1 dest=$2 bytes=$3 digest=$4
+            if ! curl -q --silent --fail --location --proto '=https' --proto-redir '=https' \
+              --connect-timeout 15 --max-time 420 --retry 2 --retry-max-time 480 \
+              --max-filesize "$bytes" --output "$dest" "$url"; then
+              echo "Download failed for ${dest##*/}" >&2
+              exit 1
+            fi
+            if [[ $(stat --format=%s -- "$dest") != "$bytes" ]]; then
+              echo "Size mismatch for ${dest##*/}" >&2
+              exit 1
+            fi
+            if ! printf '%s  %s\n' "$digest" "$dest" | sha256sum --check --status; then
+              echo "SHA-256 mismatch for ${dest##*/}" >&2
+              exit 1
+            fi
+          }
+
+          fetch_checked "$SOURCE_URL" "$source" 4144185 \
+            0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8
+          if [[ "$MODEL" == smol ]]; then
+            fetch_checked "$SMOL_URL/tokenizer.json" "$model/tokenizer.json" 2104556 \
+              9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c
+            fetch_checked "$SMOL_URL/onnx/model_quantized.onnx" "$model/model_quantized.onnx" 364564671 \
+              57987a3a24dc34ad2cb5e7e566840ccaece095e35a24ae4fc5b3086c7ddd6918
+          else
+            fetch_checked "$QWEN_URL/tokenizer.json" "$model/tokenizer.json" 7031673 \
+              a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf
+            if [[ "$MODEL" == fp ]]; then
+              fetch_checked "$QWEN_URL/onnx/model.onnx" "$model/model.onnx" 1993796793 \
+                373b18ccddcf62f765516663f957866ce8a63e885abd1d2878cc464c5f7e25d7
+            else
+              fetch_checked "$QWEN_URL/onnx/model_quantized.onnx" "$model/model_quantized.onnx" 512096557 \
+                41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100
+            fi
+          fi
+
+          python -B -m veritas.orientation collect --model "$MODEL" \
+            --root "$model" --source "$source" --output "$out/ordered.jsonl"
+          [[ -f "$out/ordered.jsonl" && -s "$out/ordered.jsonl" && ! -L "$out/ordered.jsonl" ]]
+          python -B -m veritas.orientation verify "$out/ordered.jsonl" --model "$MODEL"
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: ordered-${{ matrix.model }}
+          if-no-files-found: error
+          path: ${{ runner.temp }}/ordered-${{ matrix.model }}/ordered.jsonl

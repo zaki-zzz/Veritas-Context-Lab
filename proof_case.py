@@ -18,6 +18,7 @@ from veritas.llama_calibration import endpoint_check
 from veritas.llama_replay import replay as replay_llama
 from veritas.cpu_repeat import history as cpu_history
 from veritas.cpu_evidence import replay as cpu_evidence
+from veritas.orientation import controls as ordered_controls
 from veritas.llama_integration import frozen_inputs as llama_boundaries, verify as check_llama
 from veritas.solo_reachability import replay as solo_reachability
 from veritas.primary_replay import replay as primary_replay
@@ -297,7 +298,7 @@ def replay():
                 llama_projection=check_llama(json.loads(Path("evidence/llama-check.json").read_bytes())),
                 llama_endpoints=endpoint_check(), llama_boundaries=llama_boundaries(),
                 llama_calibration=replay_llama(), cpu_history=cpu_history(),
-                cpu_evidence=cpu_evidence(),
+                cpu_evidence=cpu_evidence(), ordered_controls=ordered_controls(),
                 smol_inputs=input_summary(json.loads(COMMITMENT.read_bytes())),
                 family_comparison=families, choice_coverage=choice_coverage(),
                 frequency={t:calibration_frequency(Path(f"evidence/calibration-{t}.jsonl"))
