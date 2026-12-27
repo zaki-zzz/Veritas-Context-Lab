@@ -16,7 +16,8 @@
     "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/tree/b189ec765aa7ed75c8acfea42df31fdae71f97be",
     "https://arxiv.org/abs/2605.30218",
     "https://arxiv.org/abs/2601.17768",
-    "https://arxiv.org/abs/2608.14376"
+    "https://arxiv.org/abs/2608.14376",
+    "https://sites.cs.ucsb.edu/~daniello/papers/efficientRepSetJ.pdf"
   ],
   "inputs": {
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
@@ -27,7 +28,8 @@
     "evidence/calibration-fp32.jsonl": "d453b43a0fb24479862b34af9dedf6af73b34c1cc21df5d1e554d33161627922",
     "evidence/evaluation-v1.json": "363610305b5705d723f02e27ae6b4bbd69aeb97ff2c94736f84dbe0f7dcd2583",
     "EVALUATION.md": "fbf553880014a15c4f691aa8d831dbd28a2a547a4c4efb6e8aa51d58d426ec0e",
-    "veritas/heldout.py": "064c6c7f9791b610a3398a432bfdc16fccd8812633ff01dfeb5c59d4a4e7898f"
+    "veritas/heldout.py": "064c6c7f9791b610a3398a432bfdc16fccd8812633ff01dfeb5c59d4a4e7898f",
+    "veritas/batch_guard.py": "c462a0ad26c880b1a9f99bbaa2fe59d412347ec32aacf79637bcedfdc7e4c6da"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -186,6 +188,35 @@
         "worst_ties": 0
       },
       "lock": "363610305b5705d723f02e27ae6b4bbd69aeb97ff2c94736f84dbe0f7dcd2583"
+    },
+    "batches": {
+      "2": {
+        "external_rows": 36,
+        "k": 10,
+        "max_retained": 3,
+        "measured_groups": 45,
+        "partitions": 945,
+        "queries_verified": 90,
+        "targets_verified": 10
+      },
+      "3": {
+        "external_rows": 56,
+        "k": 9,
+        "max_retained": 10,
+        "measured_groups": 84,
+        "partitions": 280,
+        "queries_verified": 252,
+        "targets_verified": 9
+      },
+      "4": {
+        "external_rows": 330,
+        "k": 12,
+        "max_retained": 35,
+        "measured_groups": 495,
+        "partitions": 5775,
+        "queries_verified": 1980,
+        "targets_verified": 12
+      }
     }
   }
 }
