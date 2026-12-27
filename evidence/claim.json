@@ -31,7 +31,9 @@
     "https://arxiv.org/html/2608.06564v5",
     "https://arxiv.org/html/2611.32848v1",
     "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951",
-    "https://collaborate.princeton.edu/en/publications/algorithms-for-two-bottleneck-optimization-problems/"
+    "https://collaborate.princeton.edu/en/publications/algorithms-for-two-bottleneck-optimization-problems/",
+    "https://onnxruntime.ai/docs/performance/quantization.html",
+    "https://github.com/microsoft/onnxruntime/issues/34809"
   ],
   "inputs": {
     "veritas/row_exchanges.py": "fe512a2df0634e6680d113ef10c9f39a0210d51f0710f21a2301934d6c977364",
@@ -63,8 +65,8 @@
     "veritas/family_comparison.py": "84f3a38c5209c5a0f3450e2d190f587495ef6e603d782d91bb69693250d0a607",
     "evidence/llama-inputs.json": "7e47b4a0e00f0ce8d35adc9f4583243267f57289847142ba5eb07409466c2dfe",
     "evidence/llama-layout.json": "54064fdb5e15a482c4638c71b26a9e4fa647a75fd38506e77764a888a781715f",
-    "veritas/llama_integration.py": "ed512e5572513e8161b40641d05d4abf9c1411bc9e6a932778c30fdb502bfd37",
-    "veritas/words_run.py": "1d950addbf85fe79bf5b58ea3ff691f1ad104ee753caae77b0474b8c442b5a6d",
+    "veritas/llama_integration.py": "a0bec13c7e66bfa82d0290e12ad8cf9156e5ff81fcd0d9d508b42a6113dcc5ec",
+    "veritas/words_run.py": "7bbc3fede9ef92d2af5a8c039d3a77532817b597116accf43b7cfa472be0c6c1",
     "evidence/llama-check.json": "f206c6603631f25a8456d203682411bcacb6db52f821419686d2cc339b980abb",
     "evidence/primary-qwen.jsonl": "423a727dab6e2b319820bb608023804a81dae5a4e3528d5cfaf3e5a62a6e4841",
     "evidence/primary-fp.jsonl": "bbab934d3ef65df5f793e0671321fe66850a4936b4c97eb7f20edeabbe9bf52a",
@@ -77,7 +79,13 @@
     "veritas/llama_calibration.py": "a4036f93af8ad1c10c31229415dc70db711fb3a598f8558e61e67dc7bfb2adbb",
     "veritas/llama_replay.py": "255167013f9c5b8850d24844aca6f01a1a0b53eed0a9c30719cd3ea4d56f2bc9",
     "evidence/calibration-llama.jsonl": "166afedd019b9889b150438a5115a3626dac5b157ed33db297fc438e11e9d5a4",
-    "evidence/llama-summary.json": "c66c48156810184c5997db9b1e855a59be4dd8d0fd7df9ed1104c53b6ea39328"
+    "evidence/llama-summary.json": "c66c48156810184c5997db9b1e855a59be4dd8d0fd7df9ed1104c53b6ea39328",
+    "veritas/int8_control.py": "214bfd167d8b7d49edada6fade0ce8bf3171b4e4fbe926ceeaec4e6095f9f55e",
+    "veritas/cpu_repeat.py": "1202e84439ed252b78bec45179aa81d345dbe28f3f1af673946c5f7a66184b22",
+    "veritas/cpu_evidence.py": "a3b9e2d842306e4f2f55f95cd87bb72e5935b62682e521d08d2faf5178faacf2",
+    "evidence/cpu-repeat-1.json": "3cd861670067a6d88f1c31cec28e330bcee431cd75ac3c03a08c078f3098a346",
+    "evidence/cpu-repeat-2.json": "1c44dd27af76e3b27933882e6afe5c786b924d579ce238564ccfe86f3e5df650",
+    "evidence/cpu-run.json": "239c1c9ebd2e1684f3cbb8b35576affc503cb843dc00b4d080d852c1672ac10d"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -1055,6 +1063,289 @@
           "changed_conditionals": 90
         }
       ]
+    },
+    "cpu_history": [
+      {
+        "smoke": {
+          "winner": 6,
+          "worst": "1260739892662992995/2305843009213693952",
+          "top_ties": 0,
+          "index": 167,
+          "sha256": "0bf53223492f197f6a6b704b9d56b5873c3ca722e8d718e53d984029afc37edd"
+        },
+        "calibration": {
+          "winner": 1,
+          "worst": "29317539602033099/576460752303423488",
+          "top_ties": 0,
+          "index": 167,
+          "sha256": "cbc2c069374c1b0c293749a5ad98f127ca623ea6dc4af704ad21df9b768dcc92"
+        },
+        "delta": {
+          "index": 167,
+          "scores_changed": true,
+          "prefix_changed": true,
+          "cache_changed": true,
+          "adjacent_changed": true,
+          "changed_reference": 10,
+          "changed_conditionals": 90,
+          "changed_winners": 945
+        }
+      },
+      {
+        "smoke": {
+          "winner": 3,
+          "worst": "23356322921288781/36028797018963968",
+          "top_ties": 0,
+          "index": 99,
+          "sha256": "ad35120734877bf32d6c31b5c1dbc8018ccf446ebe8f76fe79014f0003b9fc0d"
+        },
+        "calibration": {
+          "winner": 1,
+          "worst": "20440853135810513/72057594037927936",
+          "top_ties": 0,
+          "index": 99,
+          "sha256": "1c6ef2472d909569f4a58b7f68f962fc6abc3038368efa2c0986761785a62472"
+        },
+        "delta": {
+          "index": 99,
+          "scores_changed": true,
+          "prefix_changed": true,
+          "cache_changed": true,
+          "adjacent_changed": true,
+          "changed_reference": 10,
+          "changed_conditionals": 90,
+          "changed_winners": 945
+        }
+      }
+    ],
+    "cpu_evidence": {
+      "lanes": {
+        "1": {
+          "cpu": {
+            "flags": [
+              "avx",
+              "avx2",
+              "fma"
+            ],
+            "model": "AMD EPYC 7763 64-Core Processor"
+          },
+          "comparisons": {
+            "within": {
+              "comparisons": 4,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "process": {
+              "comparisons": 8,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "order": {
+              "comparisons": 8,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "precision": {
+              "comparisons": 10,
+              "scores_changed": 10,
+              "prefix_changed": 10,
+              "cache_changed": 10,
+              "adjacent_changed": 10,
+              "changed_winners": 9450,
+              "changed_reference": 100,
+              "changed_conditionals": 900
+            }
+          },
+          "scores": {
+            "default-S": {
+              "smoke": 5,
+              "winner_G": 5
+            },
+            "default-L": {
+              "smoke": 5,
+              "winner_D": 5
+            },
+            "1-S": {
+              "unmatched": 5,
+              "winner_F": 5
+            },
+            "1-L": {
+              "unmatched": 5,
+              "winner_B": 5
+            }
+          },
+          "top_ties": 0,
+          "control_errors": [
+            {
+              "safe": 0,
+              "extreme": 12
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 12
+            },
+            {
+              "safe": 0,
+              "extreme": 12
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 12
+            }
+          ]
+        },
+        "2": {
+          "cpu": {
+            "flags": [
+              "amx_int8",
+              "avx",
+              "avx2",
+              "avx512_vnni",
+              "avx512bw",
+              "avx512f",
+              "avx_vnni",
+              "fma"
+            ],
+            "model": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "comparisons": {
+            "within": {
+              "comparisons": 4,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "process": {
+              "comparisons": 8,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "order": {
+              "comparisons": 8,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "precision": {
+              "comparisons": 10,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            }
+          },
+          "scores": {
+            "default-S": {
+              "calibration": 5,
+              "winner_B": 5
+            },
+            "default-L": {
+              "calibration": 5,
+              "winner_B": 5
+            },
+            "1-S": {
+              "calibration": 5,
+              "winner_B": 5
+            },
+            "1-L": {
+              "calibration": 5,
+              "winner_B": 5
+            }
+          },
+          "top_ties": 0,
+          "control_errors": [
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            }
+          ]
+        }
+      },
+      "between": {
+        "comparisons": 20,
+        "scores_changed": 20,
+        "prefix_changed": 20,
+        "cache_changed": 20,
+        "adjacent_changed": 15,
+        "changed_winners": 14175,
+        "changed_reference": 200,
+        "changed_conditionals": 1800
+      }
     }
   }
 }

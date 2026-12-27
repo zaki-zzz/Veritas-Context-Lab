@@ -323,6 +323,57 @@ used to claim reduced inference cost.
 分开报告漏掉可达首选与任何配对均无法恢复单条首选的情形。只读已发布分数，
 不用标准答案，不合并复测，不增加确认性检验，不据此推断服务时延。
 
+## Crossed CPU repeat · 交叉复测
+
+2026-12-27. [Ronan](https://arxiv.org/abs/2612.01085) studies GPU evaluation
+noise. [ONNX Runtime](https://onnxruntime.ai/docs/performance/quantization.html)
+documents possible U8S8 saturation. [Issue 34809](https://github.com/microsoft/onnxruntime/issues/34809)
+compares integer products and kernel performance. Here we compare the actual
+two shared Llama inputs across processes, short request histories and a
+session option, with a separate known-answer product in each process.
+
+Keep the frozen 3B export, 5/1 CPU threads and the two calibration length
+extremes. S is item 167 and L is 99. Each of two hosted Linux jobs runs
+eight fresh sequential processes. The schedule (precision, order) is
+default SLSL, 1 SLSL, 1 LS, default LS, default LS, 1 LS, 1 SL, default SL.
+Use an unmodified session for default or set session.x64quantprecision=1.
+One process reuses one model session. Each letter costs 47 calls, or 940
+model calls per job. Identify logical CPU model and selected feature flags
+only. Never archive host identifiers, tokens, prompts, answers or weights.
+
+Compare the same item across paired settings, same-process repeats, fresh
+processes with matching first two calls, reversed order and matched jobs.
+Report score differences, top ties and changed winners among 945 schedules.
+Test a small U8S8 product against exact integers at safe and high input
+amplitudes. A score change, a null result or a failed arithmetic control
+must remain visible. No dropping or pooling jobs. No conversion of these
+two length-selected prompts to population estimates. A reversal across
+processes can reflect unmeasured state. CPU features alone do not identify
+the operator responsible. Preserve the old records and primary experiment.
+
+两份 Linux 任务各跑八个新进程，在相同两个长短样例上交叉测试默认模式和
+精度选项。同进程复测、同序新进程、换序、设置切换和跨任务分别比较。
+另用有精确整数答案的小矩阵记录计算差异。只保留处理器型号和指定指令特征，
+不保存设备标识、原题、答案或权重。两题只做定点诊断，不外推发生率。
+
+### Replay both CPU receipts · 双路回执复核
+
+Archive both complete jobs from the same frozen commit. Bind each raw
+receipt to its lane and SHA-256. Report the number of differing score
+tables, prefix and cache digests, adjacent winners and schedule winners
+for every predeclared contrast. Count complete score-table matches to each
+historical job separately for each item and setting. Mark unmatched tables
+explicitly. Keep the control error counts and top ties. The 945 schedules
+share scores and cannot be treated as independent replicates.
+
+As a post-run diagnostic, compare every high-amplitude control vector
+against both exact sums and simulated adjacent-product signed 16-bit
+saturation. Do not infer the model's execution path from a separate graph.
+
+两路完整入档，逐项比对原记录。按题和精度设置归类，未匹配也计入分母。
+分别记录前缀、缓存、分数、首选与整数对照的变化。调度共用分数，不能视作独立试验。
+事后将全部高幅度对照输出与精确和及相邻两项的有符号 16 位饱和模拟逐一比对。
+
 ## Archived 3B results and two-run contrast · 3B 校准归档与双次对照
 
 Review 2026-12-27. [Existing run-to-run noise analysis](https://arxiv.org/abs/2612.01085)

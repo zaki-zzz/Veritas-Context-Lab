@@ -1,5 +1,7 @@
 # Same 945 pairings, different winners across runs · 同样 945 套配对，跨运行首选变了
 
+[Follow-up with CPU metadata](CPU-REPEAT.md) · 两份新任务分别重现了两个旧任务的分数，原任务的 CPU 型号未知。
+
 [Full run](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52095324014) · [200 score tables](evidence/calibration-llama.jsonl) · [Counts](evidence/llama-summary.json) · [Earlier run](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52092658152) · [Earlier scores](evidence/llama-check.json)
 
 ```sh

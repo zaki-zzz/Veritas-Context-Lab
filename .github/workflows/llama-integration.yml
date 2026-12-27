@@ -7,22 +7,88 @@ on:
         description: Collect and verify all 200 calibration items
         type: boolean
         default: false
+      repeat:
+        description: Run the two independent CPU repeat lanes (leave full off)
+        type: boolean
+        default: false
   push:
-    branches: [integration/calibration-3b]
+    branches: [integration/calibration-3b, study/cpu-repeat-3b]
     paths:
       - veritas/llama_calibration.py
+      - veritas/cpu_repeat.py
 
 permissions:
   contents: read
 
 jobs:
-  integration:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/integration/calibration-3b' && !github.event.deleted)
+  select:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ (github.event_name == 'push' || inputs.full) && 215 || 20 }}
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v6
+        if: github.event_name == 'push'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Match each collection branch to its own changed file
+        id: route
+        shell: bash
+        env:
+          FULL: ${{ inputs.full }}
+          REPEAT: ${{ inputs.repeat }}
+          BEFORE: ${{ github.event.before }}
+          FIRST: ${{ github.event.commits[0].id }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            mode=smoke
+            if [[ "$FULL" == true && "$REPEAT" == true ]]; then
+              echo "::error::Select only one of full or repeat."
+              exit 1
+            elif [[ "$REPEAT" == true ]]; then
+              mode=repeat
+            elif [[ "$FULL" == true ]]; then
+              mode=calibration
+            fi
+          else
+            # The push filters above allow either path on either branch.
+            case "$GITHUB_REF" in
+              refs/heads/integration/calibration-3b)
+                mode=calibration
+                file=veritas/llama_calibration.py ;;
+              refs/heads/study/cpu-repeat-3b)
+                mode=repeat
+                file=veritas/cpu_repeat.py ;;
+              *) exit 0 ;;
+            esac
+            [[ -f "$file" ]] || exit 0
+            base="$BEFORE"
+            # A newly published branch has a zero before-SHA. Include the
+            # first pushed commit even when several commits landed together.
+            if [[ "$base" == 0000000000000000000000000000000000000000 ]]; then
+              base="${FIRST:-HEAD}^"
+            fi
+            changed=$(git diff --no-renames --name-only "$base" HEAD -- "$file")
+            [[ "$changed" == "$file" ]] || exit 0
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+  integration:
+    needs: select
+    if: needs.select.outputs.mode != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(needs.select.outputs.mode == 'repeat' && '[1,2]' || '[0]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ needs.select.outputs.mode == 'repeat' && 55 || needs.select.outputs.mode == 'calibration' && 215 || 20 }}
     env:
       TOKENIZERS_PARALLELISM: 'false'
-      MODE: ${{ (github.event_name == 'push' || inputs.full) && 'calibration' || 'smoke' }}
+      MODE: ${{ needs.select.outputs.mode }}
+      LANE: ${{ matrix.lane }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -77,7 +143,12 @@ jobs:
           fetch_checked "$MODEL_URL/onnx/model_int8.onnx_data" "$model/model_int8.onnx_data" 3213275136 \
             577825466bf6f8ed2bc8ff8ba9f7341e6d81cecf6e4256a10afacf3b50197872
 
-          if [[ "$MODE" == calibration ]]; then
+          if [[ "$MODE" == repeat ]]; then
+            python -B -m veritas.cpu_repeat collect \
+              --root "$model" --source "$source" --output "$work/repeat.json" --lane "$LANE"
+            [[ -f "$work/repeat.json" && -s "$work/repeat.json" && ! -L "$work/repeat.json" ]]
+            python -B -m veritas.cpu_repeat verify "$work/repeat.json"
+          elif [[ "$MODE" == calibration ]]; then
             python -B -m veritas.llama_calibration collect \
               --source "$source" --root "$model" --output "$work/records"
             python -B -m veritas.llama_calibration verify "$work/records" \
@@ -90,6 +161,12 @@ jobs:
               --source "$source" --root "$model" --output "$work/check.json"
             [[ -f "$work/check.json" && -s "$work/check.json" && ! -L "$work/check.json" ]]
           fi
+      - uses: actions/upload-artifact@v6
+        if: success() && env.MODE == 'repeat'
+        with:
+          name: llama-repeat-${{ matrix.lane }}
+          if-no-files-found: error
+          path: ${{ runner.temp }}/llama-repeat/repeat.json
       - uses: actions/upload-artifact@v6
         if: success() && env.MODE == 'smoke'
         with:

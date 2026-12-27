@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[All 945 schedules agree on each run. The two jobs still pick different answers.](CPU-REPEAT.md) Replay 40 tables from two prompts with `python -B -m veritas.cpu_evidence`.
+
 [B keeps A as its partner and still loses](ROW-EXCHANGES.md) · On item 100 only two other pairs change. Run `python -m veritas.row_exchanges --item 100` to inspect both scores.
 
 [Replay the 14 fallback disagreements](https://zaki-zzz.github.io/Veritas-Context-Lab/fallback.html?lang=en) · [Download the offline page](https://raw.githubusercontent.com/zaki-zzz/Veritas-Context-Lab/main/fallback.html). On item 473, B cannot take D and C as partners at the same time.

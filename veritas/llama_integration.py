@@ -146,7 +146,7 @@ def verify(data):
     return checks
 
 
-def prepare(root, source):
+def prepare(root, source, *, x64_precision=False):
     import numpy
     import onnxruntime
     from tokenizers import Tokenizer
@@ -161,7 +161,8 @@ def prepare(root, source):
     require(weights.stat().st_size == 3213275136 and sha(weights) == WEIGHTS, "weights")
     tok = Tokenizer.from_file(str(root / "tokenizer.json")).compile()
     rows = inputs(source, tok)
-    return graph, runtime, rows, runner("llama3b", root / "model_int8.onnx")
+    return graph, runtime, rows, runner("llama3b", root / "model_int8.onnx",
+                                        x64_precision=x64_precision)
 
 
 def run(root, source):

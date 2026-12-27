@@ -1,0 +1,19 @@
+{
+  "run": "https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52111404542",
+  "head": "f7f0fbf67fd537ce06acc67fbb16975f5c03efe1",
+  "attempt": 1,
+  "artifacts": [
+    {
+      "lane": 1,
+      "artifact_id": 17977880557,
+      "artifact_digest": "sha256:5b9fb0a5c62a4a5627014988cfc181b7702a5c7947ad688327221b9fb1cc9bc2",
+      "sha256": "3cd861670067a6d88f1c31cec28e330bcee431cd75ac3c03a08c078f3098a346"
+    },
+    {
+      "lane": 2,
+      "artifact_id": 17978055424,
+      "artifact_digest": "sha256:cfc3aa046a479810504fe1f75cdb598065f66ecf20a647502674e7c939605e9f",
+      "sha256": "1c44dd27af76e3b27933882e6afe5c786b924d579ce238564ccfe86f3e5df650"
+    }
+  ]
+}
