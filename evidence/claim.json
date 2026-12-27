@@ -57,7 +57,7 @@
     "veritas/family_comparison.py": "84f3a38c5209c5a0f3450e2d190f587495ef6e603d782d91bb69693250d0a607",
     "evidence/llama-inputs.json": "7e47b4a0e00f0ce8d35adc9f4583243267f57289847142ba5eb07409466c2dfe",
     "evidence/llama-layout.json": "54064fdb5e15a482c4638c71b26a9e4fa647a75fd38506e77764a888a781715f",
-    "veritas/llama_integration.py": "ae47b4ee88bbb7f99f93c26617fb847c563472b18051d898cb143d1fbeaf5e64",
+    "veritas/llama_integration.py": "ed512e5572513e8161b40641d05d4abf9c1411bc9e6a932778c30fdb502bfd37",
     "veritas/words_run.py": "1d950addbf85fe79bf5b58ea3ff691f1ad104ee753caae77b0474b8c442b5a6d",
     "evidence/llama-check.json": "f206c6603631f25a8456d203682411bcacb6db52f821419686d2cc339b980abb",
     "evidence/primary-qwen.jsonl": "423a727dab6e2b319820bb608023804a81dae5a4e3528d5cfaf3e5a62a6e4841",
@@ -65,7 +65,8 @@
     "evidence/primary-summary.json": "d592a1e3e414f04f00ed508ebc971537bea54481e2db68ad763cf4609a7cc18e",
     "veritas/primary_replay.py": "673cdd1b98932331747f6b688aedd5e6b558bd10412ae5c210634fe32484e497",
     "veritas/evaluation_audit.py": "07d46e565446d5cbee2ea8486ab5ff6fde094836bebce0de41937f75595ba854",
-    "veritas/evaluation_stats.py": "506bfffe8e3d454c06a4556b27073c742ee67a41a32dd6821aa440d41b1d3931"
+    "veritas/evaluation_stats.py": "506bfffe8e3d454c06a4556b27073c742ee67a41a32dd6821aa440d41b1d3931",
+    "veritas/llama_calibration.py": "a4036f93af8ad1c10c31229415dc70db711fb3a598f8558e61e67dc7bfb2adbb"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -695,6 +696,28 @@
           "null_se": 0.0037416573867739412,
           "paired_se": 0.0037172325482565413
         }
+      }
+    },
+    "llama_endpoints": {
+      "strict_losses": {
+        "000": 0,
+        "001": 0,
+        "010": 0,
+        "011": 0,
+        "100": 2,
+        "101": 0,
+        "110": 0,
+        "111": 0
+      },
+      "missed_by_wheel": {
+        "000": 2,
+        "001": 0,
+        "010": 0,
+        "011": 0,
+        "100": 0,
+        "101": 0,
+        "110": 0,
+        "111": 0
       }
     }
   }

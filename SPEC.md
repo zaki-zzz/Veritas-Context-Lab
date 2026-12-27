@@ -237,3 +237,34 @@ the exact guard counting undetected strict losses on the same scores.
 主轮与校准、重开进程复测分别归档。主轮的两份原始档案均已完整验收，
 只保留得分、耗时与摘要。离线核对两份归档摘要、两类区间、轮转分布、
 既定检验和汇总关系。提供原始题库时逐项复算正确性转移。保持冻结方案不变。
+
+## Three-family calibration check · 三套配置校准检查
+
+Extend the 3B scorer integration to every frozen calibration ID. Use the
+pinned graph, external data, tokenizer, CPU runtime, five intra-op threads
+and the same 47 calls per item as the smaller exports. One new process
+collects the 200 items in order, including fresh measurements of both
+previously tested extremes. No appending, sampling by score or recycling
+smoke-test rows. Verify the exact input commitment, cache, repeated call,
+timing and complete 45-edge coverage before aggregation. Compare both
+length extremes with the earlier integration scores. Report any drift
+without silently rejecting a valid new run. Do not pool hosts or repetitions.
+
+For every question compare the guard's exact signed margin and witness
+to exhaustive matching, and every option's schedule count to independent
+integer enumeration. Tabulate all eight membership combinations in
+Qwen, Smol, Llama order separately for strict losses and for wheel misses.
+The Qwen × Smol projections must reproduce the two-family tables. Check
+each model's marginals, including the all-negative case. Compare the
+3B choice and correctness counts under the same scoring protocol as
+Smol. Only verification joins the pinned source answers. Never include
+questions, labels, individual correctness or local paths in an archive.
+This is a software integration and exploratory calibration analysis, not
+the 1,000-item evaluation. No threshold or evaluation lock changes.
+
+在第三套配置上从头采集 200 题。每题 47 次调用，单进程完整测量。
+原先两道长短样例只作对照，若跨进程有差异须保留并报告。逐题穷举核对
+最差分差、反例与各选项胜出次数。按 Qwen、Smol、Llama 顺序统计三者的
+八种交集，严格落败与九轮漏检分开统计。前两套配置的投影须与已验证的双模型
+结果一致。单独检查各配置边际计数，允许零次变化。真实答案只在复算时参与，
+仅保留校准结果和汇总。千题留出方案及其阈值保持不变。

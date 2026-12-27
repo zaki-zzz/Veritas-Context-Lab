@@ -146,11 +146,10 @@ def verify(data):
     return checks
 
 
-def run(root, source):
+def prepare(root, source):
     import numpy
     import onnxruntime
     from tokenizers import Tokenizer
-    from .pair_run import measure
     from .study import sha
     from .words_run import runner
 
@@ -162,8 +161,13 @@ def run(root, source):
     require(weights.stat().st_size == 3213275136 and sha(weights) == WEIGHTS, "weights")
     tok = Tokenizer.from_file(str(root / "tokenizer.json")).compile()
     rows = inputs(source, tok)
+    return graph, runtime, rows, runner("llama3b", root / "model_int8.onnx")
+
+
+def run(root, source):
+    from .pair_run import measure
+    graph, runtime, rows, decode = prepare(root, source)
     job = uuid4().hex
-    decode = runner("llama3b", root / "model_int8.onnx")
     records = []
     for stamp in frozen_inputs():
         observed, tokens = rows[stamp["index"] - 1]
