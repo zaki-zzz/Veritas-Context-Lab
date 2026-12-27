@@ -7,6 +7,7 @@
   "unit": "Missed strict losses across 240 item/export records",
   "limits": "Archived scores only. Same 80 items across exports, fixed edge orientation. No inference speed, serving or model accuracy claim.",
   "sources": [
+    "https://arxiv.org/html/2601.17768v2",
     "https://arxiv.org/abs/2611.32848",
     "https://arxiv.org/abs/2610.09111",
     "https://arxiv.org/abs/2611.10611",
@@ -32,6 +33,7 @@
     "https://collaborate.princeton.edu/en/publications/algorithms-for-two-bottleneck-optimization-problems/"
   ],
   "inputs": {
+    "veritas/row_exchanges.py": "fe512a2df0634e6680d113ef10c9f39a0210d51f0710f21a2301934d6c977364",
     "veritas/fallback_witnesses.py": "cdc1babd3ffe5ac6fe63bf4981693b402d5a212f2268eb0fdbfff6b784985f84",
     "fallback.html": "177df239bfb42280f6f0023af572b53d809ed1bf17dc038196cb63ca38ee8dd4",
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
@@ -74,6 +76,79 @@
   },
   "checked": "2026-12-27",
   "expected": {
+    "row_exchanges": {
+      "schedules": 945,
+      "classes": 42,
+      "exchanges": 3150,
+      "within_pairs": 24788,
+      "qwen": {
+        "among_misses": {
+          "adjacent_fixed": 9,
+          "ae_first": 63,
+          "both_kinds": 95,
+          "challenger_fixed": 102,
+          "exchange": 104,
+          "fixed_miss": 104,
+          "leader_fixed": 96,
+          "loss": 104,
+          "top_tie": 0,
+          "within": 104
+        },
+        "counts": {
+          "adjacent_fixed": 198,
+          "ae_first": 412,
+          "both_kinds": 478,
+          "challenger_fixed": 488,
+          "exchange": 501,
+          "fixed_miss": 104,
+          "leader_fixed": 485,
+          "loss": 503,
+          "top_tie": 0,
+          "within": 501
+        },
+        "fixed_exchange_range": [
+          8,
+          148
+        ],
+        "no_row_reversal": [
+          68,
+          331
+        ],
+        "witness_sha256": "eef5ef2f728a25174b9379e173f12ac4eb96fbd1b8d1d575ec989d58eb6f38ec"
+      },
+      "fp": {
+        "among_misses": {
+          "adjacent_fixed": 0,
+          "ae_first": 0,
+          "both_kinds": 0,
+          "challenger_fixed": 0,
+          "exchange": 0,
+          "fixed_miss": 0,
+          "leader_fixed": 0,
+          "loss": 0,
+          "top_tie": 0,
+          "within": 0
+        },
+        "counts": {
+          "adjacent_fixed": 0,
+          "ae_first": 0,
+          "both_kinds": 0,
+          "challenger_fixed": 0,
+          "exchange": 0,
+          "fixed_miss": 0,
+          "leader_fixed": 0,
+          "loss": 0,
+          "top_tie": 0,
+          "within": 0
+        },
+        "fixed_exchange_range": [
+          0,
+          0
+        ],
+        "no_row_reversal": [],
+        "witness_sha256": "fe076c862f97e42bfe9d6832804cb3ea9dbed69410205ef73dc2e40a0259c2a6"
+      }
+    },
     "fallback_witnesses": {
       "range_routes": 517,
       "exact_routes": 503,
