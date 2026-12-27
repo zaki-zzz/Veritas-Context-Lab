@@ -4,6 +4,8 @@
 
 [简体中文](README.zh-CN.md) · [Interactive Browser Replays](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Latest Batch-Pairing Replay](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?en&row=5) · [Full `llama.cpp` Study Protocol](STUDY.md)
 
+[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py` · [Matching results](MATCHING.md)
+
 Veritas Context Lab is a reproducible experimental suite and zero-dependency Python CLI for auditing **LLM inference non-invariance and long-context retrieval**: how batch partner pairing, cached newline scoring, chunked prefill splits, suffix quantization statistics, and slot headroom alter greedy (`temperature = 0`) outputs even when input token IDs are held strictly identical.
 
 ---

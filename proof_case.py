@@ -1,0 +1,136 @@
+"""Independent exhaustive integer oracle over the original binary64 scores."""
+import json
+from pathlib import Path
+from fractions import Fraction
+from itertools import combinations, permutations, product
+from collections import Counter
+from veritas.matching_guard import certify
+from veritas.scale_envelope import counterexample
+
+
+def matchings(vertices):
+    if not vertices:
+        yield ()
+        return
+    a, *rest = vertices
+    for b in rest:
+        for suffix in matchings([x for x in rest if x != b]):
+            yield ((a, b),) + suffix
+
+
+def oracle(ref, edges, schedules, candidate, *, trace=None):
+    """Scale binary64 inputs to an integer lattice before summing or subtracting."""
+    d = max(v.as_integer_ratio()[1] for v in list(ref) + [x for e in edges for x in e[2:]])
+
+    def units(x):
+        num, den = x.as_integer_ratio()
+        return num * (d // den)
+
+    scores = {(i,j): (units(ref[i]) + units(x), units(ref[j]) + units(y))
+              for i,j,x,y in edges}
+    if set(scores) != set(combinations(range(len(ref)), 2)):
+        raise ValueError("incomplete grid")
+
+    def margin(schedule):
+        values = [None] * len(ref)
+        for i, j in schedule:
+            values[i], values[j] = scores[i, j]
+        if any(x is None for x in values) or len(schedule)*2 != len(ref):
+            raise ValueError("invalid witness")
+        own = values.pop(candidate)
+        return own - max(values)
+
+    low = min(map(margin, schedules))
+    proof = certify(ref, edges, candidate)
+    if trace is not None:
+        trace.append(low < 0 and proof["gap"] >= 0)
+    if margin(proof["matching"]) != low or proof["gap"] != Fraction(low, d):
+        raise ValueError("guard or witness disagrees with enumeration")
+    return (low > 0) - (low < 0)
+
+
+def round_robin(wheel):
+    sample = []
+    for _ in range(9):
+        pairs = [tuple(sorted((wheel[i], wheel[-1-i]))) for i in range(5)]
+        sample.append(tuple(sorted(pairs)))
+        wheel = [wheel[0], wheel[-1], *wheel[1:-1]]
+    if len({e for m in sample for e in m}) != 45:
+        raise ValueError("incomplete round robin")
+    return tuple(sorted(sample))
+
+
+def anchored_rotations():
+    # Enumerate every labelling that puts the adjacent matching in round 1.
+    # Collapse identical sets of nine schedules, ignoring their order.
+    variants = set()
+    for order in permutations(range(0,10,2)):
+        for bits in product((0,1), repeat=5):
+            left = [a+b for a,b in zip(order,bits)]
+            right = [a+1-b for a,b in zip(order,bits)]
+            variants.add(round_robin(left + right[::-1]))
+    return variants
+
+
+def replay():
+    schedules = list(matchings(range(10)))
+    if len(set(schedules)) != 945:
+        raise ValueError("enumeration")
+    models = {}
+    guard_misses = []
+    losses = {m: set() for m in schedules}
+    for name in ("qwen", "smol", "fp"):
+        path = Path("results/replay/pairs") / (name + ".jsonl")
+        counts = {"positive": 0, "zero": 0, "negative": 0}
+        counts["independent_range_abstentions"] = 0
+        counts["saved_fallback_ids"] = []
+        counts["sample_misses"] = []
+        sample = round_robin(list(range(10)))
+        for n, line in enumerate(path.read_bytes().splitlines(), 1):
+            row = json.loads(line)
+            if row["meta"]["index"] != n:
+                raise ValueError("wrong item order")
+            ref = row["reference"]
+            edges = [e[:4] for e in row["pairs"]]
+            # Independently select the smallest-index leader in the adjacent pairing.
+            initial = {v: Fraction(ref[v])+Fraction(z) for i,j,x,y in edges
+                       if i%2 == 0 and j == i+1 for v,z in ((i,x),(j,y))}
+            target = max(range(10), key=initial.get)
+            sign = oracle(ref, edges, schedules, target, trace=guard_misses)
+            table = {(i,j): {i: Fraction(ref[i])+Fraction(x), j: Fraction(ref[j])+Fraction(y)}
+                     for i,j,x,y in edges}
+            own = min(t[target] for t in table.values() if target in t)
+            other = max(z for t in table.values() for v,z in t.items() if v != target)
+            if own <= other:
+                counts["independent_range_abstentions"] += 1
+                if sign > 0:
+                    counts["saved_fallback_ids"].append(n)
+            elif sign <= 0:
+                raise ValueError("range bound violated")
+            if sign < 0:
+                def loses(m):
+                    values = {v:z for e in m for v,z in table[e].items()}
+                    return values[target] < max(values.values())
+                for m in schedules:
+                    if loses(m):
+                        losses[m].add((name,n))
+                if not any(map(loses, sample)):
+                    counts["sample_misses"].append(n)
+            counts[{1:"positive", 0:"zero", -1:"negative"}[sign]] += 1
+        if sum(counts[x] for x in ("positive","zero","negative")) != 80:
+            raise ValueError("item count")
+        models[name] = counts
+    total = sum(m["negative"] for m in models.values())
+    hist = Counter(total - len(set().union(*(losses[m] for m in variant)))
+                   for variant in anchored_rotations())
+    # Both methods see the same 45 pairs. A miss means no sampled loss
+    # for the adjacent-pair leader even though a strict losing schedule exists.
+    return dict(baseline=sum(len(m["sample_misses"]) for m in models.values()),
+                observed=sum(guard_misses), envelope=counterexample(),
+                anchored_miss_histogram={str(k):v for k,v in hist.items()},
+                per_model=models, measured_pairs_per_item=45,
+                schedules_verified=len(schedules)*240)
+
+
+if __name__ == "__main__":
+    print(json.dumps(replay(), sort_keys=True))

@@ -1,0 +1,81 @@
+{
+  "scope": "Frozen 80 synthetic questions x 3 exports, per-item strict losses for the adjacent-pair leader, K=10.",
+  "overlap": "Measurements of quantization and batch context already exist. This repository already enumerates 945 schedules for K=10.",
+  "difference": "Compare a single-target quadratic guard with complete edge coverage by round robin. Validate its exact margin and witness against all matchings.",
+  "baseline": "Nine rotations of the wheel initially ordered 0 through 9",
+  "method": "Exact single-target matching guard",
+  "unit": "Missed strict losses across 240 item/export records",
+  "limits": "Archived scores only. Same 80 items across exports, fixed edge orientation. No inference speed, serving or model accuracy claim.",
+  "sources": [
+    "https://arxiv.org/abs/2611.32848",
+    "https://arxiv.org/abs/2610.09111",
+    "https://arxiv.org/abs/2611.10611",
+    "https://github.com/zaki-zzz/Veritas-Context-Lab/blob/9bb673e/veritas/pairing.py"
+  ],
+  "inputs": {
+    "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
+    "results/replay/pairs/smol.jsonl": "d4f78fe7381fc44307a8282e211841c2fa23b7396feea5a254b147eb05a1d580",
+    "results/replay/pairs/fp.jsonl": "951af29376791bed26caf8aea0813bc8bc6889e39388b2e6dcb0aba3beefdf7b"
+  },
+  "checked": "2026-12-27",
+  "expected": {
+    "anchored_miss_histogram": {
+      "10": 35,
+      "11": 10,
+      "12": 2,
+      "3": 11,
+      "4": 35,
+      "5": 85,
+      "6": 136,
+      "7": 154,
+      "8": 106,
+      "9": 66
+    },
+    "baseline": 7,
+    "envelope": {
+      "batch3_max": "511/255",
+      "outside_singleton_range": true,
+      "singleton_max": "2"
+    },
+    "measured_pairs_per_item": 45,
+    "observed": 0,
+    "per_model": {
+      "fp": {
+        "independent_range_abstentions": 0,
+        "negative": 0,
+        "positive": 80,
+        "sample_misses": [],
+        "saved_fallback_ids": [],
+        "zero": 0
+      },
+      "qwen": {
+        "independent_range_abstentions": 24,
+        "negative": 24,
+        "positive": 56,
+        "sample_misses": [
+          7,
+          34,
+          54,
+          55,
+          75
+        ],
+        "saved_fallback_ids": [],
+        "zero": 0
+      },
+      "smol": {
+        "independent_range_abstentions": 17,
+        "negative": 16,
+        "positive": 64,
+        "sample_misses": [
+          18,
+          80
+        ],
+        "saved_fallback_ids": [
+          23
+        ],
+        "zero": 0
+      }
+    },
+    "schedules_verified": 226800
+  }
+}

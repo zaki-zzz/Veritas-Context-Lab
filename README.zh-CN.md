@@ -4,6 +4,8 @@
 
 [English](README.md) · [在线交互实验总览](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [最新配对换序交互图 (`v0.21`)](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) · [`llama.cpp` 评测方案](STUDY.md)
 
+[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py` · [最坏配对实验](MATCHING.md)
+
 Veritas Context Lab 是一套零第三方依赖的 Python 命令行工具与可交互浏览器复现实验集，专门审计 **LLM 确定性推理中的隐蔽翻转与长上下文精确检索**：当输入 Token 数组逐位固定、`temperature = 0` 时，**同批搭档组合、KV 缓存结尾换行重算、分段预填充（Chunked Prefill）切分点、后文量化尺度统计以及槽位余量**如何改变模型的最终首选答案。
 
 ---

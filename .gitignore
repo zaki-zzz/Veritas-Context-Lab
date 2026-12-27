@@ -1,6 +1,7 @@
 .cursor/
 .codegraph/
 AGENTS.md
+!/AGENTS.md
 *.log
 __pycache__/
 *.gguf
