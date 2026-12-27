@@ -5,6 +5,7 @@ from fractions import Fraction
 from itertools import combinations, permutations, product
 from collections import Counter
 from veritas.matching_guard import certify
+from veritas.heldout import lock, LOCK, normalized
 from veritas.calibration_report import audit_rotations
 from veritas.scale_envelope import counterexample
 from veritas.cohort import MANIFEST, verify
@@ -81,6 +82,25 @@ def anchored_rotations():
     return variants
 
 
+def controls():
+    config = lock()
+    results = {}
+    processes = set()
+    for name,tag in (("qwen","int8"),("fp","fp32")):
+        path = Path(f"evidence/calibration-{tag}.jsonl")
+        result = audit_rotations(path)
+        with path.open("rb") as stream:
+            processes.add(json.loads(stream.readline())["process"])
+        reference = config["calibration"][name]
+        if (result["export"] != name or result["cutoff_exact"] != reference["cutoff_exact"]
+                or result["sha256"] != reference["sha256"]):
+            raise ValueError("wrong calibration or threshold")
+        results[name] = result
+    if len(processes) != 2:
+        raise ValueError("need distinct control processes")
+    return results["qwen"], dict(fp32=results["fp"],lock=normalized(LOCK))
+
+
 def replay():
     schedules = list(matchings(range(10)))
     if len(set(schedules)) != 945:
@@ -134,8 +154,9 @@ def replay():
                    for variant in anchored_rotations())
     # Both methods see the same 45 pairs. A miss means no sampled loss
     # for the adjacent-pair leader even though a strict losing schedule exists.
+    int8, frozen = controls()
     return dict(input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
-                calibration_int8=audit_rotations(Path('evidence/calibration-int8.jsonl')),
+                calibration_int8=int8, evaluation_lock=frozen,
                 baseline=sum(len(m["sample_misses"]) for m in models.values()),
                 observed=sum(guard_misses), envelope=counterexample(),
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},

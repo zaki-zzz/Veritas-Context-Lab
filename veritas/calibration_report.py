@@ -31,9 +31,13 @@ def exact95(k, n):
 
 
 def audit_rotations(path):
-    from proof_case import anchored_rotations, matchings, oracle, round_robin
     summary = replay(path)
     _, rows = load(path)
+    return sensitivity(rows,summary)
+
+
+def sensitivity(rows,summary):
+    from proof_case import anchored_rotations, matchings, oracle, round_robin
     schedules = tuple(matchings(range(10)))
     losses = {m:0 for m in schedules}
     for index, row in enumerate(rows):
