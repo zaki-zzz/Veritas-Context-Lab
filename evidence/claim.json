@@ -28,9 +28,12 @@
     "https://arxiv.org/html/2610.06251v1",
     "https://arxiv.org/html/2608.06564v5",
     "https://arxiv.org/html/2611.32848v1",
-    "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951"
+    "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "https://collaborate.princeton.edu/en/publications/algorithms-for-two-bottleneck-optimization-problems/"
   ],
   "inputs": {
+    "veritas/fallback_witnesses.py": "cdc1babd3ffe5ac6fe63bf4981693b402d5a212f2268eb0fdbfff6b784985f84",
+    "fallback.html": "177df239bfb42280f6f0023af572b53d809ed1bf17dc038196cb63ca38ee8dd4",
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
     "results/replay/pairs/smol.jsonl": "d4f78fe7381fc44307a8282e211841c2fa23b7396feea5a254b147eb05a1d580",
     "results/replay/pairs/fp.jsonl": "951af29376791bed26caf8aea0813bc8bc6889e39388b2e6dcb0aba3beefdf7b",
@@ -66,10 +69,38 @@
     "veritas/primary_replay.py": "673cdd1b98932331747f6b688aedd5e6b558bd10412ae5c210634fe32484e497",
     "veritas/evaluation_audit.py": "07d46e565446d5cbee2ea8486ab5ff6fde094836bebce0de41937f75595ba854",
     "veritas/evaluation_stats.py": "506bfffe8e3d454c06a4556b27073c742ee67a41a32dd6821aa440d41b1d3931",
+    "veritas/solo_oracle.py": "3c60a97b1abb7f118fbfee3cade82842ec6dc2ce150ae1bda658dd60a4afc331",
+    "veritas/solo_reachability.py": "a7c800552a20d47de025c9485256914efaf0e60a448baa053e66285d4748eee6",
     "veritas/llama_calibration.py": "a4036f93af8ad1c10c31229415dc70db711fb3a598f8558e61e67dc7bfb2adbb"
   },
   "checked": "2026-12-27",
   "expected": {
+    "fallback_witnesses": {
+      "range_routes": 517,
+      "exact_routes": 503,
+      "conflicts": {
+        "leader paired with rival": 4,
+        "rival paired with leader": 7,
+        "same third candidate": 3
+      },
+      "different_solo_on_saved": 0,
+      "range_only_ids": [
+        20,
+        111,
+        226,
+        271,
+        293,
+        416,
+        473,
+        569,
+        639,
+        686,
+        698,
+        843,
+        844,
+        859
+      ]
+    },
     "anchored_miss_histogram": {
       "10": 35,
       "11": 10,
@@ -696,6 +727,41 @@
           "null_se": 0.0037416573867739412,
           "paired_se": 0.0037172325482565413
         }
+      }
+    },
+    "solo_reachability": {
+      "qwen": {
+        "always": 495,
+        "sometimes": 500,
+        "never": 5,
+        "adjacent_disagrees": 156,
+        "adjacent_misses_reachable": 151,
+        "wheel_misses_reachable": 11,
+        "best_margin_ties": 0,
+        "unanimous_disagreements": [
+          468,
+          722
+        ],
+        "never_ids": [
+          287,
+          468,
+          628,
+          722,
+          800
+        ],
+        "witness_sha256": "3eba11200747bab0f437621d05b11876d8338bcd6ca0f22bcbbc32d2054dd521"
+      },
+      "fp": {
+        "always": 1000,
+        "sometimes": 0,
+        "never": 0,
+        "adjacent_disagrees": 0,
+        "adjacent_misses_reachable": 0,
+        "wheel_misses_reachable": 0,
+        "best_margin_ties": 0,
+        "unanimous_disagreements": [],
+        "never_ids": [],
+        "witness_sha256": "0ec32ce49dd45869c47aa1a760fbebb76e8a64fb3f21d51377f86fbbd63ca8c1"
       }
     },
     "llama_endpoints": {

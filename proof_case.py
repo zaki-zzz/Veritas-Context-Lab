@@ -1,5 +1,6 @@
 """Independent exhaustive integer oracle over the original binary64 scores."""
 import json
+from veritas.fallback_witnesses import check as fallback_check
 from pathlib import Path
 from fractions import Fraction
 from itertools import combinations, permutations, product
@@ -14,6 +15,7 @@ from veritas.scale_envelope import counterexample
 from veritas.cohort import MANIFEST, verify
 from veritas.llama_calibration import endpoint_check
 from veritas.llama_integration import frozen_inputs as llama_boundaries, verify as check_llama
+from veritas.solo_reachability import replay as solo_reachability
 from veritas.primary_replay import replay as primary_replay
 from veritas.smol_calibration import COMMITMENT, input_summary
 from veritas.family_comparison import replay as compare_families
@@ -277,8 +279,10 @@ def replay():
     for metric, counts in families["paired"].items():
         if counts["both"] + counts["qwen_only"] != int8[metric]:
             raise ValueError("paired Qwen totals disagree with enumeration")
-    return dict(input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
+    return dict(fallback_witnesses=fallback_check(),
+                input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
                 calibration_int8=int8, evaluation_lock=frozen, primary=primary_replay(),
+                solo_reachability=solo_reachability(),
                 baseline=sum(len(m["sample_misses"]) for m in models.values()),
                 observed=sum(guard_misses), envelope=counterexample(),
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},

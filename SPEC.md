@@ -16,6 +16,31 @@ Run `python reproduce.py` from the repository root with Python 3.10+ and the sta
 
 Python 3.10+ 标准库即可在仓库根目录离线复算。每次公开宣传前须复核原始来源并在对应提交重新执行推广检查。
 
+## Primary fallback witnesses · 主轮回退分歧
+
+Review dated 2026-12-27. [Kasa et al., Appendix B.22](https://arxiv.org/html/2610.09111v1)
+already study canonical recomputation for low margins. Our [calibration viewer](stability/README.md)
+already enumerates schedules. This separate post hoc diagnostic explains every
+disagreement between independent extrema and the exact margin rule in the
+published primary INT8 archive. Count the same questions on both sides. Each
+unnecessary route under the bound must have a pair of incompatible extreme
+edges, a strictly positive feasible minimum, and a matching attaining it. Record
+whether the adjacent and one-row choices agree. Break ties between identical
+extrema by the tuple order of score, candidate and partner, choosing the
+smallest tuple for the minimum and largest for the maximum. This describes
+one witness per question. The three overlap counts depend on this choice.
+
+Bind the local bilingual page to the archive SHA-256. Project the two terms
+of each endpoint exactly onto the common binary integer lattice. Compare
+all 945 schedules per discrepancy in the browser with offline enumeration.
+Keep prompts, keys and nonprimary runs out. No changes to the evaluation lock,
+prior calibration interface, models or test family. No latency interpretation.
+
+仅解释已公开 INT8 主轮的回退分歧。独立界把同一候选排给两个搭档时，列出冲突的
+两条边和实际达到最差值的完整配对。按分数、候选、搭档的元组顺序选一组极值，
+重合类型计数以此约定为准。离线页逐题重算 945 套配对，按题汇总，保留原档案摘要。
+不读取答案、题干和复测，不新增确认性检验，也不据此估计推理加速。
+
 ## Experimental envelope · 实验性包络
 
 `python -m veritas.scale_envelope` shows a counterexample and [the protocol](MATCHING.md) specifies the supported one-layer calculation. A strict gap certifies the given bounds. Overlap means unresolved. Treat data from a new runtime as a separate measurement.
@@ -237,6 +262,35 @@ the exact guard counting undetected strict losses on the same scores.
 主轮与校准、重开进程复测分别归档。主轮的两份原始档案均已完整验收，
 只保留得分、耗时与摘要。离线核对两份归档摘要、两类区间、轮转分布、
 既定检验和汇总关系。提供原始题库时逐项复算正确性转移。保持冻结方案不变。
+
+## Is the one-row choice reachable? · 单条首选能否由配对得到
+
+Post hoc diagnostic on the two already published primary score archives.
+Do not change the primary tests, the collector, the cutoff or the five
+predeclared contrasts. Fix the target to the measured one-row winner
+(smallest original index wins ties). For each candidate partner, minimize
+the strongest competitor over completions by bottleneck matching. Return
+the best signed lead, the winning rival among the others and an attaining
+complete matching. On equal best margins prefer the highest rival index
+after resolving each matching's opponent ties by smallest index. Equivalently
+maximize (target margin, index of the best opponent) lexicographically.
+
+Compare the result, tie decision and witness against all 945 matchings of
+each of the 2,000 question/export tables. Count cases where the one-row
+choice wins all, some, or no matchings. Compare reachability using the
+adjacent schedule alone, adjacent plus the nine fixed rounds, and all
+matchings. Retain all unanimous disagreements as examples. Do not use
+benchmark answers or mix process restarts. Measure missed reachable
+targets and separate irreducible disagreements within the measured pair
+space. This diagnostic assumes access to single-row calls and cannot be
+used to claim reduced inference cost.
+
+主轮归档后的探索性诊断。以单条实测首选为目标，计算它在合法配对中的最好
+分差及见证。固定目标搭档后，对其余候选求瓶颈匹配。每套配对中并列取原始
+编号最小者。最优分差相同时，选最高对手编号，保留一套实现该结果的完整配对。
+逐题穷举核对是否达到最优值、是否能胜出。按全胜、部分胜出、从未胜出分类。
+分开报告漏掉可达首选与任何配对均无法恢复单条首选的情形。只读已发布分数，
+不用标准答案，不合并复测，不增加确认性检验，不据此推断服务时延。
 
 ## Three-family calibration check · 三套配置校准检查
 

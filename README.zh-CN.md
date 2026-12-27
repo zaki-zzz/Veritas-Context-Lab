@@ -1,6 +1,10 @@
 # Veritas Context Lab · 大模型推理不变性与上下文实证实验室
 
+[逐题复算 14 次回退分歧](https://zaki-zzz.github.io/Veritas-Context-Lab/fallback.html) · [另存离线网页](https://raw.githubusercontent.com/zaki-zzz/Veritas-Context-Lab/main/fallback.html)。试试第 473 题，B 无法同时与 D 和 C 配对。
+
 [1,000 道留出题主轮结果](PRIMARY.md) · INT8 有 503 题可严格落败，固定九轮漏掉 104 题。精确边距比独立极值少回退 14 题。
+
+[945 套配对全都一致，为什么和单条推理不同？](SOLO-REACHABILITY.md) 第 468 题的全部配对都选 B，单条推理却选 C。
 
 [**打开第 62 题交互复算**](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62) · 九轮覆盖了全部搭档，仍漏掉 135 套让首选落败的配对。[离线使用](stability/README.md)
 

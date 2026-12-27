@@ -1,6 +1,10 @@
 # Veritas Context Lab
 
+[Replay the 14 fallback disagreements](https://zaki-zzz.github.io/Veritas-Context-Lab/fallback.html?lang=en) · [Download the offline page](https://raw.githubusercontent.com/zaki-zzz/Veritas-Context-Lab/main/fallback.html). On item 473, B cannot take D and C as partners at the same time.
+
 [1,000 held-out questions](PRIMARY.md) · Nine rounds missed 104 of 503 possible INT8 strict losses. The exact guard routed 14 fewer items than independent extrema.
+
+[When 945 pairings agree but the one-row call differs](SOLO-REACHABILITY.md) · On item 468 every pairing chose B and one-row scoring chose C.
 
 [**Try question 62 in your browser**](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62) · Nine rounds cover every pair. Explore the 135 losing matchings they miss. [Offline instructions](stability/README.md)
 

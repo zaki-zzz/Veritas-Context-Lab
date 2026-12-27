@@ -4,6 +4,27 @@
 
 [Protocol · 冻结方案](EVALUATION.md) · [INT8](evidence/primary-qwen.jsonl) · [FP32](evidence/primary-fp.jsonl) · [Counts · 完整计数](evidence/primary-summary.json)
 
+## Why 14 routes disappeared · 为什么少回退 14 题
+
+[Offline replay](fallback.html) · [Source](veritas/fallback_witnesses.py)
+
+On primary item 473, B reaches its minimum with D, and C reaches its maximum with B.
+The bound combines these scores to give −0.02730 nat. A matching uses B once.
+The true minimum across 945 schedules is +0.30058 nat. All 14 disagreements
+have this incompatibility. Seven selected rival extrema use the leader as partner,
+four selected leader minima use the rival and three share a third choice.
+All 14 adjacent choices match the one-row choice. Neither rule changes the
+final answer relative to the other on these 1,000 items. Routing drops 1.4
+percentage points. As an independent bound cannot exceed the feasible minimum,
+the routing sets are nested by construction. Treat the prespecified paired
+test below as a protocol record and focus on the size of the reduction.
+
+独立界比可行最差值更低或相等，只有前者可能多回退。第 473 题中，B 的最低分
+要求与 D 配对，C 的最高分却要求占用 B。检查 945 种调度后，B 至少仍领先
+0.30058 nat。14 道分歧题的相邻配对首选均与单条计分相同。这里报告按题的
+回退率差，未测服务速度。运行 `python -m veritas.fallback_witnesses evidence/primary-qwen.jsonl`
+可从固定主轮归档重新生成页面内的数据。
+
 ## Primary held-out results
 
 On the 1,000-item primary pair, the fixed wheel missed 104 INT8 questions (10.4% of all items, exact 95% interval 8.58–12.46%). A strict loss was possible on 503 questions (50.3%, 47.15–53.44%). Thus 104/503 vulnerable questions escaped detection by the wheel. None of the FP32 leaders admitted a strict loss on these same items (0/1,000, upper 95% endpoint 0.37%). Across the 640 anchored rotations, INT8 misses ranged from 80 to 123.
