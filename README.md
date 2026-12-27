@@ -4,6 +4,8 @@
 
 [200 real calibration items](CALIBRATION.md) · Check 945 schedules per question offline.
 
+[How often does the leader lose? 27 missed questions account for 2.97% of losing combinations.](FREQUENCY.md)
+
 [Do all pairs suffice? Try the six-candidate example and larger groups](BATCHES.md)
 
 [Which layer maxima can one batch actually reach?](LAYER-TRACES.md)

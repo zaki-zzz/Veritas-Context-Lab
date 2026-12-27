@@ -5,6 +5,7 @@ from fractions import Fraction
 from itertools import combinations, permutations, product
 from collections import Counter
 from veritas.matching_guard import certify
+from veritas.loss_frequency import calibration as calibration_frequency
 from veritas.heldout import lock, LOCK, normalized
 from veritas.calibration_report import audit_rotations
 from veritas.scale_envelope import counterexample
@@ -272,7 +273,9 @@ def replay():
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},
                 per_model=models, measured_pairs_per_item=45,
                 schedules_verified=len(schedules)*240, batches=batches(),
-                layer_control=layer_control())
+                layer_control=layer_control(),
+                frequency={t:calibration_frequency(Path(f"evidence/calibration-{t}.jsonl"))
+                           for t in ("int8", "fp32")})
 
 
 if __name__ == "__main__":

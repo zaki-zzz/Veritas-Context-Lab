@@ -71,3 +71,20 @@ For synthetic nonnegative integer rows and one to four signed integer matrices, 
 Compare against independent rational forward passes on all subsets. Check every target, trace, score and batch witness, including ties, insufficient slots and all-zero inputs. Count target-batch pairs and distinct target-trace pairs separately. Do not interpret the difference as runtime improvement. This synthetic test leaves the held-out protocol and frozen model inputs unchanged.
 
 对合成非负整数行，交替计算共享无符号 8 位最近偶数舍入与逐行整数矩阵投影、ReLU，限一至四层，无偏置。对每个目标及可达的逐层最大值序列，返回一组同时满足各层约束的批次与最终坐标和。以精确有理数穷举所有子集，对照每条序列、分数及见证。分别计数目标与批次组合、目标与极值序列组合。计数差不能解释为实测提速。该实验独立于留出评测。
+
+## Calibration frequency · 校准集落败频率
+
+For the same two calibration archives only, count strict losses and top ties
+of the adjacent winner under every fixed-orientation perfect matching.
+Compare exact subset counts against independent integer enumeration on
+each item. Report questions missed by the fixed wheel separately from the
+number of losing item–matching combinations on those questions. Each
+matching has equal weight in this descriptive scenario. Compute expected
+misses under nine independent uniform draws with replacement separately.
+Those draws need not cover all edges. Keep the evaluation lock, collector,
+primary endpoints and statistical unit unchanged.
+
+仅对两个已公开的校准档案，逐题计算相邻配对首选在全部合法配对下的严格落败与并列次数。
+用独立整数穷举核对子集计数。分别报告固定轮转漏掉的题数与这些题对应的落败组合数。
+均匀权重是情景假设。另算九次独立有放回抽样的期望漏检题数，该抽样不保证覆盖全部边。
+此项为探索性复算，保留原留出方案、采集器、主指标与统计单位。

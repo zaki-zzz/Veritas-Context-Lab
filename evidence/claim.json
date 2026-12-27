@@ -20,7 +20,8 @@
     "https://sites.cs.ucsb.edu/~daniello/papers/efficientRepSetJ.pdf",
     "https://onnx.ai/onnx/operators/onnx__DynamicQuantizeLinear.html",
     "https://arxiv.org/abs/2212.02781",
-    "https://arxiv.org/abs/2211.16187"
+    "https://arxiv.org/abs/2211.16187",
+    "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2026.138"
   ],
   "inputs": {
     "results/replay/pairs/qwen.jsonl": "d2ddad7639e1ddbe4237661a60b63faf0d7083007505d0b6a51c33f81ad3968e",
@@ -33,7 +34,8 @@
     "EVALUATION.md": "fbf553880014a15c4f691aa8d831dbd28a2a547a4c4efb6e8aa51d58d426ec0e",
     "veritas/heldout.py": "064c6c7f9791b610a3398a432bfdc16fccd8812633ff01dfeb5c59d4a4e7898f",
     "veritas/batch_guard.py": "c462a0ad26c880b1a9f99bbaa2fe59d412347ec32aacf79637bcedfdc7e4c6da",
-    "evidence/layer-inputs.json": "3b30f08538c2a938bdc3ff04c632d4aa3cb9e13db388a192e1b9d7948df94bd5"
+    "evidence/layer-inputs.json": "3b30f08538c2a938bdc3ff04c632d4aa3cb9e13db388a192e1b9d7948df94bd5",
+    "veritas/loss_frequency.py": "f1df81f1b8e0167f7e5b79c78420f31cde3bb174af4715f06f9e24861b426266"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -264,6 +266,39 @@
         "target_traces": 12,
         "variable_scores": 0,
         "score_sha256": "3f25c5c1c5ea7806e899b2bff93efdbcf03b857f784881ce440d01c50b81ba35"
+      }
+    },
+    "frequency": {
+      "int8": {
+        "items": 200,
+        "vulnerable": 104,
+        "missed": 27,
+        "schedules_per_item": 945,
+        "ties": 0,
+        "losses": 31143,
+        "losses_on_missed": 924,
+        "missed_histogram": {
+          "15": 12,
+          "30": 7,
+          "45": 3,
+          "60": 3,
+          "84": 1,
+          "135": 1
+        },
+        "fixed_events": 304,
+        "expected_misses_nine_draws": "6465285882377847048197344049/200338778677964712310546875"
+      },
+      "fp32": {
+        "items": 200,
+        "vulnerable": 0,
+        "missed": 0,
+        "schedules_per_item": 945,
+        "ties": 0,
+        "losses": 0,
+        "losses_on_missed": 0,
+        "missed_histogram": {},
+        "fixed_events": 0,
+        "expected_misses_nine_draws": "0"
       }
     }
   }
