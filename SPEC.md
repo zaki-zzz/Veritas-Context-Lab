@@ -322,3 +322,57 @@ used to claim reduced inference cost.
 逐题穷举核对是否达到最优值、是否能胜出。按全胜、部分胜出、从未胜出分类。
 分开报告漏掉可达首选与任何配对均无法恢复单条首选的情形。只读已发布分数，
 不用标准答案，不合并复测，不增加确认性检验，不据此推断服务时延。
+
+## Archived 3B results and two-run contrast · 3B 校准归档与双次对照
+
+Review 2026-12-27. [Existing run-to-run noise analysis](https://arxiv.org/abs/2612.01085)
+studies GPU serving. Here we compare the two calibration inputs shared by
+two Linux CPU runs. Match input digests, source IDs, labels and ordered edges.
+Report each run's adjacent decision, signed worst lead, number of top ties
+and how many of the same 945 schedules change winner across runs. Record
+changes of raw components separately. These two length extremes cannot
+estimate a restart rate or isolate the host, request history or any operator.
+
+Replay all 200 new measurements, preserving both earlier rows separately.
+Compare every summary field with a source join if provided. Without it,
+check conservation of correctness counts and recompute all other fields.
+Apply the row control to Qwen, Smol and Llama on the same 200 calibration
+IDs. Compare the A–E first group with all groups per configuration. Check
+item lists and fixed-wheel intersections. No changes to held-out evidence.
+This replay must not launch any model or depend on downloaded code.
+
+仅核对两次独立任务共有的两道长短样例，逐调度比较赢家、最坏分差、并列与
+端点分数变化，保留旧数据。不能据此推断重启影响比例或原因。200 题完整归档
+与原样例分开。按相同题号对照三套配置的行位控制和固定九轮漏检。答案统计
+不带原题库时仅查守恒，提供原题库才核验对错。留出题和原有五项检验保持冻结。
+
+## Three-family calibration check · 三套配置校准检查
+
+Extend the 3B scorer integration to every frozen calibration ID. Use the
+pinned graph, external data, tokenizer, CPU runtime, five intra-op threads
+and the same 47 calls per item as the smaller exports. One new process
+collects the 200 items in order, including fresh measurements of both
+previously tested extremes. No appending, sampling by score or recycling
+smoke-test rows. Verify the exact input commitment, cache, repeated call,
+timing and complete 45-edge coverage before aggregation. Compare both
+length extremes with the earlier integration scores. Report any drift
+without silently rejecting a valid new run. Do not pool hosts or repetitions.
+
+For every question compare the guard's exact signed margin and witness
+to exhaustive matching, and every option's schedule count to independent
+integer enumeration. Tabulate all eight membership combinations in
+Qwen, Smol, Llama order separately for strict losses and for wheel misses.
+The Qwen × Smol projections must reproduce the two-family tables. Check
+each model's marginals, including the all-negative case. Compare the
+3B choice and correctness counts under the same scoring protocol as
+Smol. Only verification joins the pinned source answers. Never include
+questions, labels, individual correctness or local paths in an archive.
+This is a software integration and exploratory calibration analysis, not
+the 1,000-item evaluation. No threshold or evaluation lock changes.
+
+在第三套配置上从头采集 200 题。每题 47 次调用，单进程完整测量。
+原先两道长短样例只作对照，若跨进程有差异须保留并报告。逐题穷举核对
+最差分差、反例与各选项胜出次数。按 Qwen、Smol、Llama 顺序统计三者的
+八种交集，严格落败与九轮漏检分开统计。前两套配置的投影须与已验证的双模型
+结果一致。单独检查各配置边际计数，允许零次变化。真实答案只在复算时参与，
+仅保留校准结果和汇总。千题留出方案及其阈值保持不变。

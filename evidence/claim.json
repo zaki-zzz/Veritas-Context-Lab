@@ -7,6 +7,7 @@
   "unit": "Missed strict losses across 240 item/export records",
   "limits": "Archived scores only. Same 80 items across exports, fixed edge orientation. No inference speed, serving or model accuracy claim.",
   "sources": [
+    "https://arxiv.org/abs/2612.01085",
     "https://arxiv.org/html/2601.17768v2",
     "https://arxiv.org/abs/2611.32848",
     "https://arxiv.org/abs/2610.09111",
@@ -62,7 +63,7 @@
     "veritas/family_comparison.py": "84f3a38c5209c5a0f3450e2d190f587495ef6e603d782d91bb69693250d0a607",
     "evidence/llama-inputs.json": "7e47b4a0e00f0ce8d35adc9f4583243267f57289847142ba5eb07409466c2dfe",
     "evidence/llama-layout.json": "54064fdb5e15a482c4638c71b26a9e4fa647a75fd38506e77764a888a781715f",
-    "veritas/llama_integration.py": "ae47b4ee88bbb7f99f93c26617fb847c563472b18051d898cb143d1fbeaf5e64",
+    "veritas/llama_integration.py": "ed512e5572513e8161b40641d05d4abf9c1411bc9e6a932778c30fdb502bfd37",
     "veritas/words_run.py": "1d950addbf85fe79bf5b58ea3ff691f1ad104ee753caae77b0474b8c442b5a6d",
     "evidence/llama-check.json": "f206c6603631f25a8456d203682411bcacb6db52f821419686d2cc339b980abb",
     "evidence/primary-qwen.jsonl": "423a727dab6e2b319820bb608023804a81dae5a4e3528d5cfaf3e5a62a6e4841",
@@ -72,7 +73,11 @@
     "veritas/evaluation_audit.py": "07d46e565446d5cbee2ea8486ab5ff6fde094836bebce0de41937f75595ba854",
     "veritas/evaluation_stats.py": "506bfffe8e3d454c06a4556b27073c742ee67a41a32dd6821aa440d41b1d3931",
     "veritas/solo_oracle.py": "3c60a97b1abb7f118fbfee3cade82842ec6dc2ce150ae1bda658dd60a4afc331",
-    "veritas/solo_reachability.py": "a7c800552a20d47de025c9485256914efaf0e60a448baa053e66285d4748eee6"
+    "veritas/solo_reachability.py": "a7c800552a20d47de025c9485256914efaf0e60a448baa053e66285d4748eee6",
+    "veritas/llama_calibration.py": "a4036f93af8ad1c10c31229415dc70db711fb3a598f8558e61e67dc7bfb2adbb",
+    "veritas/llama_replay.py": "255167013f9c5b8850d24844aca6f01a1a0b53eed0a9c30719cd3ea4d56f2bc9",
+    "evidence/calibration-llama.jsonl": "166afedd019b9889b150438a5115a3626dac5b157ed33db297fc438e11e9d5a4",
+    "evidence/llama-summary.json": "c66c48156810184c5997db9b1e855a59be4dd8d0fd7df9ed1104c53b6ea39328"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -837,6 +842,219 @@
         "never_ids": [],
         "witness_sha256": "0ec32ce49dd45869c47aa1a760fbebb76e8a64fb3f21d51377f86fbbd63ca8c1"
       }
+    },
+    "llama_endpoints": {
+      "strict_losses": {
+        "000": 0,
+        "001": 0,
+        "010": 0,
+        "011": 0,
+        "100": 2,
+        "101": 0,
+        "110": 0,
+        "111": 0
+      },
+      "missed_by_wheel": {
+        "000": 2,
+        "001": 0,
+        "010": 0,
+        "011": 0,
+        "100": 0,
+        "101": 0,
+        "110": 0,
+        "111": 0
+      }
+    },
+    "llama_calibration": {
+      "calibration": {
+        "items": 200,
+        "calls": 9400,
+        "strict_losses": 34,
+        "strict_loss_95_ppm": [
+          120695,
+          229372
+        ],
+        "missed_by_wheel": 7,
+        "missed_by_wheel_95_ppm": [
+          14185,
+          70781
+        ],
+        "initial_ties": 0,
+        "worst_ties": 0,
+        "choices": {
+          "possible_item_keys": 75,
+          "wheel_missed_item_keys": 18,
+          "items_missing_a_winner": 10,
+          "wheel_missed_winner_changes": 7,
+          "winner_change_items": 34,
+          "winner_change_events": 9360,
+          "top_tie_events": 0,
+          "distinct_winners": {
+            "1": 166,
+            "2": 27,
+            "3": 7
+          }
+        },
+        "sha256": "166afedd019b9889b150438a5115a3626dac5b157ed33db297fc438e11e9d5a4",
+        "endpoints": [
+          {
+            "index": 167,
+            "identical_reference": false,
+            "changed_pair_scores": 45,
+            "changed_pair_logits": 45,
+            "identical_prefix": false,
+            "identical_cache": false
+          },
+          {
+            "index": 99,
+            "identical_reference": false,
+            "changed_pair_scores": 45,
+            "changed_pair_logits": 45,
+            "identical_prefix": false,
+            "identical_cache": false
+          }
+        ],
+        "intersections": {
+          "strict_losses": {
+            "000": 59,
+            "001": 13,
+            "010": 18,
+            "011": 6,
+            "100": 63,
+            "101": 13,
+            "110": 26,
+            "111": 2
+          },
+          "missed_by_wheel": {
+            "000": 157,
+            "001": 7,
+            "010": 9,
+            "011": 0,
+            "100": 26,
+            "101": 0,
+            "110": 1,
+            "111": 0
+          }
+        }
+      },
+      "answer_key_checked": false,
+      "row_control": {
+        "qwen": {
+          "counts": {
+            "loss": 104,
+            "fixed_miss": 27,
+            "within": 104,
+            "exchange": 104,
+            "ae_first": 79,
+            "top_tie": 0,
+            "leader_fixed": 101,
+            "adjacent_fixed": 37,
+            "challenger_fixed": 99,
+            "both_kinds": 97
+          },
+          "among_misses": {
+            "loss": 27,
+            "fixed_miss": 27,
+            "within": 27,
+            "exchange": 27,
+            "ae_first": 13,
+            "top_tie": 0,
+            "leader_fixed": 25,
+            "adjacent_fixed": 4,
+            "challenger_fixed": 25,
+            "both_kinds": 23
+          },
+          "item_lists_sha256": "d34f7b6026e86004173b26ffede6686bae16e13a76067d99cc428fa2e77761dd"
+        },
+        "smol": {
+          "counts": {
+            "loss": 52,
+            "fixed_miss": 10,
+            "within": 52,
+            "exchange": 52,
+            "ae_first": 43,
+            "top_tie": 0,
+            "leader_fixed": 50,
+            "adjacent_fixed": 14,
+            "challenger_fixed": 48,
+            "both_kinds": 48
+          },
+          "among_misses": {
+            "loss": 10,
+            "fixed_miss": 10,
+            "within": 10,
+            "exchange": 10,
+            "ae_first": 6,
+            "top_tie": 0,
+            "leader_fixed": 10,
+            "adjacent_fixed": 0,
+            "challenger_fixed": 10,
+            "both_kinds": 10
+          },
+          "item_lists_sha256": "3ee96961be1e017e33c680fcb931c2c2c5c557693faa8ce88bdde12b3f4067fd"
+        },
+        "llama": {
+          "counts": {
+            "loss": 34,
+            "fixed_miss": 7,
+            "within": 34,
+            "exchange": 34,
+            "ae_first": 25,
+            "top_tie": 0,
+            "leader_fixed": 33,
+            "adjacent_fixed": 14,
+            "challenger_fixed": 33,
+            "both_kinds": 32
+          },
+          "among_misses": {
+            "loss": 7,
+            "fixed_miss": 7,
+            "within": 7,
+            "exchange": 7,
+            "ae_first": 3,
+            "top_tie": 0,
+            "leader_fixed": 6,
+            "adjacent_fixed": 0,
+            "challenger_fixed": 7,
+            "both_kinds": 6
+          },
+          "item_lists_sha256": "bcb939ffd0428c5cd492f6f8953b8180accf6279011273b198bf0e632aeb0b22"
+        }
+      },
+      "two_run_comparison": [
+        {
+          "index": 167,
+          "old": {
+            "winner": 6,
+            "worst": "1260739892662992995/2305843009213693952",
+            "top_ties": 0
+          },
+          "new": {
+            "winner": 1,
+            "worst": "29317539602033099/576460752303423488",
+            "top_ties": 0
+          },
+          "changed_winners": 945,
+          "changed_reference": 10,
+          "changed_conditionals": 90
+        },
+        {
+          "index": 99,
+          "old": {
+            "winner": 3,
+            "worst": "23356322921288781/36028797018963968",
+            "top_ties": 0
+          },
+          "new": {
+            "winner": 1,
+            "worst": "20440853135810513/72057594037927936",
+            "top_ties": 0
+          },
+          "changed_winners": 945,
+          "changed_reference": 10,
+          "changed_conditionals": 90
+        }
+      ]
     }
   }
 }

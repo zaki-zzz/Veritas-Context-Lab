@@ -18,7 +18,7 @@
 
 [Only one missed question was shared](SMOL-CALIBRATION.md) · Nine rounds missed 27 strict losses on Qwen and 10 on Smol across the same 200 prompts.
 
-[Llama 3.2 3B CPU compatibility](LLAMA-INTEGRATION.md) · Replay 94 model calls at the two calibration length extremes.
+[Llama 3.2 3B on 200 calibration questions](LLAMA-CALIBRATION.md) · 34 possible losses, seven missed. On two repeated questions all 945 pairings agree within each run, yet the winner changes across runs.
 
 [How often does the leader lose? 27 missed questions account for 2.97% of losing combinations.](FREQUENCY.md)
 

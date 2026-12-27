@@ -2,22 +2,27 @@ name: Llama 3B integration
 
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Collect and verify all 200 calibration items
+        type: boolean
+        default: false
   push:
-    branches: [integration/three-billion]
+    branches: [integration/calibration-3b]
     paths:
-      - .github/workflows/llama-integration.yml
-      - veritas/llama_integration.py
-      - veritas/words_run.py
+      - veritas/llama_calibration.py
 
 permissions:
   contents: read
 
 jobs:
   integration:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/integration/calibration-3b' && !github.event.deleted)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: ${{ (github.event_name == 'push' || inputs.full) && 215 || 20 }}
     env:
       TOKENIZERS_PARALLELISM: 'false'
+      MODE: ${{ (github.event_name == 'push' || inputs.full) && 'calibration' || 'smoke' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -30,14 +35,14 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: numpy==2.5.5 onnxruntime==1.32.0 \
             tokenizers==1.0.1 duckdb==2.0.1 fsspec==2026.9.0 onnx==1.24.0
-      - name: Check the shortest and longest calibration prompts
+      - name: Run the selected Llama integration check
         shell: bash
         env:
           MODEL_URL: https://huggingface.co/onnx-community/Llama-3.2-3B-Instruct-ONNX/resolve/20a709c49b57c1bbd761a54344a8b5eb5ad8939c
           SOURCE_URL: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
         run: |
           set -euo pipefail
-          work="$RUNNER_TEMP/llama-smoke"
+          work="$RUNNER_TEMP/llama-$MODE"
           model="$work/model"
           source="$work/test.parquet"
           mkdir "$work" "$model"
@@ -72,12 +77,30 @@ jobs:
           fetch_checked "$MODEL_URL/onnx/model_int8.onnx_data" "$model/model_int8.onnx_data" 3213275136 \
             577825466bf6f8ed2bc8ff8ba9f7341e6d81cecf6e4256a10afacf3b50197872
 
-          python -B -m veritas.llama_integration \
-            --source "$source" --root "$model" --output "$work/check.json"
-          [[ -f "$work/check.json" && -s "$work/check.json" && ! -L "$work/check.json" ]]
+          if [[ "$MODE" == calibration ]]; then
+            python -B -m veritas.llama_calibration collect \
+              --source "$source" --root "$model" --output "$work/records"
+            python -B -m veritas.llama_calibration verify "$work/records" \
+              --source "$source" --export "$work/llama.jsonl" --report "$work/summary.json"
+            for file in "$work/llama.jsonl" "$work/summary.json"; do
+              [[ -f "$file" && -s "$file" && ! -L "$file" ]]
+            done
+          else
+            python -B -m veritas.llama_integration \
+              --source "$source" --root "$model" --output "$work/check.json"
+            [[ -f "$work/check.json" && -s "$work/check.json" && ! -L "$work/check.json" ]]
+          fi
       - uses: actions/upload-artifact@v6
-        if: success()
+        if: success() && env.MODE == 'smoke'
         with:
           name: llama-smoke
           if-no-files-found: error
           path: ${{ runner.temp }}/llama-smoke/check.json
+      - uses: actions/upload-artifact@v6
+        if: success() && env.MODE == 'calibration'
+        with:
+          name: llama-calibration
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/llama-calibration/llama.jsonl
+            ${{ runner.temp }}/llama-calibration/summary.json
