@@ -221,3 +221,19 @@ No incidence, quality, host speed or held-out claim follows.
 Bind the first successful Linux receipt to the input commitments. Replay
 the raw pair scores and the two integer-oracle checks on every release.
 首份 Linux 成功回执绑定原始输入承诺。每次复算同时检查原始分数及两次穷举结果。
+
+## Primary evaluation replay · 千题主轮复算
+
+The verified primary pair from protocol 4aa63b5 is a separate result.
+Keep the exact score archives, host timings and ordered digests, with no
+source text, local paths or keys. Check two SHA-256 commitments against the
+independent post-validation receipt. Offline replay reproduces unkeyed
+counts, both intervals, all 640 anchored rotations, the five fixed paired
+tests and aggregate conservation. Source-backed replay must also match
+all correctness transitions. Preserve protocol, cutoff and selection.
+Never pool process restarts. Compare the 1,000-item fixed wheel against
+the exact guard counting undetected strict losses on the same scores.
+
+主轮与校准、重开进程复测分别归档。主轮的两份原始档案均已完整验收，
+只保留得分、耗时与摘要。离线核对两份归档摘要、两类区间、轮转分布、
+既定检验和汇总关系。提供原始题库时逐项复算正确性转移。保持冻结方案不变。
