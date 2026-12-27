@@ -13,6 +13,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: python -B design_gate.py
+      - run: python -B -m veritas.browser_replay
       - run: python -B -m unittest discover -v
       - run: python -B -m veritas report q8.jsonl --baseline local.jsonl -o check.html
       - run: python -B -m veritas.study --help

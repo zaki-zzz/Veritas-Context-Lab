@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Decision stability · Veritas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23142f2d' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23d6eb83' stroke-width='3' d='m6 9 10 16 10-16M10 8h12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="tables.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="workbench.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap header">
+  <a class="wordmark" href="https://github.com/zaki-zzz/Veritas-Context-Lab">
+   <svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32"><path d="M5 9 16 26 27 9 M10 7H22"/></svg>
+   VERITAS <small>CONTEXT LAB</small>
+  </a>
+  <nav>
+   <button id="pairs"><span>01</span> <b data-zh="配对决策">Pairing</b></button>
+   <button id="layers"><span>02</span> <b data-zh="逐层极值">Layer maxima</b></button>
+  </nav>
+  <button id="lang" lang="zh">中文</button>
+ </div>
+</header>
+<main class="wrap">
+ <noscript>Enable JavaScript to replay the measurements. 请启用 JavaScript 运行离线复算。</noscript>
+ <div class="intro">
+  <div>
+   <p class="kicker" id="context"></p>
+   <h1 id="title"></h1>
+   <p id="description"></p>
+  </div>
+  <div class="controls" id="controls"></div>
+ </div>
+ <div class="bench">
+  <section class="sheet" aria-labelledby="chartTitle">
+   <div class="section-heading">
+    <h2 id="chartTitle"></h2>
+    <span class="mono" id="chartId"></span>
+   </div>
+   <div id="diagram"></div>
+   <div id="actionbar"></div>
+  </section>
+  <section class="sheet readout" aria-label="Selection" data-label-zh="当前选择">
+   <div id="details" aria-live="polite" aria-atomic="true"></div>
+   <div class="filebar">
+    <button id="save"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M9 2v9 M5 7l4 4 4-4 M2 11v4h14v-4"/></svg><span data-zh="导出复算记录">Save replay</span></button>
+    <span class="mono">JSON · SHA-256</span>
+   </div>
+   <output id="notice"></output>
+  </section>
+ </div>
+ <section class="sheet lower" id="lower"></section>
+ <details class="method" id="method">
+  <summary data-zh="数据来源、计算方法与复核命令">Sources, assumptions &amp; verification</summary>
+  <div id="notes"></div>
+ </details>
+ <footer><span data-zh="浏览器本地计算 · 无需模型">Local computation · No model required</span><a href="https://github.com/zaki-zzz/Veritas-Context-Lab/tree/main/stability" data-zh="查看源码 ↗">Source code ↗</a></footer>
+</main>
+</body>
+</html>

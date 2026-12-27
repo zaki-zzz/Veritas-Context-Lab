@@ -1,5 +1,7 @@
 # Can the same batch realize every maximum? · 同一批次能否同时给出各层最大值？
 
+[Trace row R02 across 462 batches](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&view=layers&row=2&batch=6) · [查看 R02 的 462 个可行批次](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&view=layers&row=2&batch=6)
+
 Three rows A=(1,0), B=(0,4), C=(5,0) enter a shared unsigned 8-bit quantizer. The first projection keeps only the second coordinate. The next layer reads that output. A batch of two containing A can have first-layer maximum 5 or second-layer maximum 4. It cannot have both. The first needs C and the second needs B. Add D=(5,4) and A,D realizes both. A tie can save a slot.
 
 三行 A=(1,0)、B=(0,4)、C=(5,0) 共用无符号 8 位量化尺度。第一层投影只取第二个坐标。固定 A 且每批两行，第一层取到最大值 5 需要 C，第二层取到 4 需要 B。两个条件分别可达，一起却不可达。再加 D=(5,4)，A 与 D 就能同时满足。并列极值会改变最少所需行数。

@@ -1,5 +1,7 @@
 # Veritas Context Lab · 大模型推理不变性与上下文实证实验室
 
+[**打开第 62 题交互复算**](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62) · 九轮覆盖了全部搭档，仍漏掉 135 套让首选落败的配对。[离线使用](stability/README.md)
+
 **完全相同的输入 Token ID、温度设为 0，为什么贪心解码仍会给出不同答案？**
 
 [200 道真实校准题](CALIBRATION.md) · 离线复算每题 945 种调度。

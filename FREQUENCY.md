@@ -1,5 +1,7 @@
 # How often does the leader lose? · 首选有多常落败？
 
+[Inspect all 945 matchings](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62) · [逐个检查第 62 题的 945 套配对](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62)
+
 **The fixed wheel missed 27 of 104 vulnerable questions. Those questions accounted for 924 of 31,143 losing schedules across the 200 INT8 items.** The first fraction (25.96%) weights each vulnerable question equally. The second (2.97%) weights each losing question–matching combination equally. Finding a counterexample and measuring its frequency answer different questions.
 
 **固定九轮漏掉了 104 道可落败题中的 27 道。这些题只占全部落败组合的 2.97%。** 前者按题计，后者给每个落败的“题目与配对方案”组合相同权重。第 1 题的首选 E 在 945 种方案中有 15 种严格落败。第 62 题的首选 B 有 135 种，约占七分之一。固定九轮都没发现。
