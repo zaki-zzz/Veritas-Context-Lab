@@ -23,7 +23,11 @@
     "results/replay/pairs/smol.jsonl": "d4f78fe7381fc44307a8282e211841c2fa23b7396feea5a254b147eb05a1d580",
     "results/replay/pairs/fp.jsonl": "951af29376791bed26caf8aea0813bc8bc6889e39388b2e6dcb0aba3beefdf7b",
     "evidence/mmlu-pro.tsv": "037310a130a584ebdd65981d8f4854cc4eb449f28ff33f7c949a979dddc99c9d",
-    "evidence/calibration-int8.jsonl": "31d71cb037364f82d5831ca93209b0323c0fc276bb51c73e41c045b7b8973928"
+    "evidence/calibration-int8.jsonl": "31d71cb037364f82d5831ca93209b0323c0fc276bb51c73e41c045b7b8973928",
+    "evidence/calibration-fp32.jsonl": "d453b43a0fb24479862b34af9dedf6af73b34c1cc21df5d1e554d33161627922",
+    "evidence/evaluation-v1.json": "363610305b5705d723f02e27ae6b4bbd69aeb97ff2c94736f84dbe0f7dcd2583",
+    "EVALUATION.md": "fbf553880014a15c4f691aa8d831dbd28a2a547a4c4efb6e8aa51d58d426ec0e",
+    "veritas/heldout.py": "064c6c7f9791b610a3398a432bfdc16fccd8812633ff01dfeb5c59d4a4e7898f"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -152,6 +156,36 @@
         "38": 1
       },
       "worst_ties": 0
+    },
+    "evaluation_lock": {
+      "fp32": {
+        "calls": 9400,
+        "cutoff_exact": null,
+        "elapsed_ms": 1260994,
+        "export": "fp",
+        "extra_range_abstentions": 0,
+        "initial_ties": 0,
+        "items": 200,
+        "loss_ci_ppm": [
+          0,
+          18276
+        ],
+        "median_ms": 6091.0,
+        "miss_ci_ppm": [
+          0,
+          18276
+        ],
+        "missed_by_wheel": 0,
+        "p95_ms": 7761,
+        "routed_on_calibration": null,
+        "sha256": "d453b43a0fb24479862b34af9dedf6af73b34c1cc21df5d1e554d33161627922",
+        "strict_losses": 0,
+        "wheel_misses": {
+          "0": 640
+        },
+        "worst_ties": 0
+      },
+      "lock": "363610305b5705d723f02e27ae6b4bbd69aeb97ff2c94736f84dbe0f7dcd2583"
     }
   }
 }

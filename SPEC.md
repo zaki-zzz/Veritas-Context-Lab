@@ -43,3 +43,13 @@ Before opening evaluation outcomes, validate the pinned source and manifest, the
 The calibration replay also evaluates all 640 anchored rotations as a sensitivity analysis. The fixed 0–9 wheel is primary. For each rotation count items with a strict loss missed by all nine schedules. Treat each question as one unit. Report two-sided exact 95% binomial intervals on the fixed-wheel miss count and the count of strict losses. The fitted route fraction describes this calibration set only.
 
 附加复算覆盖全部 640 套含相邻配对的轮转方案。主比较固定为 0 到 9 的初始次序。按题统计九轮都未发现的严格落败，并对固定轮转漏检数及严格落败数给出双侧 95% 精确二项区间。拟合所得回退比例仅描述校准样本。
+
+## Frozen evaluation v1 · 留出评估第一版
+
+Add the paired FP32 calibration as a separate control with identical tokens and independent process. Bind two cutoffs to the calibration receipts. Never transfer a threshold between exports. If no losses occur, that export has no estimated margin policy. The frozen evaluation order has SHA-256 b777ffaea1190704d9b14844269edb8357e0464e231809931f5b54de46340499 over the 1,000 token descriptors. Keep raw prompts, label answers and file paths out of records. A separate selection file binds the study design before first evaluation.
+
+将同词元的独立 FP32 进程列为校准对照。阈值绑定各自校准回执，禁止跨导出迁移。若无落败则不估计该导出的低边距策略。留出题顺序与词元摘要先锁定，不记录题面、答案或本机路径。首次留出运行前须冻结独立方案文件。
+
+Each fresh process collects the original 47 calls and ten one-row cached continuations per evaluation item. Alternate whether the ten calls run first or last by item parity. Require unmodified one-row and duplicated caches, matching first-edge repeat, finite scores and validated token commitments. Preserve nanosecond stage timings, checksums and ordering. A prefill or decode failure keeps the incomplete process separate. Log verified progress between atomic records. Only complete processes may enter aggregate analyses. Rerunning starts a new process and output directory.
+
+每个独立进程在每题 47 次调用外，再实测十次单行缓存续写。按题序奇偶交替先后。核对单行与双行缓存、首对重复、分数有效性及词元承诺。逐阶段保留纳秒计时和摘要。出错保留未完成进程，禁止拼接。仅完整进程可以汇总。重跑须用新进程和新目录。
