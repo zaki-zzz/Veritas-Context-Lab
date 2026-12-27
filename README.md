@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[Do row swaps explain the losses?](ORDERED.md) On 200 calibration items per export, each of three CPU runs found 0 changed logit digests in 9,000 pairs. The synthetic controls show when row order can matter.
+
 [All 945 schedules agree on each run. The two jobs still pick different answers.](CPU-REPEAT.md) Replay 40 tables from two prompts with `python -B -m veritas.cpu_evidence`.
 
 [B keeps A as its partner and still loses](ROW-EXCHANGES.md) · On item 100 only two other pairs change. Run `python -m veritas.row_exchanges --item 100` to inspect both scores.

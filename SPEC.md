@@ -323,6 +323,47 @@ used to claim reduced inference cost.
 分开报告漏掉可达首选与任何配对均无法恢复单条首选的情形。只读已发布分数，
 不用标准答案，不合并复测，不增加确认性检验，不据此推断服务时延。
 
+## Both orders within each pair · 双向行位
+
+2026-12-27. [Abbas et al.](https://arxiv.org/abs/2611.32848) cover batch
+composition and padding. [Kasa et al.](https://arxiv.org/abs/2610.09111)
+analyze serving context. [Representative sets](https://arxiv.org/abs/1304.4626)
+provide the combinatorial background. The earlier Q5 control reversed a few
+schedules. The fixed-row exchange study used one orientation per pair.
+Here the question is whether measuring the other orientation changes the
+worst feasible lead or reveals additional strict losses on the same prefix.
+This follow-up was planned after the fixed-order and CPU results.
+
+Use all 200 calibration items in the original order per export. Independent
+Linux jobs for Qwen INT8, Qwen FP32 and SmolLM2 INT8. Keep the frozen token
+digests, model files, 5/1 threads and runtime. Record CPU model and selected
+flags. One model session per job. No answer key or host identifiers. For
+each item prefill once, duplicate its cache, measure both directions of each
+of 45 pairs and repeat the first edge of each block. Odd items use forward
+then reverse, even items reverse then forward. Each block uses the previous
+lexicographic order on odd items and its reversal on even items. Normalize
+reverse outputs to original candidate IDs before recording. 93 calls per
+item, 18,600 calls per complete job. Check prefix, cache, repeated pair,
+input and process IDs. Reject incomplete or mixed archives. Preserve failures.
+
+Keep the reference winner from adjacent pairs with the lower index first
+(ties to the lower index). Compare the minimum lead across all 945 original
+matchings with the minimum across all 30,240 oriented matchings. Report
+strictly negative minima, zeros, new losses and changed minima separately
+per export. Compare all 9,000 edge pairs per export after aligning labels,
+separating changed output digests from changed conditional scores. No
+pooling or inference about other hardware. Two outputs of one edge must
+come from the same orientation. A witness must contain the selected oriented
+edge and cover each candidate exactly once. Check the quadratic solver
+against exact enumeration. Include a deliberately asymmetric unit example
+even if the runtime is symmetric.
+
+三种导出分别覆盖原来的 200 道校准题。同一次前缀计算下，45 对各测正反两个
+行序，各重放首对。按候选编号对齐输出，分开报告完整输出摘要和条件分数的
+变化。对原相邻配对首选，比较 945 套与 30,240 套配对下的最坏领先值。
+同一对内的两个分数必须来自同一个方向。严格落败、并列边界、新增落败和
+最坏差值变化分别统计。用独立枚举复核每个结果。各任务独立报告。
+
 ## Crossed CPU repeat · 交叉复测
 
 2026-12-27. [Ronan](https://arxiv.org/abs/2612.01085) studies GPU evaluation
@@ -427,3 +468,30 @@ the 1,000-item evaluation. No threshold or evaluation lock changes.
 八种交集，严格落败与九轮漏检分开统计。前两套配置的投影须与已验证的双模型
 结果一致。单独检查各配置边际计数，允许零次变化。真实答案只在复算时参与，
 仅保留校准结果和汇总。千题留出方案及其阈值保持不变。
+
+### Ordered-pair replay · 双向行序复算
+
+Bind the three LF archives to their own hashes and export names. Each one
+must contain the original 200 calibration IDs and 90 measured directions
+per item, plus the two repeats. Recompute both signed minima per item,
+validate the witnesses and report exact per-export counts separately from
+the synthetic controls. A different partner is a different intervention
+from changing row order within an otherwise identical pair.
+
+三份回执逐一绑定摘要、模型和 200 个原始校准编号。逐题核对 90 个实测方向和
+两个重复调用，重算两组最坏分差并核验见证。分别报告每份导出的实测数据，
+区分更换搭档与同一对换行，保留非对称的合成对照。
+
+**Exploratory comparison added after collection.** Hold row order fixed.
+For each export, compare its earlier calibration archive with just the
+forward block of the new job. Require equal model metadata and input
+commitments, different process IDs, all 200 items and all 945 matchings.
+Report prefix and cache changes before pairing, changes to the adjacent
+winner, and items with any changed winner. The score tables here have no
+top ties. Stop on a top tie instead of silently applying an index rule.
+Earlier jobs lack CPU metadata. Neither host identity nor a causal
+effect of precision can be recovered from these pairs of jobs.
+
+跨任务对照为采集后追加。按同一导出和相同输入对齐，只比较小编号在前的块。
+先核对前缀和缓存，再逐题核对相邻配对及全部 945 种配对的首选。
+这里限定首位无并列的档案，有并列则停止。缺少早期 CPU 记录，不能推断硬件或精度的因果作用。
