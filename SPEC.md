@@ -16,6 +16,31 @@ Run `python reproduce.py` from the repository root with Python 3.10+ and the sta
 
 Python 3.10+ 标准库即可在仓库根目录离线复算。每次公开宣传前须复核原始来源并在对应提交重新执行推广检查。
 
+## Primary fallback witnesses · 主轮回退分歧
+
+Review dated 2026-12-27. [Kasa et al., Appendix B.22](https://arxiv.org/html/2610.09111v1)
+already study canonical recomputation for low margins. Our [calibration viewer](stability/README.md)
+already enumerates schedules. This separate post hoc diagnostic explains every
+disagreement between independent extrema and the exact margin rule in the
+published primary INT8 archive. Count the same questions on both sides. Each
+unnecessary route under the bound must have a pair of incompatible extreme
+edges, a strictly positive feasible minimum, and a matching attaining it. Record
+whether the adjacent and one-row choices agree. Break ties between identical
+extrema by the tuple order of score, candidate and partner, choosing the
+smallest tuple for the minimum and largest for the maximum. This describes
+one witness per question. The three overlap counts depend on this choice.
+
+Bind the local bilingual page to the archive SHA-256. Project the two terms
+of each endpoint exactly onto the common binary integer lattice. Compare
+all 945 schedules per discrepancy in the browser with offline enumeration.
+Keep prompts, keys and nonprimary runs out. No changes to the evaluation lock,
+prior calibration interface, models or test family. No latency interpretation.
+
+仅解释已公开 INT8 主轮的回退分歧。独立界把同一候选排给两个搭档时，列出冲突的
+两条边和实际达到最差值的完整配对。按分数、候选、搭档的元组顺序选一组极值，
+重合类型计数以此约定为准。离线页逐题重算 945 套配对，按题汇总，保留原档案摘要。
+不读取答案、题干和复测，不新增确认性检验，也不据此估计推理加速。
+
 ## Experimental envelope · 实验性包络
 
 `python -m veritas.scale_envelope` shows a counterexample and [the protocol](MATCHING.md) specifies the supported one-layer calculation. A strict gap certifies the given bounds. Overlap means unresolved. Treat data from a new runtime as a separate measurement.
