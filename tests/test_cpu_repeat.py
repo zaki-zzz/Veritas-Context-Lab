@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 from unittest.mock import patch
 
-from tests.test_int8_control import sample
+from tests.test_int8_control import clipped_pairs, sample
 from veritas import cpu_repeat as r
 
 
@@ -23,6 +23,41 @@ def lane(number):
 
 
 class Repeat(unittest.TestCase):
+    def test_archived_lanes(self):
+        from fractions import Fraction
+        from veritas.cpu_evidence import replay
+        data = replay()
+        self.assertEqual(data["between"]["comparisons"], 20)
+        self.assertEqual(data["between"]["changed_winners"], 15 * 945)
+        for lane in (1, 2):
+            raw = r.read((r.llama.ROOT / f"cpu-repeat-{lane}.json").read_bytes())
+            for run in raw["runs"]:
+                high = run["probe"]["extreme"]
+                expected = (clipped_pairs("extreme") if lane == 1 and run["precision"] == "default"
+                            else high["reference"])
+                self.assertEqual(high["observed"], expected)
+                self.assertEqual(run["probe"]["safe"]["errors"], 0)
+                for record in run["records"]:
+                    self.assertGreater(Fraction(r.endpoint(record)[0]["worst"]), 0)
+        for result in data["lanes"].values():
+            self.assertEqual(len(result["control_errors"]), 8)
+            self.assertEqual(sum(c["comparisons"] for c in result["comparisons"].values()), 30)
+            self.assertEqual(len(result["scores"]), 4)
+            for tally in result["scores"].values():
+                self.assertEqual(sum(tally[k] for k in ("smoke", "calibration", "unmatched")), 5)
+                self.assertEqual(sum(n for k, n in tally.items() if k.startswith("winner_")), 5)
+
+    def test_receipt_hash(self):
+        from veritas import cpu_evidence
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "cpu-run.json").write_bytes((r.llama.ROOT / "cpu-run.json").read_bytes())
+            (root / "cpu-repeat-1.json").write_bytes(b"{}")
+            with patch.object(cpu_evidence, "ROOT", root), self.assertRaisesRegex(ValueError, "receipt hash"):
+                cpu_evidence.replay()
+
     def test_balanced(self):
         a, b = lane(1), lane(2)
         b["runs"][1]["probe"]["extreme"]["observed"][0] += 1

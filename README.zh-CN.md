@@ -1,6 +1,6 @@
 # Veritas Context Lab · 大模型推理不变性与上下文实证实验室
 
-[为什么 945 种配对的首选都变了？](CPU-REPEAT.md) 用 `python -B -m veritas.cpu_repeat history` 复算两道重复题。
+[同一张表上的 945 种配对全部同意，换个任务却选了另一个答案。](CPU-REPEAT.md) 用 `python -B -m veritas.cpu_evidence` 复算两道题的 40 张表。
 
 [B 一直和 A 同批，为什么还是输了？](ROW-EXCHANGES.md) 第 100 题只交换另外两对搭档。运行 `python -m veritas.row_exchanges --item 100` 查看两套配对和分数。
 

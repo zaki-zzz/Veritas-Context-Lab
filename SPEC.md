@@ -356,6 +356,24 @@ the operator responsible. Preserve the old records and primary experiment.
 另用有精确整数答案的小矩阵记录计算差异。只保留处理器型号和指定指令特征，
 不保存设备标识、原题、答案或权重。两题只做定点诊断，不外推发生率。
 
+### Replay both CPU receipts · 双路回执复核
+
+Archive both complete jobs from the same frozen commit. Bind each raw
+receipt to its lane and SHA-256. Report the number of differing score
+tables, prefix and cache digests, adjacent winners and schedule winners
+for every predeclared contrast. Count complete score-table matches to each
+historical job separately for each item and setting. Mark unmatched tables
+explicitly. Keep the control error counts and top ties. The 945 schedules
+share scores and cannot be treated as independent replicates.
+
+As a post-run diagnostic, compare every high-amplitude control vector
+against both exact sums and simulated adjacent-product signed 16-bit
+saturation. Do not infer the model's execution path from a separate graph.
+
+两路完整入档，逐项比对原记录。按题和精度设置归类，未匹配也计入分母。
+分别记录前缀、缓存、分数、首选与整数对照的变化。调度共用分数，不能视作独立试验。
+事后将全部高幅度对照输出与精确和及相邻两项的有符号 16 位饱和模拟逐一比对。
+
 ## Archived 3B results and two-run contrast · 3B 校准归档与双次对照
 
 Review 2026-12-27. [Existing run-to-run noise analysis](https://arxiv.org/abs/2612.01085)

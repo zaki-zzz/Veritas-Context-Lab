@@ -81,7 +81,11 @@
     "evidence/calibration-llama.jsonl": "166afedd019b9889b150438a5115a3626dac5b157ed33db297fc438e11e9d5a4",
     "evidence/llama-summary.json": "c66c48156810184c5997db9b1e855a59be4dd8d0fd7df9ed1104c53b6ea39328",
     "veritas/int8_control.py": "214bfd167d8b7d49edada6fade0ce8bf3171b4e4fbe926ceeaec4e6095f9f55e",
-    "veritas/cpu_repeat.py": "1202e84439ed252b78bec45179aa81d345dbe28f3f1af673946c5f7a66184b22"
+    "veritas/cpu_repeat.py": "1202e84439ed252b78bec45179aa81d345dbe28f3f1af673946c5f7a66184b22",
+    "veritas/cpu_evidence.py": "a3b9e2d842306e4f2f55f95cd87bb72e5935b62682e521d08d2faf5178faacf2",
+    "evidence/cpu-repeat-1.json": "3cd861670067a6d88f1c31cec28e330bcee431cd75ac3c03a08c078f3098a346",
+    "evidence/cpu-repeat-2.json": "1c44dd27af76e3b27933882e6afe5c786b924d579ce238564ccfe86f3e5df650",
+    "evidence/cpu-run.json": "239c1c9ebd2e1684f3cbb8b35576affc503cb843dc00b4d080d852c1672ac10d"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -1113,6 +1117,235 @@
           "changed_winners": 945
         }
       }
-    ]
+    ],
+    "cpu_evidence": {
+      "lanes": {
+        "1": {
+          "cpu": {
+            "flags": [
+              "avx",
+              "avx2",
+              "fma"
+            ],
+            "model": "AMD EPYC 7763 64-Core Processor"
+          },
+          "comparisons": {
+            "within": {
+              "comparisons": 4,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "process": {
+              "comparisons": 8,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "order": {
+              "comparisons": 8,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "precision": {
+              "comparisons": 10,
+              "scores_changed": 10,
+              "prefix_changed": 10,
+              "cache_changed": 10,
+              "adjacent_changed": 10,
+              "changed_winners": 9450,
+              "changed_reference": 100,
+              "changed_conditionals": 900
+            }
+          },
+          "scores": {
+            "default-S": {
+              "smoke": 5,
+              "winner_G": 5
+            },
+            "default-L": {
+              "smoke": 5,
+              "winner_D": 5
+            },
+            "1-S": {
+              "unmatched": 5,
+              "winner_F": 5
+            },
+            "1-L": {
+              "unmatched": 5,
+              "winner_B": 5
+            }
+          },
+          "top_ties": 0,
+          "control_errors": [
+            {
+              "safe": 0,
+              "extreme": 12
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 12
+            },
+            {
+              "safe": 0,
+              "extreme": 12
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 12
+            }
+          ]
+        },
+        "2": {
+          "cpu": {
+            "flags": [
+              "amx_int8",
+              "avx",
+              "avx2",
+              "avx512_vnni",
+              "avx512bw",
+              "avx512f",
+              "avx_vnni",
+              "fma"
+            ],
+            "model": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "comparisons": {
+            "within": {
+              "comparisons": 4,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "process": {
+              "comparisons": 8,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "order": {
+              "comparisons": 8,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            },
+            "precision": {
+              "comparisons": 10,
+              "scores_changed": 0,
+              "prefix_changed": 0,
+              "cache_changed": 0,
+              "adjacent_changed": 0,
+              "changed_winners": 0,
+              "changed_reference": 0,
+              "changed_conditionals": 0
+            }
+          },
+          "scores": {
+            "default-S": {
+              "calibration": 5,
+              "winner_B": 5
+            },
+            "default-L": {
+              "calibration": 5,
+              "winner_B": 5
+            },
+            "1-S": {
+              "calibration": 5,
+              "winner_B": 5
+            },
+            "1-L": {
+              "calibration": 5,
+              "winner_B": 5
+            }
+          },
+          "top_ties": 0,
+          "control_errors": [
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            },
+            {
+              "safe": 0,
+              "extreme": 0
+            }
+          ]
+        }
+      },
+      "between": {
+        "comparisons": 20,
+        "scores_changed": 20,
+        "prefix_changed": 20,
+        "cache_changed": 20,
+        "adjacent_changed": 15,
+        "changed_winners": 14175,
+        "changed_reference": 200,
+        "changed_conditionals": 1800
+      }
+    }
   }
 }
