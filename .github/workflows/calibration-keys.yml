@@ -50,7 +50,9 @@ jobs:
         with:
           python-version: '3.12'
       # DuckDB uses fsspec when scanning the exact in-memory bytes of the pinned file.
-      - run: python -I -m pip install --no-cache-dir --only-binary=:all: --no-deps duckdb==2.0.1 fsspec==2026.9.0
+      - name: Install the Parquet reader
+        run: |
+          python -I -m pip install --no-cache-dir --only-binary=:all: --no-deps duckdb==2.0.1 fsspec==2026.9.0
       - name: Verify 200 calibration items against the pinned MMLU-Pro source
         shell: bash
         env:
