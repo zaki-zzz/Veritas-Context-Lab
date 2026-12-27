@@ -17,7 +17,7 @@ def measure(run, row, meta):
     return decode_pairs(run, row, meta, run(prefix, save=True))
 
 
-def decode_pairs(decode, row, meta, cached):
+def decode_pairs(decode, row, meta, cached, *, adjacent=False):
     import numpy as np
     x, state = cached
     del cached
@@ -35,6 +35,8 @@ def decode_pairs(decode, row, meta, cached):
                 *map(digest, out[:, 0])]
 
     order = list(combinations(range(10), 2))
+    if adjacent:
+        order = [(i, i+1) for i in range(0, 10, 2)]
     if meta["index"] % 2 == 0:
         order.reverse()
     record["pairs"] = [edge(*key) for key in order]
@@ -43,7 +45,7 @@ def decode_pairs(decode, row, meta, cached):
     return record
 
 
-def setup(name, root):
+def setup(name, root, *, precision=False):
     import numpy as np
     import onnxruntime as ort
     import tokenizers
@@ -55,6 +57,9 @@ def setup(name, root):
     check((np.__version__, ort.__version__, tokenizers.__version__) ==
           (env["numpy"], env["ort"], env["tokenizers"]), "environment")
     tok = tokenizers.Tokenizer.from_file(str(tokpath)).compile()
+    if precision:
+        check(name == "qwen" and precision is True, "precision study export")
+        return env, m, tok, runner(m, path, x64_precision=True)
     return env, m, tok, runner(m, path)
 
 

@@ -1,0 +1,86 @@
+name: Qwen adjacent precision
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/adjacent-precision]
+    paths:
+      - veritas/adjacent_precision.py
+      - .github/workflows/adjacent-precision.yml
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [1, 2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      LANE: ${{ matrix.lane }}
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install CPU inference and Parquet wheels
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: \
+            numpy==2.5.5 onnxruntime==1.32.0 tokenizers==1.0.1 duckdb==2.0.1 fsspec==2026.9.0 onnx==1.24.0
+      - name: Compare default and precision sessions on the same host
+        shell: bash
+        env:
+          QWEN_URL: https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e
+          SOURCE_URL: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/ordered.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          model="$work/model"
+          source="$work/test.parquet"
+          out="$RUNNER_TEMP/adjacent-$LANE"
+          mkdir -- "$model" "$out"
+
+          # Never log redirect URLs, which may carry temporary signatures.
+          fetch_checked() {
+            local url=$1 dest=$2 bytes=$3 digest=$4
+            if ! curl -q --silent --fail --location --proto '=https' --proto-redir '=https' \
+              --connect-timeout 15 --max-time 420 --retry 2 --retry-max-time 480 \
+              --max-filesize "$bytes" --output "$dest" "$url"; then
+              echo "Download failed for ${dest##*/}" >&2
+              exit 1
+            fi
+            if [[ $(stat --format=%s -- "$dest") != "$bytes" ]]; then
+              echo "Size mismatch for ${dest##*/}" >&2
+              exit 1
+            fi
+            if ! printf '%s  %s\n' "$digest" "$dest" | sha256sum --check --status; then
+              echo "SHA-256 mismatch for ${dest##*/}" >&2
+              exit 1
+            fi
+          }
+
+          fetch_checked "$SOURCE_URL" "$source" 4144185 \
+            0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8
+          fetch_checked "$QWEN_URL/tokenizer.json" "$model/tokenizer.json" 7031673 \
+            a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf
+          fetch_checked "$QWEN_URL/onnx/model_quantized.onnx" "$model/model_quantized.onnx" 512096557 \
+            41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100
+          python -B -m veritas.adjacent_precision collect --lane "$LANE" \
+            --root "$model" --source "$source" --output "$out/receipt.json"
+          python -B -m veritas.adjacent_precision verify "$out/receipt.json"
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: adjacent-${{ matrix.lane }}
+          if-no-files-found: error
+          path: ${{ runner.temp }}/adjacent-${{ matrix.lane }}/receipt.json

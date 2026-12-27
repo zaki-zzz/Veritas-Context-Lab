@@ -35,7 +35,7 @@ def runner(name, path, *, x64_precision=False):
     opts.intra_op_num_threads=5
     opts.inter_op_num_threads=1
     if x64_precision:
-        check(name == "llama3b" and x64_precision is True, "precision study scope")
+        check(name in ("llama3b", "qwen") and x64_precision is True, "precision study scope")
         opts.add_session_config_entry("session.x64quantprecision", "1")
     session=ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
     check(session.get_providers()==["CPUExecutionProvider"], "provider")
