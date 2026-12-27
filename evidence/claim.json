@@ -54,7 +54,11 @@
     "evidence/smol-inputs.json": "d835df500d26c28766fdf827a5431c60e72fae70360d473013c5741cca3abf9e",
     "evidence/calibration-smol.jsonl": "157e43722a1ada186c23f6209d83fb91dd5eee845c440ffe969e0dc1865581e8",
     "evidence/smol-summary.json": "aa282015b4917a49f53acc22687cdc6f0e704c04821162a278db8009dbfb5616",
-    "veritas/family_comparison.py": "84f3a38c5209c5a0f3450e2d190f587495ef6e603d782d91bb69693250d0a607"
+    "veritas/family_comparison.py": "84f3a38c5209c5a0f3450e2d190f587495ef6e603d782d91bb69693250d0a607",
+    "evidence/llama-inputs.json": "7e47b4a0e00f0ce8d35adc9f4583243267f57289847142ba5eb07409466c2dfe",
+    "evidence/llama-layout.json": "54064fdb5e15a482c4638c71b26a9e4fa647a75fd38506e77764a888a781715f",
+    "veritas/llama_integration.py": "ae47b4ee88bbb7f99f93c26617fb847c563472b18051d898cb143d1fbeaf5e64",
+    "veritas/words_run.py": "1d950addbf85fe79bf5b58ea3ff691f1ad104ee753caae77b0474b8c442b5a6d"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -427,6 +431,20 @@
           "smol_only": 24
         }
       }
-    }
+    },
+    "llama_boundaries": [
+      {
+        "index": 167,
+        "input": "c6a13377d7d22b087d25d5be58702721b3dde5cf24fcaa3feebbc60a18f97bc6",
+        "length": 48,
+        "qid": 2463
+      },
+      {
+        "index": 99,
+        "input": "357d5809aa79f084f89a9bffc6a58acc3447b93fc63f144ddeca875bf247a9bf",
+        "length": 670,
+        "qid": 11408
+      }
+    ]
   }
 }

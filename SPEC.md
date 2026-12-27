@@ -199,3 +199,21 @@ optional pinned source additionally verifies all correctness counts.
 固定九轮漏检在两个配置的交集、两侧独有数及均未发生数。平局单列。
 跨环境差异仅作描述，保持原阈值和留出实验不变。离线复算检查统计恒等式，
 指定原始题库后再核对全部正确性计数。
+
+## 3B integration boundary · 3B 兼容性边界
+
+Exercise the existing pair scorer on the pinned onnx-community
+Llama-3.2-3B-Instruct-ONNX INT8 CPU graph. Validate file hashes, graph I/O
+and both input commitments before inference. For this integration test use
+exactly the shortest and longest *calibration* prompt by token count,
+first index on ties. Require a complete 47-call record for each, immutable
+cache digests and byte-identical repeated scores. Cross-check the target
+margin and witness against all 945 matchings. Uploaded files may only
+contain metadata, aggregate checks, input digests and scores. Do not
+redistribute the model. This test measures compatibility at two lengths.
+No incidence, quality, host speed or held-out claim follows.
+
+固定 3B 计算图、权重、分词和两组输入承诺。只选择校准集中最短、最长提示各一题，
+等长取最前题号。每题验证完整的 47 次调用、缓存不变、首对复测及 945 套配对下的
+最差分差和反例。只上传元数据、摘要、核验结果和分数，不分发模型。两点兼容性测试
+不用于估计发生率或准确率。保持原有执行配置和千题留出流程不变。
