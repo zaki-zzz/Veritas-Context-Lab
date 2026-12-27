@@ -1,5 +1,7 @@
 # Veritas Context Lab · 大模型推理不变性与上下文实证实验室
 
+[为什么 945 种配对的首选都变了？](CPU-REPEAT.md) 用 `python -B -m veritas.cpu_repeat history` 复算两道重复题。
+
 [B 一直和 A 同批，为什么还是输了？](ROW-EXCHANGES.md) 第 100 题只交换另外两对搭档。运行 `python -m veritas.row_exchanges --item 100` 查看两套配对和分数。
 
 [逐题复算 14 次回退分歧](https://zaki-zzz.github.io/Veritas-Context-Lab/fallback.html) · [另存离线网页](https://raw.githubusercontent.com/zaki-zzz/Veritas-Context-Lab/main/fallback.html)。试试第 473 题，B 无法同时与 D 和 C 配对。

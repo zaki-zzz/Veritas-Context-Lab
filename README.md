@@ -1,5 +1,7 @@
 # Veritas Context Lab
 
+[Why did all 945 schedules switch winners?](CPU-REPEAT.md) Compare the two shared inputs with `python -B -m veritas.cpu_repeat history`.
+
 [B keeps A as its partner and still loses](ROW-EXCHANGES.md) · On item 100 only two other pairs change. Run `python -m veritas.row_exchanges --item 100` to inspect both scores.
 
 [Replay the 14 fallback disagreements](https://zaki-zzz.github.io/Veritas-Context-Lab/fallback.html?lang=en) · [Download the offline page](https://raw.githubusercontent.com/zaki-zzz/Veritas-Context-Lab/main/fallback.html). On item 473, B cannot take D and C as partners at the same time.
