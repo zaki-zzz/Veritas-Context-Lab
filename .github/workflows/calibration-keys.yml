@@ -21,6 +21,9 @@ on:
       - veritas/family_comparison.py
       - evidence/smol-inputs.json
       - evidence/smol-summary.json
+      - evidence/llama-*.json
+      - veritas/llama_*.py
+      - veritas/row_exchanges.py
       - veritas/cohort.py
       - veritas/heldout.py
       - veritas/loss_frequency.py
@@ -46,6 +49,9 @@ on:
       - veritas/family_comparison.py
       - evidence/smol-inputs.json
       - evidence/smol-summary.json
+      - evidence/llama-*.json
+      - veritas/llama_*.py
+      - veritas/row_exchanges.py
       - veritas/cohort.py
       - veritas/heldout.py
       - veritas/loss_frequency.py
@@ -95,3 +101,9 @@ jobs:
             grep -Fx 'Source-backed Smol calibration counts verified.'
           python -B -m veritas.primary_replay --source "$file" |
             grep -Fx 'Source-backed primary pair verified.'
+          python -B -m veritas.llama_replay --source "$file" |
+            python -I -c 'import json, sys
+          result = json.load(sys.stdin)
+          if result.get("answer_key_checked") is not True or result["calibration"]["items"] != 200:
+              sys.exit("Missing 3B answer-key check")
+          print("Source-backed 3B calibration counts verified.")'
