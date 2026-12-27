@@ -183,3 +183,41 @@ on archived terms. No model emitted the hybrids.
 仅换字母项能得到新首选的有 79 题，仅换换行项能做到的有 29 题，任换一项
 均可的有 5 题，两种单项替换都做不到的有 78 题。这只说明归档分数如何决定
 答案。混合分数没有经过模型实测，也无法定位发生差异的算子。
+
+## Four fresh processes on each host · 各四个新进程
+
+[Collection revision](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/cd3668acf02b69839b1acdc039b3d88e10c37648) · [Jobs](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52124643079) · [Receipt hashes](evidence/adjacent-run.json)
+
+Hold Qwen INT8, 200 calibration inputs and the adjacent pairs fixed.
+Start four processes in order D P P D. D leaves the runtime at default.
+P sets `session.x64quantprecision` to 1. Each row below costs 5,600 model
+calls and eight separate arithmetic probes. Columns count questions.
+
+| Job and raw scores | D vs P twice | D repeat | P repeat | vs Windows calibration | vs ordered forward |
+|---|---:|---:|---:|---:|---:|
+| [Xeon Platinum 8370C](evidence/adjacent-1.json) | 0 / 0 | 0 | 0 | 78 | 193 |
+| [EPYC 9V45](evidence/adjacent-2.json) | 0 / 0 | 0 | 0 | 78 | 193 |
+
+The last two columns apply to each process separately. Both jobs reported
+AVX-512 VNNI. In each job every setting and repeat contrast matched at the
+letter and newline scores, aligned output digests, prefix and cache. There
+were no top ties. Both amplitudes of the isolated integer product agreed
+with exact arithmetic each time. A post hoc comparison across the jobs
+also matched on every one of these score fields for like process slots.
+
+These runs do not explain the earlier 191 changes. The Linux ordered
+archive ran on an EPYC 7763 with different reported flags. The original
+Windows process and these Linux jobs also differ in environment and
+call sequence. Fixed D P P D order leaves time-dependent effects possible.
+The [runtime setting](https://github.com/microsoft/onnxruntime/blob/v1.32.0/include/onnxruntime/core/session/onnxruntime_session_options_config_keys.h)
+does not establish which kernel the graph used.
+
+    python -B -m veritas.adjacent_precision verify evidence/adjacent-1.json
+    python -B -m veritas.adjacent_precision verify evidence/adjacent-2.json
+
+两个任务均固定同一批 200 道校准题与五组相邻配对，按默认、开启、开启、默认
+启动四个独立进程。每个进程相对旧 Windows 校准档改变 78 题，相对较新的
+Linux 正向记录改变 193 题。所有同机对照均无分数与摘要差异。追加的跨任务
+同序号比较也完全一致。两台机器均报告支持 AVX-512 VNNI，独立矩阵对照没有
+偏差。旧档的机器环境、配对调用次数和执行顺序不同。不能归因于具体指令或
+算子。未改变千题留出实验、五项比较或所用阈值。

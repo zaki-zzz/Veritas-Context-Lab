@@ -549,3 +549,22 @@ calibration contrasts. No key joins, no new questions or new model calls.
 
 分别枚举两轮可达的首选集合。区分各自重配仍不相交、只需一轮改变、两轮都须
 改变。另做固定相邻配对的字母项与换行项互换，只解释已存分数的运算结果。
+
+### Replay the two adjacent jobs · 两组同机对照复算
+
+Bind both complete Linux jobs to the collection revision, artifact digests
+and exact bytes. Replay four fresh processes in each job and require eight
+distinct process IDs, complete coverage, validated controls and a separate
+summary for each job. Keep the earlier and ordered archives fixed and
+compare only the five adjacent pairs in their forward order. Retain score
+changes even when the top set does not change. No pooling, exclusions or
+changes to the primary evaluation.
+
+核对两份完整档案与首次采集的提交、工件摘要及文件字节。八个进程各自绑定
+原始输入和运行条件。每个任务分别复算两组设置差异与两次同设置复测。
+
+Exploratory addition after both jobs completed. Compare like process
+slots between jobs on the same input order. Require exact agreement of
+prefix and cache digests, all label and newline scores, per-candidate
+output digests and winner sets with the archived contrast counts.
+追加核对两台机器同序号进程的分数及摘要，按进程分别报告。

@@ -1,3 +1,4 @@
 evidence/primary-*.jsonl text eol=lf
 evidence/calibration-llama.jsonl text eol=lf
 evidence/ordered-*.jsonl text eol=lf
+evidence/adjacent-*.json text eol=lf

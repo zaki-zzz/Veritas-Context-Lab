@@ -97,7 +97,10 @@
     "veritas/pair_run.py": "937e855741863ba9c32bbfc8eae42e45d209d03677d9e5fbcd64209efb41f24a",
     "veritas/adjacent_precision.py": "17a5152d424beb16a8c9d90750de00609543db4466f0fa8ea68bbd5a73d81891",
     ".github/workflows/adjacent-precision.yml": "947c9a838fad15ff5d21e19769dcf65f78f52df7043c19907e84720ef4ca91ee",
-    "veritas/job_overlap.py": "d6a9f1f9a07b2a85d101122b3685774a5be5247bf8645bdda8b041bbc5e7f22e"
+    "veritas/job_overlap.py": "d6a9f1f9a07b2a85d101122b3685774a5be5247bf8645bdda8b041bbc5e7f22e",
+    "evidence/adjacent-run.json": "27f1a3da65a2f4568bbb7b9be639c221b283afcf4b3a394fb7e3c3a4aedf7b01",
+    "evidence/adjacent-1.json": "20c043a44930c8561a70bf2e6496503df91d0321c1c73c56c07c22477a6bc5d8",
+    "evidence/adjacent-2.json": "8018d572617a274d90af767e5f605e6894eb4e91b41574a9330084245e25f93c"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -1613,6 +1616,317 @@
           "neither": 0
         }
       }
-    }
+    },
+    "precision_jobs": [
+      {
+        "calibration": [
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          }
+        ],
+        "calls": 5600,
+        "contrasts": {
+          "0:1": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "0:3": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "1:2": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "3:2": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          }
+        },
+        "controls": [
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          }
+        ],
+        "cpu": {
+          "flags": [
+            "avx",
+            "avx2",
+            "avx512_vnni",
+            "avx512bw",
+            "avx512f",
+            "fma"
+          ],
+          "model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+        },
+        "lane": 1,
+        "ordered": [
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          }
+        ],
+        "stable_switch": 0,
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "calibration": [
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          },
+          {
+            "cache": 193,
+            "letters": 199,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 199,
+            "scores": 200,
+            "top": 78
+          }
+        ],
+        "calls": 5600,
+        "contrasts": {
+          "0:1": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "0:3": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "1:2": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          },
+          "3:2": {
+            "cache": 0,
+            "letters": 0,
+            "newline": 0,
+            "outputs": 0,
+            "prefix": 0,
+            "scores": 0,
+            "top": 0
+          }
+        },
+        "controls": [
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          },
+          {
+            "extreme": 0,
+            "safe": 0
+          }
+        ],
+        "cpu": {
+          "flags": [
+            "avx",
+            "avx2",
+            "avx512_vnni",
+            "avx512bw",
+            "avx512f",
+            "avx_vnni",
+            "fma"
+          ],
+          "model": "AMD EPYC 9V45 96-Core Processor"
+        },
+        "lane": 2,
+        "ordered": [
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          },
+          {
+            "cache": 200,
+            "letters": 200,
+            "newline": 200,
+            "outputs": 200,
+            "prefix": 200,
+            "scores": 200,
+            "top": 193
+          }
+        ],
+        "stable_switch": 0,
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
   }
 }
