@@ -1,0 +1,32 @@
+{
+  "fp32": {
+    "correct_events": 24570,
+    "correct_to_wrong_events": 0,
+    "correct_to_wrong_items": 0,
+    "initial_correct": 26,
+    "only_wrong_to_wrong_items": 0,
+    "same_schedule_max_correct": 26,
+    "same_schedule_min_correct": 26,
+    "top_tie_events": 0,
+    "wheel_missed_key_change_items": 0,
+    "winner_change_items": 0,
+    "wrong_to_correct_events": 0,
+    "wrong_to_correct_items": 0,
+    "wrong_to_other_wrong_events": 0
+  },
+  "int8": {
+    "correct_events": 22264,
+    "correct_to_wrong_events": 1542,
+    "correct_to_wrong_items": 10,
+    "initial_correct": 22,
+    "only_wrong_to_wrong_items": 82,
+    "same_schedule_max_correct": 28,
+    "same_schedule_min_correct": 19,
+    "top_tie_events": 0,
+    "wheel_missed_key_change_items": 10,
+    "winner_change_items": 104,
+    "wrong_to_correct_events": 3016,
+    "wrong_to_correct_items": 12,
+    "wrong_to_other_wrong_events": 26585
+  }
+}

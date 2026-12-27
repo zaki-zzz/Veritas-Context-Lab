@@ -6,6 +6,8 @@
 
 [200 real calibration items](CALIBRATION.md) · Check 945 schedules per question offline.
 
+[Which switches change correctness?](CHOICE-COVERAGE.md) · 104 questions could switch winners. On 82 of them, every reachable winner was wrong.
+
 [How often does the leader lose? 27 missed questions account for 2.97% of losing combinations.](FREQUENCY.md)
 
 [Do all pairs suffice? Try the six-candidate example and larger groups](BATCHES.md)

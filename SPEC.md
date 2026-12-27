@@ -112,3 +112,38 @@ screens, Chinese and English. The controls use different data and assumptions.
 导出附原始档案摘要与载荷 SHA-256，离线可验，无需远端服务，不读取留出成绩。
 合成页对 12 行、3 层样例逐个重算，按极值序列归并，保留真实可达的批次和目标得分。
 浏览器程序按完整逐项结果与 Python 对照，检查中英文、小屏和键盘操作。
+
+## Reachable winners and correctness · 可达首选与对错变化
+
+Exploratory calibration analysis only. Keep the input and evaluation locks,
+scoring rule, primary end points and thresholds unchanged. Use the two
+pinned 200-item calibration archives. Compare every schedule with the
+adjacent winner. The fixed nine rounds exclude the reference. Even when
+they agree with one another, they can all differ from that reference.
+
+Resolve ties by lowest option index after exact summation. For each
+option, count matchings selecting it by fixing its incident edge and
+counting completions in which every remaining endpoint loses to its
+score and tie priority. Independently enumerate all 945 matchings with
+integer arithmetic. Compare all ten counts on each item. A hypothetical
+key can change correctness exactly when it belongs to a non-singleton
+set of reachable winners. Apply the same test to the union of adjacent
+and fixed-wheel winners. Report missed item–key combinations separately
+from questions. These counts require no benchmark labels.
+
+Optionally join only the 200 calibration IDs to the pinned MMLU-Pro
+file after checking its digest. Compare aggregate counts to the archived
+summary, including transitions, shared-schedule accuracy range and
+misses relative to adjacent. Publish no labels, prompts, private paths
+or per-item correctness. Offline replay checks the reachable sets and
+internal arithmetic of the summary. A separate source-backed replay is
+required to verify actual correctness. Neither reads evaluation outcomes.
+
+仅做探索性校准复算，不改变留出方案。按存储数值精确相加，同分取小编号。
+逐题比较按边计数与独立整数穷举得到的十项胜出次数。若可达首选至少有两个，
+其中每个编号作为假设答案时都可能改变对错。九轮对照必须加入初始相邻配对。
+按题目与假设答案组合统计漏检，与真实答案对照分开。
+
+真实对错由校验摘要后的题库按 200 个校准编号关联。只发布汇总，禁止包含
+逐题答案、对错、题面或本机路径。无题库时仅核对可达性与汇总算术。
+完整核验需原始文件。两种路径都不读留出结果。
