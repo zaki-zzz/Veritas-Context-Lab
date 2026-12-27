@@ -1,0 +1,81 @@
+name: SmolLM2 calibration integration
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/smol-calibration]
+    paths:
+      - .github/workflows/smol-integration.yml
+      - veritas/smol_calibration.py
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install CPU inference and Parquet wheels
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.5.5 onnxruntime==1.32.0 \
+            tokenizers==1.0.1 duckdb==2.0.1 fsspec==2026.9.0
+      - name: Collect one calibration run and verify against the original answers
+        shell: bash
+        env:
+          MODEL_URL: https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/a10cc1512eabd3dde888204e902eca88bddb4951
+          SOURCE_URL: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/smol.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          model="$work/model"
+          source="$work/test.parquet"
+          archive="$RUNNER_TEMP/smol-calibration"
+          mkdir "$model" "$archive"
+
+          # Log only the local basename. Redirect URLs may contain temporary signatures.
+          fetch_checked() {
+            local url=$1 dest=$2 limit=$3 digest=$4
+            if ! curl -q --silent --fail --location --proto '=https' --proto-redir '=https' \
+              --connect-timeout 15 --max-time 300 --retry 2 --retry-max-time 360 \
+              --max-filesize "$limit" --output "$dest" "$url"; then
+              echo "Download failed for ${dest##*/}" >&2
+              exit 1
+            fi
+            if ! printf '%s  %s\n' "$digest" "$dest" | sha256sum --check --status; then
+              echo "SHA-256 mismatch for ${dest##*/}" >&2
+              exit 1
+            fi
+          }
+          fetch_checked "$SOURCE_URL" "$source" 8388608 \
+            0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8
+          fetch_checked "$MODEL_URL/tokenizer.json" "$model/tokenizer.json" 8388608 \
+            9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c
+          fetch_checked "$MODEL_URL/onnx/model_quantized.onnx" "$model/model_quantized.onnx" 805306368 \
+            57987a3a24dc34ad2cb5e7e566840ccaece095e35a24ae4fc5b3086c7ddd6918
+
+          python -B -m veritas.smol_calibration collect \
+            --source "$source" --root "$model" --output "$work/run"
+          python -B -m veritas.smol_calibration verify "$work/run" \
+            --export "$archive/smol.jsonl" --source "$source" --report "$archive/summary.json"
+          for file in "$archive/smol.jsonl" "$archive/summary.json"; do
+            [[ -f "$file" && -s "$file" && ! -L "$file" ]]
+          done
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: smol-calibration
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/smol-calibration/smol.jsonl
+            ${{ runner.temp }}/smol-calibration/summary.json

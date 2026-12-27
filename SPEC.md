@@ -147,3 +147,39 @@ required to verify actual correctness. Neither reads evaluation outcomes.
 真实对错由校验摘要后的题库按 200 个校准编号关联。只发布汇总，禁止包含
 逐题答案、对错、题面或本机路径。无题库时仅核对可达性与汇总算术。
 完整核验需原始文件。两种路径都不读留出结果。
+
+## Second-family calibration · 第二模型家族校准
+
+Test the collector against the pinned SmolLM2-360M-Instruct quantized
+ONNX export in veritas.family. Use exactly the 200 existing MMLU-Pro
+calibration questions in order with the same prompts and measured branches
+as the Qwen calibration. Preserve natural tokenization independently per
+model. The SHA-256 of the ordered Smol token descriptors is
+5aeb52f54db6e75c558e29ed5b72a10dc82eeb0e6bc04f4e26b343484236811b.
+A separate, input-only check of the 1,000 evaluation descriptors gives
+db2f3d3b5a0244fc40a5986b17d6834220f89105450c10a4ba00a24195b0ba0b.
+This extension never consumes evaluation outputs. Do not update the
+primary protocol, cutoffs, study lock or collector.
+
+Run a single end-to-end integration test on Linux. One prompt prefill,
+45 pairs in alternating order by question and a repeat of the first pair
+per question. Reuse the production session, scoring and cache checks.
+Reject token drift, repeated-pair drift, cache mutation, missing or extra
+records and mixed processes. Do not combine partial attempts. Emit only
+a verified calibration archive and aggregate summary, without source
+text, individual labels or local paths. A non-repeating choice is a
+possible result, not a condition for a passing test.
+
+Compare fixed nine rounds to all 945 schedules per question, exact
+adjacent margin to exhaustive enumeration, and reachable winners to
+the source-backed changes in correctness. Distinguish strict defeat,
+winner changes and correctness changes. Recheck counts offline against
+a separate integer enumeration. Report question-level intervals and
+separate host, tokenizer and export differences. No speed comparison,
+causal attribution or evidence about unmeasured orientations or models.
+
+复用同一份 200 题清单，新增 SmolLM2 量化导出的端到端校准测试。每题预填一次，
+测量全部 45 对并重复首对。独立核对分词、进程、缓存、首对复测与回执完整性。
+真实答案只参加得分归档完成后的汇总核验。分别报告严格落败、首选变化和对错变化。
+允许无翻转结果。保留平台与模型差异，禁止把结果归因于单一因素。
+千题仅校验输入，不读取推理结果，不修改原留出方案。
