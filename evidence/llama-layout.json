@@ -1,0 +1,38 @@
+{
+  "DynamicQuantizeLinear": 112,
+  "MatMulInteger": 196,
+  "external_bytes_expected": 3213275136,
+  "external_data_read": false,
+  "external_tensors": 254,
+  "files": {
+    "config.json": "93104420bd10292f1db7f2a0d940f431d760096b46bfa5de64cd6efa613a9e5c",
+    "model_int8.onnx": "8d7eca2a81ac0e6e5fd06e0659848ecf03fa13820c12aa9979e156c33c9727a5",
+    "tokenizer.json": "3a223ade375cc1d13b04e897ce1d36a04f50140e1ba3d107021ea68d4b5e614c"
+  },
+  "kv_heads_layers_width_vocab": [
+    8,
+    28,
+    128,
+    128256
+  ],
+  "manifest": "037310a130a584ebdd65981d8f4854cc4eb449f28ff33f7c949a979dddc99c9d",
+  "model_calls": 0,
+  "source": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "splits": {
+    "calibration": {
+      "high": 670,
+      "items": 200,
+      "low": 48,
+      "median": 156.5,
+      "sha256": "5fbece952b1921f61f132e9cf5315e2c19525c994673c68c1ecf8b2bfff1737f"
+    },
+    "evaluation": {
+      "high": 1222,
+      "items": 1000,
+      "low": 49,
+      "median": 151.0,
+      "sha256": "70cdd292d479f27794495a3cbdebc1baa060467a0500b13b7a40a67e9a2ebdc0"
+    }
+  },
+  "url": "https://huggingface.co/onnx-community/Llama-3.2-3B-Instruct-ONNX/tree/20a709c49b57c1bbd761a54344a8b5eb5ad8939c"
+}

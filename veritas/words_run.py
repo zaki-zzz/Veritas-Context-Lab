@@ -17,6 +17,17 @@ def cache_digest(state):
     return h.hexdigest()
 
 
+def layout(name):
+    """KV heads, decoder layers, head width and logit vocabulary."""
+    if name == "llama3b":
+        return 8, 28, 128, 128256
+    if name == "smol":
+        return 5, 32, 64, 49152
+    if name in ("fp", "qwen"):
+        return 2, 24, 64, 151936
+    raise ValueError("unknown decoder layout")
+
+
 def runner(name, path):
     import numpy as np
     import onnxruntime as ort
@@ -25,11 +36,11 @@ def runner(name, path):
     opts.inter_op_num_threads=1
     session=ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
     check(session.get_providers()==["CPUExecutionProvider"], "provider")
-    heads,layers,vocab=(5,32,49152) if name=="smol" else (2,24,151936)
+    heads,layers,width,vocab=layout(name)
     keys=[i.name for i in session.get_inputs() if i.name.startswith("past_key_values.")]
     check(len(keys)==layers*2, "past state")
     presents=["present."+k.split(".",1)[1] for k in keys]
-    empty={k:np.zeros((1,heads,0,64),np.float32) for k in keys}
+    empty={k:np.zeros((1,heads,0,width),np.float32) for k in keys}
 
     def run(tokens, past=None, save=False, *, batched=False):
         past=empty if past is None else past
@@ -44,7 +55,7 @@ def runner(name, path):
         x,*state=session.run(["logits"]+(presents if save else []),feed)
         check(x.shape==(batch,length,vocab) and x.dtype==np.float32,"logits")
         if save:
-            check(len(state)==len(keys) and all(t.shape==(batch,heads,end,64) and
+            check(len(state)==len(keys) and all(t.shape==(batch,heads,end,width) and
                   t.dtype==np.float32 and np.isfinite(t).all() for t in state),"cache layout")
         return (x if batched else x[0]),dict(zip(keys,state))
     return run
