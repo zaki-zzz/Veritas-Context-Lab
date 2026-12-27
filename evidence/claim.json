@@ -96,7 +96,8 @@
     "evidence/ordered-smol.jsonl": "ce57584c7ab1a5adcae4677563d50be44f0877dd8a21f29f86feaea8b1a861f4",
     "veritas/pair_run.py": "937e855741863ba9c32bbfc8eae42e45d209d03677d9e5fbcd64209efb41f24a",
     "veritas/adjacent_precision.py": "17a5152d424beb16a8c9d90750de00609543db4466f0fa8ea68bbd5a73d81891",
-    ".github/workflows/adjacent-precision.yml": "947c9a838fad15ff5d21e19769dcf65f78f52df7043c19907e84720ef4ca91ee"
+    ".github/workflows/adjacent-precision.yml": "947c9a838fad15ff5d21e19769dcf65f78f52df7043c19907e84720ef4ca91ee",
+    "veritas/job_overlap.py": "d6a9f1f9a07b2a85d101122b3685774a5be5247bf8645bdda8b041bbc5e7f22e"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -1562,6 +1563,56 @@
       "outputs": 200,
       "top": 191,
       "scores": 200
+    },
+    "job_agreement": {
+      "qwen": {
+        "counts": {
+          "already": 9,
+          "disjoint": 180,
+          "one_job": 10,
+          "both_jobs": 1,
+          "different_singletons": 55,
+          "some_same_matching": 20
+        },
+        "single_substitutions": {
+          "label_only": 79,
+          "newline_only": 29,
+          "both": 5,
+          "neither": 78
+        }
+      },
+      "fp": {
+        "counts": {
+          "already": 200,
+          "disjoint": 0,
+          "one_job": 0,
+          "both_jobs": 0,
+          "different_singletons": 0,
+          "some_same_matching": 200
+        },
+        "single_substitutions": {
+          "label_only": 0,
+          "newline_only": 0,
+          "both": 0,
+          "neither": 0
+        }
+      },
+      "smol": {
+        "counts": {
+          "already": 198,
+          "disjoint": 2,
+          "one_job": 0,
+          "both_jobs": 0,
+          "different_singletons": 2,
+          "some_same_matching": 198
+        },
+        "single_substitutions": {
+          "label_only": 2,
+          "newline_only": 0,
+          "both": 0,
+          "neither": 0
+        }
+      }
     }
   }
 }

@@ -141,3 +141,45 @@ python -B -m veritas.orientation verify ordered.jsonl --model qwen --item 1
 交换后的输出先还原到原候选名下，再算分数。逐对分别统计得分变化和完整输出
 摘要变化，任何一端变化都按一对计。按实测分数组合调度，假设各对之间互不
 影响。同一题的 30,240 种调度共享测量值，不能当成独立样本。
+
+## Can changing partners restore agreement? · 换搭档能让两轮一致吗？
+
+Take the set of all winners in each job's 945 forward matchings. If the sets
+are disjoint, no choice of partners can reconcile the answers, even when we
+choose the two matchings independently. This is an exploratory check of the
+same two archives per export. All observed winners here are unique within
+their own matching.
+
+| Export | Already agree | Change one job | Must change both | Impossible | Of which, two different singletons |
+|---|---:|---:|---:|---:|---:|
+| Qwen INT8 | 9 | 10 | 1 | 180 | 55 |
+| Qwen FP32 | 200 | 0 | 0 | 0 | 0 |
+| SmolLM2 INT8 | 198 | 0 | 0 | 2 | 2 |
+
+Columns 2–5 partition the same 200 questions per row. On Qwen INT8
+item 1 the earlier winners were E and J. The later winners were F and G.
+On item 166 the adjacent answers were C and J. Both jobs can choose B,
+for instance with AC BD EF GH IJ in the earlier job and AB CD EF GI HJ
+in the later one. Neither adjacent answer can win the other job.
+The commands below use one-based item numbers and output label IDs 0–9 for A–J.
+
+    python -B -m veritas.job_overlap qwen --item 166
+    python -B -m veritas.job_overlap qwen
+
+On the 191 changed adjacent answers, replace just the earlier label term
+or just the earlier conditional newline term with the corresponding later
+term. In 79 cases only the label substitution recovered the later winner.
+In 29 only the newline substitution did. In 5 either worked and in 78
+neither worked. No hybrid had a top tie. These sums describe arithmetic
+on archived terms. No model emitted the hybrids.
+
+同一题的两轮测量分别可以选择任意合法配对。表中依次列出默认就一致、只需
+改一轮、必须两轮都改、怎样重配都不能一致的题数。末列是无法一致的子集，
+两轮内部各自全票选中不同答案。每行合计 200 题。第 1 题两轮可选集合
+分别为 E、J 和 F、G。第 166 题默认选 C 和 J，两边都改配对可以共同选 B。
+命令按 1 开始编号，输出用 0 到 9 代表 A 到 J。
+
+在 Qwen INT8 默认改答的 191 题中，用后一轮的一项分数替换前一轮对应项，
+仅换字母项能得到新首选的有 79 题，仅换换行项能做到的有 29 题，任换一项
+均可的有 5 题，两种单项替换都做不到的有 78 题。这只说明归档分数如何决定
+答案。混合分数没有经过模型实测，也无法定位发生差异的算子。

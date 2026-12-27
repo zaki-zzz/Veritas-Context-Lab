@@ -529,3 +529,23 @@ Neither an isolated product nor a matching answer identifies a kernel.
 同一批 200 道校准题，固定相邻搭档，保留并列、负结果和同设置复测差异。
 分别核查两轮都随设置改变的题、各阶段分数与历史档案。单个乘法对照不能
 判定语言模型内部的算子路径。题面、答案、模型文件、目录和主机标识均不入库。
+
+### Can independent re-pairing yield agreement? · 各自重配后能否一致
+
+Post hoc follow-up to ORDERED.md. The existing calibration comparison
+holds the matching fixed. Here each archived job can independently choose
+any of its 945 forward matchings. For each item form both sets of attainable
+winners. Record disjoint sets and different singleton sets. Where adjacent
+winners differ, partition the items into no possible agreement, changes to
+just one job suffice, or both jobs must change. Return one witness when
+agreement is possible. Report same-matching agreement separately.
+
+Also combine the earlier letter scores with the later newline scores and
+vice versa for the adjacent pairs only. Count which of the two single
+substitutions recovers the later choice on changed items. Reject top ties in
+this specific diagnostic. These mixtures are algebraic, not new inferences.
+Verify observed and mixed sums exactly. Use only the same three historical
+calibration contrasts. No key joins, no new questions or new model calls.
+
+分别枚举两轮可达的首选集合。区分各自重配仍不相交、只需一轮改变、两轮都须
+改变。另做固定相邻配对的字母项与换行项互换，只解释已存分数的运算结果。
