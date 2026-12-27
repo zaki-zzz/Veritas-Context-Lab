@@ -1,8 +1,8 @@
 # Held-out pairing study · 留出配对研究
 
-**Input freeze, 2026-12-27. No scores on this cohort yet.** This is a versioned analysis plan. It has no external registration ID. The existing [synthetic measurements](MATCHING.md) motivated these hypotheses and do not enter the new sample.
+**Input freeze, 2026-12-27. [INT8 calibration](CALIBRATION.md) is available.** This is a versioned analysis plan. It has no external registration ID. The existing [synthetic measurements](MATCHING.md) motivated these hypotheses and do not enter the new sample.
 
-**2026-12-27 固定输入，尚无本题单的推理成绩。** 这是仓库内可追溯的分析方案，尚未在外部平台注册。旧合成题提供假设，不混入新题库。
+**2026-12-27 固定输入，已发布 [INT8 校准](CALIBRATION.md)。** 这是仓库内可追溯的分析方案，尚未在外部平台注册。旧合成题提供假设，不混入新题库。
 
 ## Reconstruct the sample · 重建样本
 
