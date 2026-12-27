@@ -237,3 +237,32 @@ the exact guard counting undetected strict losses on the same scores.
 主轮与校准、重开进程复测分别归档。主轮的两份原始档案均已完整验收，
 只保留得分、耗时与摘要。离线核对两份归档摘要、两类区间、轮转分布、
 既定检验和汇总关系。提供原始题库时逐项复算正确性转移。保持冻结方案不变。
+
+## Is the one-row choice reachable? · 单条首选能否由配对得到
+
+Post hoc diagnostic on the two already published primary score archives.
+Do not change the primary tests, the collector, the cutoff or the five
+predeclared contrasts. Fix the target to the measured one-row winner
+(smallest original index wins ties). For each candidate partner, minimize
+the strongest competitor over completions by bottleneck matching. Return
+the best signed lead, the winning rival among the others and an attaining
+complete matching. On equal best margins prefer the highest rival index
+after resolving each matching's opponent ties by smallest index. Equivalently
+maximize (target margin, index of the best opponent) lexicographically.
+
+Compare the result, tie decision and witness against all 945 matchings of
+each of the 2,000 question/export tables. Count cases where the one-row
+choice wins all, some, or no matchings. Compare reachability using the
+adjacent schedule alone, adjacent plus the nine fixed rounds, and all
+matchings. Retain all unanimous disagreements as examples. Do not use
+benchmark answers or mix process restarts. Measure missed reachable
+targets and separate irreducible disagreements within the measured pair
+space. This diagnostic assumes access to single-row calls and cannot be
+used to claim reduced inference cost.
+
+主轮归档后的探索性诊断。以单条实测首选为目标，计算它在合法配对中的最好
+分差及见证。固定目标搭档后，对其余候选求瓶颈匹配。每套配对中并列取原始
+编号最小者。最优分差相同时，选最高对手编号，保留一套实现该结果的完整配对。
+逐题穷举核对是否达到最优值、是否能胜出。按全胜、部分胜出、从未胜出分类。
+分开报告漏掉可达首选与任何配对均无法恢复单条首选的情形。只读已发布分数，
+不用标准答案，不合并复测，不增加确认性检验，不据此推断服务时延。
