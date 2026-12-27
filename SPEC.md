@@ -21,3 +21,15 @@ Python 3.10+ 标准库即可在仓库根目录离线复算。每次公开宣传�
 `python -m veritas.scale_envelope` shows a counterexample and [the protocol](MATCHING.md) specifies the supported one-layer calculation. A strict gap certifies the given bounds. Overlap means unresolved. Treat data from a new runtime as a separate measurement.
 
 该命令复算一个反例。[方案](MATCHING.md) 限定在单层理想计算。只有严格分离才通过，区间重叠保留为未决。更换运行时另测。
+
+## Held-out study · 留出研究
+
+[Protocol / 方案](HELDOUT.md) · [ID manifest / 编号清单](evidence/mmlu-pro.tsv)
+
+Lock 200 calibration and 1,000 evaluation IDs before inference. Accept exactly ten nonempty distinct choices, nonempty prompts and coherent keys. Remove repeated normalized prompts before ranking with the public seed. Export only split, source ID, category and SHA-256 fingerprints. Verify file hash, split counts, row uniqueness and disjointness during replay. Raw text and labels stay outside this repository.
+
+推理前锁定 200 道校准题和 1,000 道留出题。只保留十项非空且互异、题干非空、答案字段一致的题，按规范化题干去重后用公开种子排序。仅导出分组、编号、类别和摘要。复算检查文件摘要、分组计数及组内组间唯一性。仓库不包含题目正文与答案。
+
+The cohort is an input commitment. A successful replay of its manifest cannot serve as a result on real questions. Keep the empirical comparison on archived synthetic scores separate.
+
+题单只固定输入。清单通过不代表真实题推理完成，与已归档的合成题测量分开报告。

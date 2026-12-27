@@ -44,6 +44,6 @@ For one nonnegative quantizer and one linear projection, a pool maximum M is att
 
 ## Related work · 相关工作
 
-[Quantized evaluation](https://arxiv.org/abs/2611.32848) and [classifier context dependence](https://arxiv.org/abs/2610.09111) motivate the question. [Prefix reuse](https://arxiv.org/abs/2609.04748), [Detent](https://arxiv.org/abs/2611.10611) and [Vosti](https://arxiv.org/abs/2609.38981) treat other paths or engine guarantees. This preliminary abstract-level comparison does not establish novelty.
+[Quantized evaluation](https://arxiv.org/abs/2611.32848) and [classifier context dependence](https://arxiv.org/abs/2610.09111) motivate the question. [Prefix reuse](https://arxiv.org/abs/2609.04748), [Detent](https://arxiv.org/abs/2611.10611) and [Vosti](https://arxiv.org/abs/2609.38981) treat other paths or engine guarantees. [Appendix B.22](https://arxiv.org/html/2610.09111v1) already evaluates low-margin canonical recomputation. Treat this as a baseline. See the [held-out protocol](HELDOUT.md).
 
-以上为摘要级对照，覆盖量化评测、分类器、缓存及确定性引擎。当前结果的范围是已测分数表上的单题决策，首创性有待全文核查。
+现有文献已实测低边距回退，详见分类器论文附录 B.22。参阅[留出方案](HELDOUT.md)。当前结果的范围是已测分数表上的单题决策，首创性有待全文核查。
