@@ -323,6 +323,29 @@ used to claim reduced inference cost.
 分开报告漏掉可达首选与任何配对均无法恢复单条首选的情形。只读已发布分数，
 不用标准答案，不合并复测，不增加确认性检验，不据此推断服务时延。
 
+## Archived 3B results and two-run contrast · 3B 校准归档与双次对照
+
+Review 2026-12-27. [Existing run-to-run noise analysis](https://arxiv.org/abs/2612.01085)
+studies GPU serving. Here we compare the two calibration inputs shared by
+two Linux CPU runs. Match input digests, source IDs, labels and ordered edges.
+Report each run's adjacent decision, signed worst lead, number of top ties
+and how many of the same 945 schedules change winner across runs. Record
+changes of raw components separately. These two length extremes cannot
+estimate a restart rate or isolate the host, request history or any operator.
+
+Replay all 200 new measurements, preserving both earlier rows separately.
+Compare every summary field with a source join if provided. Without it,
+check conservation of correctness counts and recompute all other fields.
+Apply the row control to Qwen, Smol and Llama on the same 200 calibration
+IDs. Compare the A–E first group with all groups per configuration. Check
+item lists and fixed-wheel intersections. No changes to held-out evidence.
+This replay must not launch any model or depend on downloaded code.
+
+仅核对两次独立任务共有的两道长短样例，逐调度比较赢家、最坏分差、并列与
+端点分数变化，保留旧数据。不能据此推断重启影响比例或原因。200 题完整归档
+与原样例分开。按相同题号对照三套配置的行位控制和固定九轮漏检。答案统计
+不带原题库时仅查守恒，提供原题库才核验对错。留出题和原有五项检验保持冻结。
+
 ## Three-family calibration check · 三套配置校准检查
 
 Extend the 3B scorer integration to every frozen calibration ID. Use the

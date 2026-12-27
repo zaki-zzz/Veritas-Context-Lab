@@ -1,5 +1,7 @@
 # Llama 3.2 3B integration · Llama 3.2 3B 兼容性检查
 
+[Replay the completed 200-item run and inspect the two shared prompts · 复算完整 200 题与两道跨任务对照](LLAMA-CALIBRATION.md)
+
 The [pinned ONNX export](https://huggingface.co/onnx-community/Llama-3.2-3B-Instruct-ONNX/tree/20a709c49b57c1bbd761a54344a8b5eb5ad8939c) uses 28 layers with eight KV heads of width 128. Earlier Qwen and Smol runs used width 64. The [graph preflight](evidence/llama-layout.json) checks 59 inputs, 57 outputs, 254 external tensor references, and the [ordered tokenizer inputs](evidence/llama-inputs.json). It runs without loading any external weights.
 
 **Calibration endpoints.** The shortest and longest prompts have 48 and 670 tokens (indices 167 and 99). The [integration job](.github/workflows/llama-integration.yml) checks exact sizes and hashes before passing those two prompts through the CPU runtime. It collects one prefill, 45 two-row decodes and one repeated pair per prompt. Both cache integrity and the repeated scores must match. The verifier compares the certified worst margin with all 945 pairings per prompt. This two-prompt mode scores no other questions.
@@ -52,6 +54,6 @@ Each of the eight three-bit masks denotes membership in a particular event for Q
 
 ## Prior work · 查重 2026-12-27
 
-The model export and its runtime already exist. [Prior batch-context work](https://arxiv.org/html/2611.32848v1) studies changes under quantization. This integration checks the existing Veritas paired scorer against a different decoder layout. It provides no new estimate of a change rate.
+The model export and its runtime already exist. [Prior batch-context work](https://arxiv.org/html/2611.32848v1) studies changes under quantization. The two-item integration test checks a different decoder layout. The separate full run reports rates for the calibration split.
 
 模型导出及推理引擎由上游提供。此处验证 Veritas 配对计分器能否适配不同缓存布局。已有研究已讨论量化与混批的影响。

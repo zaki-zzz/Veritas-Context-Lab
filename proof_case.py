@@ -15,6 +15,7 @@ from veritas.calibration_report import audit_rotations
 from veritas.scale_envelope import counterexample
 from veritas.cohort import MANIFEST, verify
 from veritas.llama_calibration import endpoint_check
+from veritas.llama_replay import replay as replay_llama
 from veritas.llama_integration import frozen_inputs as llama_boundaries, verify as check_llama
 from veritas.solo_reachability import replay as solo_reachability
 from veritas.primary_replay import replay as primary_replay
@@ -293,6 +294,7 @@ def replay():
                 layer_control=layer_control(), browser_projection=browser_check(),
                 llama_projection=check_llama(json.loads(Path("evidence/llama-check.json").read_bytes())),
                 llama_endpoints=endpoint_check(), llama_boundaries=llama_boundaries(),
+                llama_calibration=replay_llama(),
                 smol_inputs=input_summary(json.loads(COMMITMENT.read_bytes())),
                 family_comparison=families, choice_coverage=choice_coverage(),
                 frequency={t:calibration_frequency(Path(f"evidence/calibration-{t}.jsonl"))
