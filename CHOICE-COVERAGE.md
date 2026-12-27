@@ -20,12 +20,12 @@ Read `choice_coverage` in the output. The replay checks all 4,000 option counts 
 
 **离线核对。** 只需标准库。输出中的 `choice_coverage` 逐项核对 2 个导出 × 200 题 × 10 个选项的胜出次数，并检查汇总算术。仅复算本节可用第二条命令。离线没有答案，无法单独验证真实对错。
 
-**With the answer key.** Download the [pinned MMLU-Pro Parquet](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet) outside this repository. In a Python 3.12 environment install DuckDB 2.0.1 and supply its local path as below. The reader verifies the [file digest and question IDs](HELDOUT.md) before joining only the 200 calibration IDs. No individual answer is printed.
+**With the answer key.** Download the [pinned MMLU-Pro Parquet](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet) outside this repository. In a Python 3.12 environment install DuckDB 2.0.1 and fsspec 2026.9.0, then supply the path to the downloaded file. DuckDB uses fsspec to query the exact in-memory bytes whose digest was checked. The reader verifies the [file digest and question IDs](HELDOUT.md) before joining only the 200 calibration IDs. No individual answer is printed.
 
-**真实答案核对。** 另取上方锁定版本的原始文件，保存在仓库外。示例假定文件在仓库上一级。先核对文件摘要和题号，按编号只关联校准集的 200 题。成功时重新计算两个导出各 13 个字段，不输出逐题答案。
+**真实答案核对。** 另取上方锁定版本的原始文件，保存在仓库外。示例假定文件在仓库上一级。DuckDB 通过 fsspec 从内存读取已核验的数据，两个包都需要安装。先核对文件摘要和题号，按编号只关联校准集的 200 题。成功时重新计算两个导出各 13 个字段，不输出逐题答案。
 
 ```sh
-python -m pip install duckdb==2.0.1
+python -m pip install duckdb==2.0.1 fsspec==2026.9.0
 python -B -m veritas.choice_coverage --source ../test-00000-of-00001.parquet
 ```
 
