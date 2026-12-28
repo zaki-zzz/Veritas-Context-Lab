@@ -1,4 +1,21 @@
-# Veritas Context Lab · 大模型推理不变性与上下文实证实验室
+# Veritas Context Lab
+
+**同一道题，只换一换哪些选项一起送进模型，首选会变吗？** 用已记录的分数，逐组回放不同配对下的结果。
+
+**[回放第 62 题](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62)** · [全部实验](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [离线使用](stability/README.md) · [English](README.md)
+
+在 Qwen INT8 校准集第 62 题中，固定九轮覆盖了所有两两组合，B 每轮都保持领先。把十个选项分成五对，共有 **945** 种分法，其中 **135** 种让 B 落败。点一个方块就能看到谁赢了。
+
+[![第 62 题的第 235 种配对中，C 超过了 B。这种配对不在固定九轮内。](62-zh.png)](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62)
+
+回放复用 45 对实测分数。这些计数只描述一道校准题，不能推断线上发生率或模型准确率。[计数方法](FREQUENCY.md) · [1,000 道留出题](PRIMARY.md)
+
+[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py` · [最坏配对实验](MATCHING.md)
+
+[最新配对换序交互图 (`v0.21`)](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) · [`llama.cpp` 评测方案](STUDY.md)
+
+<details>
+<summary>更多实验 · 配对、行序与 CPU 复测</summary>
 
 [只把一对候选换行，结果会变吗？](ORDERED.md) 同一批 200 题，三套 CPU 配置各测 9,000 对，换行前后完整输出摘要均一致。另附两个行序会影响结果的合成对照。
 
@@ -11,10 +28,6 @@
 [1,000 道留出题主轮结果](PRIMARY.md) · INT8 有 503 题可严格落败，固定九轮漏掉 104 题。精确边距比独立极值少回退 14 题。
 
 [945 套配对全都一致，为什么和单条推理不同？](SOLO-REACHABILITY.md) 第 468 题的全部配对都选 B，单条推理却选 C。
-
-[**打开第 62 题交互复算**](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62) · 九轮覆盖了全部搭档，仍漏掉 135 套让首选落败的配对。[离线使用](stability/README.md)
-
-**完全相同的输入 Token ID、温度设为 0，为什么贪心解码仍会给出不同答案？**
 
 [200 道真实校准题](CALIBRATION.md) · 离线复算每题 945 种调度。
 
@@ -30,13 +43,7 @@
 
 [同一批次能否同时达到各层最大值？](LAYER-TRACES.md)
 
-[English](README.md) · [在线交互实验总览](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [最新配对换序交互图 (`v0.21`)](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) · [`llama.cpp` 评测方案](STUDY.md)
-
-[一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py` · [最坏配对实验](MATCHING.md)
-
-Veritas Context Lab 是一套零第三方依赖的 Python 命令行工具与可交互浏览器复现实验集，专门审计 **LLM 确定性推理中的隐蔽翻转与长上下文精确检索**：当输入 Token 数组逐位固定、`temperature = 0` 时，**同批搭档组合、KV 缓存结尾换行重算、分段预填充（Chunked Prefill）切分点、后文量化尺度统计以及槽位余量**如何改变模型的最终首选答案。
-
----
+</details>
 
 ## 核心实验发现（点击即可在浏览器免安装交互回放）
 
