@@ -1,5 +1,22 @@
 # Veritas Context Lab
 
+**Can changing which answers share a batch change the winner?** Replay recorded LLM scores for the same input under different pairings.
+
+**[Replay question 62](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62)** · [All experiments](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Offline guide](stability/README.md) · [简体中文](README.zh-CN.md)
+
+On Qwen INT8 calibration question 62, B keeps the lead in all nine fixed rounds. Those rounds cover every pair. Across all **945** ways to group the ten options into five pairs, B loses **135** times. Select a square to see which option wins.
+
+[![Pairing 235 on question 62. C beats B outside the nine fixed rounds.](62-en.png)](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62)
+
+The replay reuses 45 measured pairs. These counts describe one calibration item. They cannot estimate live traffic or model accuracy. [How the pairs are counted](FREQUENCY.md) · [1,000 held-out questions](PRIMARY.md)
+
+[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py` · [Matching results](MATCHING.md)
+
+[Latest Batch-Pairing Replay](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?en&row=5) · [Full `llama.cpp` Study Protocol](STUDY.md)
+
+<details>
+<summary>More studies on pairing, row order and CPU repeats</summary>
+
 [Do row swaps explain the losses?](ORDERED.md) On 200 calibration items per export, each of three CPU runs found 0 changed logit digests in 9,000 pairs. The synthetic controls show when row order can matter.
 
 [All 945 schedules agree on each run. The two jobs still pick different answers.](CPU-REPEAT.md) Replay 40 tables from two prompts with `python -B -m veritas.cpu_evidence`.
@@ -11,10 +28,6 @@
 [1,000 held-out questions](PRIMARY.md) · Nine rounds missed 104 of 503 possible INT8 strict losses. The exact guard routed 14 fewer items than independent extrema.
 
 [When 945 pairings agree but the one-row call differs](SOLO-REACHABILITY.md) · On item 468 every pairing chose B and one-row scoring chose C.
-
-[**Try question 62 in your browser**](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62) · Nine rounds cover every pair. Explore the 135 losing matchings they miss. [Offline instructions](stability/README.md)
-
-**Same token IDs, temperature 0 — different greedy answers.**
 
 [200 real calibration items](CALIBRATION.md) · Check 945 schedules per question offline.
 
@@ -30,13 +43,7 @@
 
 [Which layer maxima can one batch actually reach?](LAYER-TRACES.md)
 
-[简体中文](README.zh-CN.md) · [Interactive Browser Replays](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Latest Batch-Pairing Replay](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?en&row=5) · [Full `llama.cpp` Study Protocol](STUDY.md)
-
-[Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py` · [Matching results](MATCHING.md)
-
-Veritas Context Lab is a reproducible experimental suite and zero-dependency Python CLI for auditing **LLM inference non-invariance and long-context retrieval**: how batch partner pairing, cached newline scoring, chunked prefill splits, suffix quantization statistics, and slot headroom alter greedy (`temperature = 0`) outputs even when input token IDs are held strictly identical.
-
----
+</details>
 
 ## Key Empirical Findings (Click Any Study to Replay in Browser)
 
