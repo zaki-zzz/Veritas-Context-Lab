@@ -1,7 +1,7 @@
 {
   "scope": "Frozen 80 synthetic questions x 3 exports, per-item strict losses for the adjacent-pair leader, K=10.",
   "overlap": "Measurements of quantization and batch context already exist. This repository already enumerates 945 schedules for K=10. Low-margin canonical recomputation was tested in Kasa et al. Appendix B.22.",
-  "difference": "Compare a single-target quadratic guard with complete edge coverage by round robin. Validate its exact margin and witness against all matchings.",
+  "difference": "Compare a single-target quadratic guard with complete edge coverage by round robin. Validate its exact margin and witness against all matchings. Mixed layouts are a separate post hoc comparison of both pure endpoints with every singleton/pair partition on two primary archives.",
   "baseline": "Nine rotations of the wheel initially ordered 0 through 9",
   "method": "Exact single-target matching guard",
   "unit": "Missed strict losses across 240 item/export records",
@@ -35,7 +35,9 @@
     "https://collaborate.princeton.edu/en/publications/algorithms-for-two-bottleneck-optimization-problems/",
     "https://onnxruntime.ai/docs/performance/quantization.html",
     "https://github.com/microsoft/onnxruntime/issues/34809",
-    "https://arxiv.org/abs/1304.4626"
+    "https://arxiv.org/abs/1304.4626",
+    "https://docs.vllm.ai/en/latest/features/batch_invariance/",
+    "https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/SOLO-REACHABILITY.md"
   ],
   "inputs": {
     "veritas/row_exchanges.py": "fe512a2df0634e6680d113ef10c9f39a0210d51f0710f21a2301934d6c977364",
@@ -100,7 +102,11 @@
     "veritas/job_overlap.py": "d6a9f1f9a07b2a85d101122b3685774a5be5247bf8645bdda8b041bbc5e7f22e",
     "evidence/adjacent-run.json": "27f1a3da65a2f4568bbb7b9be639c221b283afcf4b3a394fb7e3c3a4aedf7b01",
     "evidence/adjacent-1.json": "20c043a44930c8561a70bf2e6496503df91d0321c1c73c56c07c22477a6bc5d8",
-    "evidence/adjacent-2.json": "8018d572617a274d90af767e5f605e6894eb4e91b41574a9330084245e25f93c"
+    "evidence/adjacent-2.json": "8018d572617a274d90af767e5f605e6894eb4e91b41574a9330084245e25f93c",
+    "veritas/split_guard.py": "d238663f58156b594d26487c5fc55870bc9c733021d52e046a1eaf22109b1c67",
+    "veritas/split_replay.py": "dde8ad7ea2d2e334816300d53dd4313d1974553f85e02c3a2cfe450a50cc966f",
+    "veritas/split_live.py": "80f0ef0f863b572140cf8125dbb620780e65bca8e7b413c4b0514436da1ea6cb",
+    ".github/workflows/mixed-layouts.yml": "db734c355398742f76b98d9944a6ee1bdadc5a4cc2bc15d880ef9355a8f3679b"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -1927,6 +1933,88 @@
           0
         ]
       }
-    ]
+    ],
+    "mixed_layouts": {
+      "qwen": {
+        "items": 1000,
+        "schedule_counts": [
+          1,
+          45,
+          630,
+          3150,
+          4725,
+          945
+        ],
+        "strict_loss_items": [
+          156,
+          414,
+          507,
+          507,
+          507,
+          503
+        ],
+        "tie_schedules": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "endpoint_losses": 505,
+        "smaller_lead": 185,
+        "missed_by_endpoints": [
+          271,
+          416
+        ],
+        "both_positive": [
+          271,
+          416
+        ],
+        "missed_after_adjacent_splits": [
+          271,
+          416
+        ],
+        "shared_split_attains": [
+          271,
+          416
+        ],
+        "trace_sha256": "39da815b4e437003673d38835f1e16d5858ab54141ef74f07d32786feb0757a2"
+      },
+      "fp": {
+        "items": 1000,
+        "schedule_counts": [
+          1,
+          45,
+          630,
+          3150,
+          4725,
+          945
+        ],
+        "strict_loss_items": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tie_schedules": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "endpoint_losses": 0,
+        "smaller_lead": 0,
+        "missed_by_endpoints": [],
+        "both_positive": [],
+        "missed_after_adjacent_splits": [],
+        "shared_split_attains": [],
+        "trace_sha256": "16c91eb0ff5b7a0a3e79d76a6e3d71e85cdb616b2cb9c48e8edaf7bfa3a2bf6b"
+      }
+    }
   }
 }

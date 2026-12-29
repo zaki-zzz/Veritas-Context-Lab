@@ -568,3 +568,45 @@ slots between jobs on the same input order. Require exact agreement of
 prefix and cache digests, all label and newline scores, per-candidate
 output digests and winner sets with the archived contrast counts.
 追加核对两台机器同序号进程的分数及摘要，按进程分别报告。
+
+## What if just one pair runs separately? · 拆一对的复核
+
+29 December 2026. [Abbas et al. §6 and implementation details](https://arxiv.org/html/2611.32848v1)
+test changes of batch layout including scoring options individually.
+[Our earlier check](SOLO-REACHABILITY.md) compares the all-single and
+all-pair decisions. On the same public primary rows, extend the fixed-score
+analysis to every mixture of singletons and canonical pairs. Post hoc,
+separate from the original study. No change to its lock or test family.
+
+Keep the adjacent winner t (smallest index on ties). For each number p of
+pairs from 0 through 5, report the minimum lead of t against its strongest
+rival using exact binary64 component sums. Supply a full attaining schedule.
+A negative value is a strict loss. Count zero separately. Compare using
+the two pure endpoints against all 9,496 schedules per question. Count
+additional strict losses with both endpoints strictly positive, tighter
+margins and misses after also splitting any one adjacent pair. Use both
+primary archives, 1,000 rows per export, no keys. Validate against direct
+enumeration and include a synthetic tie and a hidden loss. The comparison
+measures coverage on fixed scores, with no serving, frequency or accuracy
+claim. No claim that splitting a batch is new.
+
+Separate live check selected after replay. The two hidden cases 271 and 416
+share a witness. Include both and their two immediate neighbors each.
+Two Linux jobs, one fresh Qwen INT8 process each, fixed model, input,
+thread settings and tokens. Lane 1 takes 270,271,272,415,416,417 in order,
+lane 2 in reverse. In each item first measure a 57-call table with the
+original heldout.measure protocol. Then run P M S S M P (lane 1) or
+S M P P M S (lane 2). Each layout takes a new prefill. P is AJ BC DE FG HI.
+M is AJ BC D E FG HI. S is A through J singly. Each item costs 105 calls.
+Check shared scores and logit digests against that lane's table and keep
+all disagreements. Report winners, ties and signed leads against the same
+lane's adjacent winner. Compare to the historical records separately.
+A disagreement is a result. Reject a missing or corrupted record. Preserve
+all lanes regardless of outcome. Do not include raw prompts, answers,
+machine identifiers, filenames from hosts or weights in any artifact.
+These selected cases cannot estimate prevalence or isolate a kernel.
+
+历史数值事后分析。逐题按配对数量分层，复核最差领先值与见证。比较全单条、
+全部配对两端与允许混合时的结果。严格落败与并列分开统计。Linux 实验另计，
+仅复测两道已知反例和各自前后题，分别报告两次独立进程的真机调用。每个布局
+从新的前缀计算开始，保留不一致记录，不据此推算线上发生率或改写主实验。

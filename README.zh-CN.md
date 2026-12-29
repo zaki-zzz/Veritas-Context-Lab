@@ -12,6 +12,8 @@
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py` · [最坏配对实验](MATCHING.md)
 
+[945 种配对都选 A，只拆开 DE 却选了 E](SPLITS.md#chinese)。运行 `python -B -m veritas.split_guard --item 271` 查看两项分数。
+
 [最新配对换序交互图 (`v0.21`)](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) · [`llama.cpp` 评测方案](STUDY.md)
 
 <details>

@@ -1,7 +1,7 @@
 """Independent exhaustive integer oracle over the original binary64 scores."""
 import hashlib
 import json
-from veritas import adjacent_precision, job_overlap
+from veritas import adjacent_precision, job_overlap, split_replay
 from veritas.fallback_witnesses import check as fallback_check
 from veritas.row_exchanges import replay as row_exchange_replay
 from pathlib import Path
@@ -347,6 +347,7 @@ def replay():
                 input_commitment_only=verify(MANIFEST.read_text(encoding="utf-8")),
                 calibration_int8=int8, evaluation_lock=frozen, primary=primary_replay(),
                 solo_reachability=solo_reachability(),
+                mixed_layouts={m: split_replay.report(m) for m in ("qwen", "fp")},
                 baseline=sum(len(m["sample_misses"]) for m in models.values()),
                 observed=sum(guard_misses), envelope=counterexample(),
                 anchored_miss_histogram={str(k):v for k,v in hist.items()},
