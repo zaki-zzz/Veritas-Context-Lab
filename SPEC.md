@@ -610,3 +610,40 @@ These selected cases cannot estimate prevalence or isolate a kernel.
 全部配对两端与允许混合时的结果。严格落败与并列分开统计。Linux 实验另计，
 仅复测两道已知反例和各自前后题，分别报告两次独立进程的真机调用。每个布局
 从新的前缀计算开始，保留不一致记录，不据此推算线上发生率或改写主实验。
+
+## Split receipts and execution order · 两次记录与顺序对照
+
+The first [two jobs](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52479571373)
+conflate a change of host with a reversal of both item and layout order.
+Archive both complete numerical receipts. Verify their hashes and recheck
+all 9,496 partitions on each measured table independently of the solver.
+For each case retain the historical reference winner, the fresh adjacent
+winner, both pure extrema, the planned layouts and their two repetitions.
+Count changed prefixes, caches, label terms, newline terms, logit digests,
+ties and winners by lane. Log negative evidence for the full endpoint
+criterion even if an individual chosen split still reverses.
+
+Follow-up after both receipts. Keep the same six rows, pinned input files,
+INT8 runner and protocol. A means lane 1, B means lane 2. Collect fresh
+processes in ABBA on one Linux job, BAAB on a second Linux job, and ABBA on
+one Windows job. Each job runs four processes in sequence on one runner,
+2,520 calls per job. Keep only the OS family, public CPU model name and
+available instruction flags from a short list. No device IDs. Do not
+substitute jobs or drop an unfavorable comparison. A host label refers to
+a job. Hardware need not differ between jobs.
+
+For each job match by question index. Compare 0 vs 1 and 3 vs 2 for
+order, 0 vs 3 and 1 vs 2 for repeatability (zero-based process slots).
+Require distinct process IDs. Compare prefixes, caches, 60 label and 600
+conditional scores and output digests, adjacent winners and repeated P,
+M and S outputs by layout name and occurrence. Keep per-process extrema,
+ties, repeat checks and the full reversal criterion. A table has a hidden
+loss when both pure minima are strictly positive and a mixed lead is
+strictly negative. Report separately whether executing the selected split
+beats the adjacent winner and whether P and M choose different winners.
+This comparison varies item order and layout order together. It cannot
+separate those factors, identify kernels or infer the effect of an OS.
+
+首批两次复测同时更换运行器与调用顺序。追加实验在每个任务内用四个新进程，
+两个顺序各跑两次。按题号、布局名及同布局出现次序对齐。保留每组数据，包括
+未能复现原现象的记录。题序和布局顺序一起变化，不做操作系统或硬件因果归因。

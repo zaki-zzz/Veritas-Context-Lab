@@ -1,0 +1,87 @@
+name: Qwen order controls
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/mixed-hosts]
+    paths:
+      - veritas/split_order.py
+      - .github/workflows/mixed-order.yml
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lane: 1, os: ubuntu-24.04}
+          - {lane: 2, os: ubuntu-24.04}
+          - {lane: 3, os: windows-2025}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      LANE: ${{ matrix.lane }}
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install CPU inference and Parquet wheels
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: \
+            numpy==2.5.5 onnxruntime==1.32.0 tokenizers==1.0.1 duckdb==2.0.1 fsspec==2026.9.0 onnx==1.24.0
+      - name: Collect each order twice in fresh processes
+        shell: python
+        env:
+          QWEN_URL: https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e
+          SOURCE_URL: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
+        run: |
+          from pathlib import Path
+          import hashlib
+          import os
+          import subprocess as sp
+          import sys
+          from tempfile import TemporaryDirectory
+
+          def fetch(url, path, size, digest):
+              sp.run(["curl", "-q", "--silent", "--fail", "--location",
+                      "--proto", "=https", "--proto-redir", "=https",
+                      "--connect-timeout", "15", "--max-time", "420", "--retry", "2",
+                      "--retry-max-time", "480", "--max-filesize", str(size),
+                      "--output", str(path), url], check=True)
+              with path.open("rb") as f:
+                  actual = hashlib.file_digest(f, "sha256").hexdigest()
+              if path.stat().st_size != size or actual != digest:
+                  raise ValueError("download identity")
+
+          job = os.environ["LANE"]
+          root = Path(os.environ["RUNNER_TEMP"])
+          output = root / ("order-" + job + ".json")
+          with TemporaryDirectory(dir=root) as work:
+              folder = Path(work)
+              source = folder / "test.parquet"
+              url = os.environ["QWEN_URL"]
+              fetch(os.environ["SOURCE_URL"], source, 4144185,
+                    "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8")
+              fetch(url + "/tokenizer.json", folder / "tokenizer.json", 7031673,
+                    "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf")
+              fetch(url + "/onnx/model_quantized.onnx", folder / "model_quantized.onnx", 512096557,
+                    "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100")
+              cmd = [sys.executable, "-B", "-m", "veritas.split_order"]
+              sp.run([*cmd, "collect", job, folder, source, output], check=True)
+              sp.run([*cmd, "verify", job, output], check=True)
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: order-${{ matrix.lane }}
+          if-no-files-found: error
+          path: ${{ runner.temp }}/order-${{ matrix.lane }}.json
