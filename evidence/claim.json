@@ -111,7 +111,12 @@
     "evidence/mixed-2.json": "1d4607eefa5b6b7439341a2bd6c38bf4b5d471b0094e32ff282d85d36200754d",
     "veritas/split_receipts.py": "5bc7400f54ce008145ef1ddee84a78a517982b200a27af6ba5949a48a6ddc60c",
     "veritas/split_order.py": "86f13fcef2ee7a163f3bbc894e06c5eaaad0f974df79353068db333f3f3f03dc",
-    ".github/workflows/mixed-order.yml": "3e8b5b48f4a46c825b501c927f939d95f7e79a72991144a04159085758472e5b"
+    ".github/workflows/mixed-order.yml": "3e8b5b48f4a46c825b501c927f939d95f7e79a72991144a04159085758472e5b",
+    "veritas/split_archive.py": "14c5c42ffd1249ea155cfa434a9480c2fe08f499464303eeb31a361bddcf7b31",
+    "split.html": "4748b67687a7ea963d3b3eb878b5f3cd12909b922c83630d1c835d662475c603",
+    "evidence/mixed-order-1.json": "16086fad121641a78db60520c0ce81c139f6fc6d6fa0352034008c8b3cbe067c",
+    "evidence/mixed-order-2.json": "a732c3f3c0fe4a6a60ba2df63230d19df1ed80ecada5c7cd122edc3e21846804",
+    "evidence/mixed-order-3.json": "0e130096efec5000dece14ffb2dedaaad19c220fac96cd43cb8ea7b9262f35c6"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -2664,6 +2669,60 @@
           "winners": 2
         }
       }
+    },
+    "split_order": {
+      "summary": {
+        "1": {
+          "calls": 2520,
+          "order": "ABBA",
+          "hidden": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "changed": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "2": {
+          "calls": 2520,
+          "order": "BAAB",
+          "hidden": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "changed": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "3": {
+          "calls": 2520,
+          "order": "ABBA",
+          "hidden": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "changed": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "display": "9458b37534c6417767aa08b9c75101501e627edc4be8d63e62517feceb187763",
+      "trace": "f587d5dc58d35f50bd95923790d58e89ae79642d6589e06e8bcfd3770a364482"
     }
   }
 }

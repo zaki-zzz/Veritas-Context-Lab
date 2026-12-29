@@ -89,3 +89,33 @@ The two jobs used [the same frozen source](https://github.com/zaki-zzz/Veritas-C
 **原来两道题的完整现象在这两次复测中都没有重现。** 第二次运行第 416 题从 J 变为 D，但全单条本来就选 D，纯配对中也已有 J 落败的组合。表中按纯配对示例、拆开 DE、全单条顺序列出首选。最差值取该次进程自己的相邻配对首选作为基准，全部 945 套纯配对和其余混合布局分别枚举。
 
 每次运行均取原来两道题和前后邻题，共六道。每道重新取得完整分数表，再重新计算六个布局。两组各 630 次模型调用。和各自进程的分数表相比，所有实际布局的输出摘要都相符。和历史档相比，两次的相邻配对首选分别有 6 题和 2 题发生变化。机器与顺序同时变化，不能据此判断是哪一项造成差异。
+
+<a id="within-job-check"></a>
+## Can the order alone reproduce the difference? · 同一台机器换顺序
+
+**All 12 processes agreed on the six initial winners. None reproduced the full hidden loss on 271 or 416.** Each chose E on 271 for all three executed layouts. Each chose J on 416 with DE together and D with DE split. The all-single layout also chose D. Thus the direct change reproduced on 416, while the stronger condition failed.
+
+[Three jobs](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52480781799) · [Pinned code](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/f50cd52b9476f58d6cff83b272b12984106c4147) · [First two jobs in the browser](https://zaki-zzz.github.io/Veritas-Context-Lab/split.html#en)
+
+Use `python -B -m veritas.split_archive` for the three additional checks or `python reproduce.py` for the repository comparison. The [illustration](split.html) uses the two earlier jobs and the historical archive. The new runs are tabulated here separately.
+
+| Receipt | Reported CPU | Order | Model calls | Adjacent winners in ascending item order |
+|---|---|---|---:|---|
+| [Linux 1](evidence/mixed-order-1.json) | AMD EPYC 9V74 | ABBA | 2,520 | B E D A J B |
+| [Linux 2](evidence/mixed-order-2.json) | Intel Xeon Platinum 8573C | BAAB | 2,520 | B E D A J B |
+| [Windows](evidence/mixed-order-3.json) | AMD EPYC 9V74 | ABBA | 2,520 | B E D A J B |
+
+A visits 270, 271, 272, 415, 416, 417 with PMSSMP. B visits the same questions in reverse with SMPPMS. A fresh process runs each letter. Compare slots 0–1 and 3–2 across orders, 0–3 and 1–2 within orders. On each runner, all four comparisons matched on prefixes, caches, score terms, output digests, adjacent winners and the two occurrences of each layout. All 432 direct executions matched the corresponding fresh tables. P and M disagreed only on 272 and 416. The six selected questions remain the same across all runs.
+
+**Cross-job check after collection.** Align the first A process in each job. Both Linux tables match completely. Comparing Windows to either Linux job, all prefixes, caches, 60 label scores and 600 continuation logit digests match. Two of 600 conditional scores differ by one binary64 step (2⁻⁵²) on item 416. The [scoring code](veritas/cancel_run.py) computes log probabilities from logits. The recorded differences do not identify a library, kernel or CPU instruction as their cause.
+
+| Pair · label | Linux | Windows |
+|---|---:|---:|
+| FJ · J | −1.2381462044592666 | −1.2381462044592668 |
+| AE · E | −1.0131516186878944 | −1.0131516186878946 |
+
+The two sequences change item order and layout order together. We saw no order effect in these checks. This leaves the difference between the original Windows archive and the first Linux jobs unexplained. The jobs used public hosted runners. The original computer was not one of those runners.
+
+**12 个追加进程都没有重现第 271 和 416 题的完整反例。** 三组各开四个进程，分别以正反顺序执行两次。每个进程在第 271 题的三种实测布局都选 E。第 416 题从 J 改选 D，但全单条也选 D。所谓“只在混合时才落败”仍只在原始档里成立。
+
+按题号、布局名称及第几次执行对齐，在每个作业内，换序与重复对照都未见差异。三组共 7,560 次模型调用，432 套重新计算前缀的实测布局全部吻合各自的分数表。追加比较各组的首个 A 进程，两组 Linux 逐项相同。Windows 与 Linux 的输出摘要相同，但 600 个条件分数有两个相差一个浮点间隔。两处都在第 416 题，首选不变。云端 Windows 运行器与原始采集电脑不同。现有结果不足以把差异归因于某个算子或操作系统。
