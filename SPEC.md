@@ -647,3 +647,24 @@ separate those factors, identify kernels or infer the effect of an OS.
 首批两次复测同时更换运行器与调用顺序。追加实验在每个任务内用四个新进程，
 两个顺序各跑两次。按题号、布局名及同布局出现次序对齐。保留每组数据，包括
 未能复现原现象的记录。题序和布局顺序一起变化，不做操作系统或硬件因果归因。
+
+## Offline comparison page and repeated order receipts · 对照页与顺序复算
+
+Retain all three [jobs](https://github.com/zaki-zzz/Veritas-Context-Lab/actions/runs/52480781799)
+from the order protocol above. Pin raw hashes, require 12 distinct processes
+and independently recheck each of the 72 table minima at all six pair
+counts. Count order and repetition differences within each job separately.
+Compare the first A process of each pair of jobs post hoc, matching by
+index, input commitment, layout name and repetition. List measured output
+differences and declared processor features separately. No causal attribution.
+
+The self-contained page compares the original Windows archive and the
+first two Linux jobs only. Display all six cases in both languages.
+For each P/M/S layout bind ten displayed scores and the leader margin to
+the exact sums of the table or actual execution, checking both executions
+against the inferred layout. Validate the payload deterministically and
+keep later jobs separate. No browser fetch, prefill or inference needed.
+
+归档三组顺序对照，每个进程的每道题独立枚举六类排法。追加比较不同作业中
+首次出现的 A 进程。离线页面只展示历史档与最初两个 Linux 作业。分差按存储
+项精确相加后显示，核对六道题、三种布局及两个重复。

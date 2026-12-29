@@ -12,7 +12,7 @@ The replay reuses 45 measured pairs. These counts describe one calibration item.
 
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py` · [Matching results](MATCHING.md)
 
-[All 945 pairings agree. Splitting DE changes the answer.](SPLITS.md) Run `python -B -m veritas.split_guard --item 271` to see the two scores.
+[All 945 pairings agree. Splitting DE changes the answer.](SPLITS.md) [Compare the archive with two CPU jobs](https://zaki-zzz.github.io/Veritas-Context-Lab/split.html#en) · [Repeated order check](SPLITS.md#within-job-check)
 
 [Latest Batch-Pairing Replay](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?en&row=5) · [Full `llama.cpp` Study Protocol](STUDY.md)
 
