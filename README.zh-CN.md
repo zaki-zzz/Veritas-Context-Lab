@@ -14,7 +14,7 @@
 
 [945 种配对都选 A，只拆开 DE 却选了 E](SPLITS.md#chinese)。[切换布局，比较两次复测](https://zaki-zzz.github.io/Veritas-Context-Lab/split.html) · [同机顺序对照](SPLITS.md#within-job-check)
 
-[第 415 题只少赢了 160 次，为什么有 2,144 种排法换了首选？](AGREEMENT.md#chinese)
+[第 415 题只少赢了 160 次，为什么有 2,144 种排法换了首选？](AGREEMENT.md#chinese) · [打开交互复算](https://zaki-zzz.github.io/Veritas-Context-Lab/agreement.html#zh)
 
 [最新配对换序交互图 (`v0.21`)](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?zh&row=5) · [`llama.cpp` 评测方案](STUDY.md)
 

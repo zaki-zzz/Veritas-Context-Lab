@@ -1,5 +1,13 @@
 # Item 415 changed on 2,144 layouts. The totals differ by 160.
 
+[Try it](https://zaki-zzz.github.io/Veritas-Context-Lab/agreement.html#en) · [打开交互复算](https://zaki-zzz.github.io/Veritas-Context-Lab/agreement.html#zh) · [Download the offline HTML](https://raw.githubusercontent.com/zaki-zzz/Veritas-Context-Lab/main/agreement.html)
+
+Start with item 415 and Linux 2. Select B as the first choice. The lower
+bound reaches 2,144. On item 272 try A, then add D. The page runs offline.
+
+默认显示第 415 题和 Linux 2。选 B 可还原 2,144 次分歧。再到 272 题先选 A，
+观察补上 D 前后下界的变化。下载单页即可离线演示。
+
 [中文](#chinese) · [Raw rerun](evidence/mixed-2.json) · [Original scores](evidence/primary-qwen.jsonl) · [Protocol](SPEC.md#which-partner-counts-recover-the-layout-disagreements)
 
 Run this offline from the repository with Python 3.10 or later.

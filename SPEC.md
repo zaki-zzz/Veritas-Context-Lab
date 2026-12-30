@@ -709,3 +709,28 @@ original claim, its units, source review date and raw measurements intact.
 选用已发布的六道题及最初两次 Linux 复测。每道题逐一对齐相同的单双混合
 布局，比较只看首选频数、再按指定字母的搭档分组、以及直接对齐所得的差异数。
 报告能还原差异总数的全部最小分组方案。布局复用分数，不能当成独立样本。
+
+### Can one browser file recover the paired comparison? · 离线逐项复算
+
+Use the same six items and two Linux receipts as the preceding comparison.
+The existing [split explorer](split.html) changes a pairing inside one
+record. [This viewer](agreement.html) aligns each layout across two records,
+then lets the reader discard and recover partner information. It adds no
+new inference measurements. Source revision for all three original score
+tables per item is [38984b8](https://github.com/zaki-zzz/Veritas-Context-Lab/tree/38984b8b4f0d3ed69cee26e2c5872d91fb848412).
+
+Encode 100 exact two-term scores per item and receipt, in label-major order,
+then the common denominator. Store all 101 integers as decimal strings to
+preserve them through JSON. Rebuild all 18 tables from the archived inputs
+in Python. Check the script and style hashes of the standalone HTML. In
+JavaScript enumerate 9,496 layouts per item, retain ties and compare the
+two directions before cancellation. Show the count lower bound, aligned
+count and their difference using zero, one or two selected labels. The
+56 keys suffice for these 12 comparisons. Fail if none is exact. Do not
+infer a two-column guarantee on other inputs. Compare all 672 bounds
+against Python, including groups without switches and layouts with singles.
+
+浏览器端从整数分数重新比较首选。对每组可以只统计发生变化的排法，因为两边
+共同的首选会在相减时抵消。下界达到实际分歧数只说明能还原总数。要找出具体
+哪些排法变了，仍要保留两边逐排法对齐的结果。页面使用公开记录，切换语言、
+题号和搭档列均在本地完成，无需加载远端数据。
