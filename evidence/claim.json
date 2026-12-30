@@ -118,7 +118,10 @@
     "evidence/mixed-order-2.json": "a732c3f3c0fe4a6a60ba2df63230d19df1ed80ecada5c7cd122edc3e21846804",
     "evidence/mixed-order-3.json": "0e130096efec5000dece14ffb2dedaaad19c220fac96cd43cb8ea7b9262f35c6",
     "veritas/layout_agreement.py": "294dc9be24cf16791e76ca02b0732b2689d6312b97cf01f3a946052767590aaf",
-    "tests/test_layout_agreement.py": "70c2e9f387536bfc7fafde96fe7a0f411db3b8064b10089650eeb39bcbf45406"
+    "tests/test_layout_agreement.py": "70c2e9f387536bfc7fafde96fe7a0f411db3b8064b10089650eeb39bcbf45406",
+    "agreement.html": "3032c26c588d750c6f9097945e5d6b63860b42117ba8ae0e4872fd5e7f5313e8",
+    "veritas/agreement_view.py": "8373425c6a99f8c35e5b95f8468db9c0122d95480bab5e6f9c323bd4b81c2a6c",
+    "tests/test_agreement_view.py": "7af85642cbc60335cbe4d5f946a2dab7d18bba9a8e8b322f45f3468c46fb7445"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -2725,6 +2728,11 @@
       },
       "display": "9458b37534c6417767aa08b9c75101501e627edc4be8d63e62517feceb187763",
       "trace": "f587d5dc58d35f50bd95923790d58e89ae79642d6589e06e8bcfd3770a364482"
+    },
+    "agreement_view": {
+      "tables": 18,
+      "scores": 1800,
+      "sha256": "3032c26c588d750c6f9097945e5d6b63860b42117ba8ae0e4872fd5e7f5313e8"
     },
     "layout_agreement": {
       "sha256": "e3e4fdefef9bf14cf60546638b8df7215516d2f9c9a04b167ff135932feed91f",
