@@ -678,3 +678,7 @@ No scores, labels or protocol change.
 
 刷新对照页后保留语言、题号与布局。原有语言链接仍打开第 271 题并拆开 DE。
 选择只保存在网址片段中。无效参数回到默认视图，本地文件禁写历史时仍可操作。
+
+The replay checks the winning label against the highest displayed score in all
+54 item, execution and layout combinations. The archived scores remain fixed.
+复算时按六道题、三次记录、三种布局核对全部 54 个首选与分数。

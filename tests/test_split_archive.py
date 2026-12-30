@@ -8,6 +8,20 @@ from veritas import split_archive as stored
 
 
 class SplitLinkTests(unittest.TestCase):
+    def test_winner_in_every_layout(self):
+        import json
+        from proof_case import check_split_leaders
+
+        doc = (stored.BASE.parent / "split.html").read_text(encoding="utf8")
+        line, = [s for s in doc.splitlines() if s.startswith("const data=")]
+        data = json.loads(line[len("const data="):-1])
+        check_split_leaders(data)
+        self.assertEqual(["".join(d[m][0] for m in "pms") for d in data["416"]],
+                         ["JDJ", "III", "JDD"])
+        data["416"][1]["s"][0] = "D"
+        with self.assertRaisesRegex(ValueError, "split winner"):
+            check_split_leaders(data)
+
     @unittest.skipUnless(shutil.which("node"), "requires Node.js")
     def test_reload_keeps_selection(self):
         doc = (stored.BASE.parent / "split.html").read_text(encoding="utf8")
