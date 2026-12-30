@@ -12,6 +12,8 @@ The replay reuses 45 measured pairs. These counts describe one calibration item.
 
 [Replay the comparison](SPEC.md) · Python 3.10+ · `python reproduce.py` · [Matching results](MATCHING.md)
 
+[How many pairs must change for B to lose?](PAIR-BUDGET.md) · [Try three, then four, on primary item 79](https://zaki-zzz.github.io/Veritas-Context-Lab/budget.html#en/79/qwen/3)
+
 [All 945 pairings agree. Splitting DE changes the answer.](SPLITS.md) [Compare the archive with two CPU jobs](https://zaki-zzz.github.io/Veritas-Context-Lab/split.html#en) · [Repeated order check](SPLITS.md#within-job-check)
 
 [Why the totals show only 160 of 2,144 layout disagreements](AGREEMENT.md) · [Try the interactive comparison](https://zaki-zzz.github.io/Veritas-Context-Lab/agreement.html#en)

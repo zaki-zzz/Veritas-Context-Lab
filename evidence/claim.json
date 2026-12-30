@@ -37,7 +37,9 @@
     "https://github.com/microsoft/onnxruntime/issues/34809",
     "https://arxiv.org/abs/1304.4626",
     "https://docs.vllm.ai/en/latest/features/batch_invariance/",
-    "https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/SOLO-REACHABILITY.md"
+    "https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/SOLO-REACHABILITY.md",
+    "https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/d/5653/files/2020/06/FlipGraphPerfectMatchings.pdf",
+    "https://arxiv.org/abs/2010.11456"
   ],
   "inputs": {
     "veritas/row_exchanges.py": "fe512a2df0634e6680d113ef10c9f39a0210d51f0710f21a2301934d6c977364",
@@ -121,7 +123,12 @@
     "tests/test_layout_agreement.py": "70c2e9f387536bfc7fafde96fe7a0f411db3b8064b10089650eeb39bcbf45406",
     "agreement.html": "3032c26c588d750c6f9097945e5d6b63860b42117ba8ae0e4872fd5e7f5313e8",
     "veritas/agreement_view.py": "8373425c6a99f8c35e5b95f8468db9c0122d95480bab5e6f9c323bd4b81c2a6c",
-    "tests/test_agreement_view.py": "7af85642cbc60335cbe4d5f946a2dab7d18bba9a8e8b322f45f3468c46fb7445"
+    "tests/test_agreement_view.py": "7af85642cbc60335cbe4d5f946a2dab7d18bba9a8e8b322f45f3468c46fb7445",
+    "veritas/pair_budget.py": "55ca4fbaa353af51ab21d4b9339a61247e9333e697b3c4d5aa2640ed13b3040c",
+    "veritas/budget_view.py": "3b5dcc1cc58c2b75024bd4910d4c9ad1a8948c6c89b3a4db08f06c6796488b49",
+    "tests/test_pair_budget.py": "a32ba369a15968ff218c312753cfe18db4bdd3b396a31dc3662e8278a97defa0",
+    "tests/test_budget_view.py": "7a459929d844ebaaf40979262e26f34bc387153746a3031d25258a9fffbb4da8",
+    "budget.html": "5ce9d66f535d8d71233efce6b7d1461c6cf3bcbd4ddcb1c1f4d3dfa4493a54b1"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -2755,6 +2762,44 @@
           "417": "0 / 0 / -"
         }
       }
+    },
+    "pair_budget": {
+      "qwen": {
+        "first_loss": {
+          "2": 409,
+          "3": 75,
+          "none": 497,
+          "4": 19
+        },
+        "worst_cost": {
+          "3": 417,
+          "4": 376,
+          "2": 195,
+          "0": 12
+        },
+        "first_loss_on_misses": {
+          "3": 50,
+          "2": 39,
+          "4": 15
+        },
+        "sha256": "73b9fe060d1480f03870ad623bbcefe0bebddf0ed629f181290980d0bbf4918d"
+      },
+      "fp": {
+        "first_loss": {
+          "none": 1000
+        },
+        "worst_cost": {
+          "0": 1000
+        },
+        "first_loss_on_misses": {},
+        "sha256": "2db32387a56daee2b1b1df97ea6b1c34e34a92710a2a4b862f9db1b6255effa1"
+      }
+    },
+    "budget_view": {
+      "items": 1000,
+      "exports": 2,
+      "scores": 180000,
+      "sha256": "5ce9d66f535d8d71233efce6b7d1461c6cf3bcbd4ddcb1c1f4d3dfa4493a54b1"
     }
   }
 }

@@ -12,6 +12,8 @@
 
 [一键复算对照结果](SPEC.md) · Python 3.10+ · `python reproduce.py` · [最坏配对实验](MATCHING.md)
 
+[至少拆几对，首选才会输？](PAIR-BUDGET.md#chinese) · [试第 79 题，先拆三对，再拆四对](https://zaki-zzz.github.io/Veritas-Context-Lab/budget.html#zh/79/qwen/3)
+
 [945 种配对都选 A，只拆开 DE 却选了 E](SPLITS.md#chinese)。[切换布局，比较两次复测](https://zaki-zzz.github.io/Veritas-Context-Lab/split.html) · [同机顺序对照](SPLITS.md#within-job-check)
 
 [第 415 题只少赢了 160 次，为什么有 2,144 种排法换了首选？](AGREEMENT.md#chinese) · [打开交互复算](https://zaki-zzz.github.io/Veritas-Context-Lab/agreement.html#zh)

@@ -734,3 +734,40 @@ against Python, including groups without switches and layouts with singles.
 共同的首选会在相减时抵消。下界达到实际分歧数只说明能还原总数。要找出具体
 哪些排法变了，仍要保留两边逐排法对齐的结果。页面使用公开记录，切换语言、
 题号和搭档列均在本地完成，无需加载远端数据。
+
+## How many of the original pairs must change? · 原配对最少要拆几对
+
+2026-12-31. Post hoc on the two fixed [primary archives](PRIMARY.md).
+For R = AB CD EF GH IJ, fix its winning label t (earliest on a tie).
+The cost of a matching M is the number of original pairs missing from M.
+At each budget 0, 2, 3 and 4 minimize t's score minus its strongest
+rival's score among matchings at or below that cost. Keep a full attaining
+matching, preferring lower actual cost on equal margins. Each edge uses
+the recorded orientation with the smaller label first. Add the two stored
+log components exactly. Ties never count as strict losses.
+
+Compare the 20 single switches from R with a search over compatible
+scoring edges. Require identical budget minima and valid witnesses against
+all 945 matchings on each of 1,000 items per export. Reject the four-pair
+bound on any disagreement with the unrestricted minimum. Report the
+smallest budget for a strict loss and for the global minimum separately,
+including the subset missed by the original nine rounds. Count replaced
+pairs, not live model calls, changed batch rows, time or wrong answers.
+The [row-preserving analysis](ROW-EXCHANGES.md) allows a different start.
+
+对两份既有千题归档做事后分析。固定相邻配对的首选，精确并列取靠前字母。
+预算按拆掉的原配对数计算。分别找出首次严格落败、达到全局最差分差所需的
+最小预算，另报固定九轮漏检子集。逐题穷举全部 945 种排法，核对各预算的
+最小分差和见证。允许行位改变，始终按小编号在前读取。结果只描述归档配分。
+
+The offline bilingual budget.html must carry the exact pair endpoint sums
+for both exports, enumerate every matching locally using integer arithmetic,
+and display the minimum lead and attaining layout for a selected cap.
+Default to primary item 79 at cap 4. A cap of 5 includes every layout.
+Show the reference target throughout. The Python CLI reports 0, 2, 3, 4
+and uses --json for exact fractions. Display rounding never decides a tie.
+The page and CLI may choose different equally good witnesses.
+
+离线页面自带两套归档的整数分数，切换题号、导出版本和预算时在浏览器枚举。
+默认第 79 题，最多拆四对。选五对可核验全集。命令行按 0、2、3、4 对输出，
+用 --json 查看精确分数。若最差值并列，图示和命令行可展示不同的等优见证。
