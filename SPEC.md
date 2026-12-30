@@ -682,3 +682,30 @@ No scores, labels or protocol change.
 The replay checks the winning label against the highest displayed score in all
 54 item, execution and layout combinations. The archived scores remain fixed.
 复算时按六道题、三次记录、三种布局核对全部 54 个首选与分数。
+
+## Which partner counts recover the layout disagreements?
+
+Review 2026-12-31. [Abbas et al.](https://arxiv.org/abs/2611.32848)
+report dependence on batch composition. [ORDERED.md](ORDERED.md) already
+asks whether answer sets intersect across two pairing runs. Here we keep
+the *same* partition on both sides. We compare how much of the disagreement
+count can be established from successively more detailed histograms. The
+unconditional bound is the usual total variation distance times the number
+of layouts. The calculation below is an application of that identity.
+
+Use the six published cases and both original Linux receipts from
+[SPLITS.md](SPLITS.md). Match by held-out input, row, and involution.
+Reconstruct the exact set of leading labels from the 10 singleton and
+45 pair measurements for each of 9,496 layouts. Keep ties as distinct
+sets. Each paired observation contributes one mismatch if the sets differ.
+Report the count per item and lane alongside the minimum compatible with
+the two marginal histograms. Repeat within groups indexed by the partners
+of selected labels (a singleton is its own partner). Find the smallest
+number of labels whose grouped bound attains the aligned count. Report
+all minimizers in label order, including the empty set when sufficient.
+Validate against a separate enumeration on the six cases. Keep the
+original claim, its units, source review date and raw measurements intact.
+
+选用已发布的六道题及最初两次 Linux 复测。每道题逐一对齐相同的单双混合
+布局，比较只看首选频数、再按指定字母的搭档分组、以及直接对齐所得的差异数。
+报告能还原差异总数的全部最小分组方案。布局复用分数，不能当成独立样本。
