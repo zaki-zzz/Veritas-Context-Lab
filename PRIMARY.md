@@ -27,7 +27,13 @@ test below as a protocol record and focus on the size of the reduction.
 
 ## Primary held-out results
 
-On the 1,000-item primary pair, the fixed wheel missed 104 INT8 questions (10.4% of all items, exact 95% interval 8.58–12.46%). A strict loss was possible on 503 questions (50.3%, 47.15–53.44%). Thus 104/503 vulnerable questions escaped detection by the wheel. None of the FP32 leaders admitted a strict loss on these same items (0/1,000, upper 95% endpoint 0.37%). Across the 640 anchored rotations, INT8 misses ranged from 80 to 123.
+On each of the [1,000 held-out MMLU-Pro questions](HELDOUT.md), the initial leader is the highest-scoring label under AB, CD, EF, GH and IJ. Among tied leaders, the earliest label in the original option order wins. A strict loss means that a rival scores higher in at least one of the 945 possible pairings. This comparison uses the [joint score for the label and newline](EVALUATION.md).
+
+A strict loss was possible on 503 INT8 questions (50.3%, exact 95% interval 47.15–53.44%). The fixed nine rounds missed 104 of those 503 cases. Relative to all 1,000 questions, that is 10.4% (exact 95% interval 8.58–12.46%). Both counts measure changes in the leading label. The answer key is used separately for the accuracy comparisons below.
+
+None of the FP32 leaders admitted a strict loss on these same items (0/1,000, upper 95% endpoint 0.37%). Across the 640 anchored rotations, INT8 misses ranged from 80 to 123.
+
+初始轮按 AB、CD、EF、GH、IJ 配对，选出字母和换行联合得分最高的选项，并列时取原顺序靠前者。把每题的 45 对实测分数重组成 945 种排法后，有 503 道题能让初始首选严格落败。固定九轮在这 503 题里漏掉了 104 题，占全部 1,000 题的 10.4%。答题正确率另用标准答案核对。
 
 The exact guard routed 503 items to one-row evaluation. Independent extrema routed 517, with 14 additional routes and none unique to the guard (Holm-adjusted p = 0.000244). Each policy released zero leaders with a strict losing matching, yet each disagreed with the single-row decision on two items. Stability over matchings does not imply equivalence to a different batch size.
 

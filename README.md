@@ -125,4 +125,6 @@ Veritas never treats a wrong answer alone as proof of context truncation. Every 
 | `output_limit` | Full-input evidence + non-matching answer + server reports hitting `max_output` |
 | `miss` | Full-input evidence + non-matching answer without hitting `max_output` |
 
-*Scope note: All paired flip counts measure exact greedy decoding on fixed synthetic prompts and specific quantized ONNX / `llama.cpp` runtime configurations (related literature: [arXiv:2609.04748](https://arxiv.org/abs/2609.04748), [arXiv:2506.09501](https://arxiv.org/abs/2506.09501)). Do not extrapolate single-benchmark flip rates to general conversational model quality.*
+**What counts as a flip?** The [1,000-item MMLU-Pro study](PRIMARY.md) scores a space-prefixed answer label followed by a newline. A loss occurs when another label strictly outscores the initial winner under a different pairing. [The scoring protocol](EVALUATION.md) defines the reference pairs and tie rule. Checking answer accuracy also requires the answer key.
+
+The synthetic prefill experiments compare greedy outputs for fixed inputs on specific runtime builds. Those counts describe the tested configurations. Related work includes [arXiv:2609.04748](https://arxiv.org/abs/2609.04748) and [arXiv:2506.09501](https://arxiv.org/abs/2506.09501).
