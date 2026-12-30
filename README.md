@@ -14,6 +14,8 @@ The replay reuses 45 measured pairs. These counts describe one calibration item.
 
 [All 945 pairings agree. Splitting DE changes the answer.](SPLITS.md) [Compare the archive with two CPU jobs](https://zaki-zzz.github.io/Veritas-Context-Lab/split.html#en) · [Repeated order check](SPLITS.md#within-job-check)
 
+[Why the totals show only 160 of 2,144 layout disagreements](AGREEMENT.md)
+
 [Latest Batch-Pairing Replay](https://zaki-zzz.github.io/Veritas-Context-Lab/results/replay/pairs/?en&row=5) · [Full `llama.cpp` Study Protocol](STUDY.md)
 
 <details>
