@@ -668,3 +668,17 @@ keep later jobs separate. No browser fetch, prefill or inference needed.
 归档三组顺序对照，每个进程的每道题独立枚举六类排法。追加比较不同作业中
 首次出现的 A 进程。离线页面只展示历史档与最初两个 Linux 作业。分差按存储
 项精确相加后显示，核对六道题、三种布局及两个重复。
+
+Reloading a comparison must keep the selected language, question and
+layout. Existing #en and #zh links open 271 with DE split. Store current
+selections only in the fragment, for example #en/416/s. Accept only the
+six embedded item IDs and the three existing layouts. Keep the default
+view available for malformed fragments and when local history writes fail.
+No scores, labels or protocol change.
+
+刷新对照页后保留语言、题号与布局。原有语言链接仍打开第 271 题并拆开 DE。
+选择只保存在网址片段中。无效参数回到默认视图，本地文件禁写历史时仍可操作。
+
+The replay checks the winning label against the highest displayed score in all
+54 item, execution and layout combinations. The archived scores remain fixed.
+复算时按六道题、三次记录、三种布局核对全部 54 个首选与分数。

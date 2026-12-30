@@ -281,7 +281,24 @@ def precision_jobs():
     return results
 
 
+def check_split_leaders(data):
+    """Each of the 36 localized selections refers to three archived columns."""
+    require(set(data) == {"270", "271", "272", "415", "416", "417"}, "split items")
+    for columns in data.values():
+        require(len(columns) == 3, "split columns")
+        for entry in columns:
+            for mode in ("p", "m", "s"):
+                choice, _, _, scores = entry[mode]
+                require(len(scores) == 10, "split scores")
+                best = max(scores)
+                leaders = [chr(65 + i) for i, score in enumerate(scores) if score == best]
+                require(leaders == [choice], "split winner")
+
+
 def replay():
+    page = Path(__file__).with_name("split.html").read_text(encoding="utf8")
+    line, = [s for s in page.splitlines() if s.startswith("const data=")]
+    check_split_leaders(json.loads(line[len("const data="):-1]))
     schedules = list(matchings(range(10)))
     if len(set(schedules)) != 945:
         raise ValueError("enumeration")
