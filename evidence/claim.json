@@ -39,7 +39,11 @@
     "https://docs.vllm.ai/en/latest/features/batch_invariance/",
     "https://github.com/zaki-zzz/Veritas-Context-Lab/blob/ec53244b614ad089b85598a4fd1ae2da2bc32587/SOLO-REACHABILITY.md",
     "https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/d/5653/files/2020/06/FlipGraphPerfectMatchings.pdf",
-    "https://arxiv.org/abs/2010.11456"
+    "https://arxiv.org/abs/2010.11456",
+    "https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf",
+    "https://github.com/amazon-science/LLM-Accuracy-Stats",
+    "https://github.com/amoghsingh130/flipeval",
+    "https://fragilitymetrics.org/documentation.php"
   ],
   "inputs": {
     "veritas/row_exchanges.py": "fe512a2df0634e6680d113ef10c9f39a0210d51f0710f21a2301934d6c977364",
@@ -128,7 +132,14 @@
     "veritas/budget_view.py": "3b5dcc1cc58c2b75024bd4910d4c9ad1a8948c6c89b3a4db08f06c6796488b49",
     "tests/test_pair_budget.py": "a32ba369a15968ff218c312753cfe18db4bdd3b396a31dc3662e8278a97defa0",
     "tests/test_budget_view.py": "7a459929d844ebaaf40979262e26f34bc387153746a3031d25258a9fffbb4da8",
-    "budget.html": "5ce9d66f535d8d71233efce6b7d1461c6cf3bcbd4ddcb1c1f4d3dfa4493a54b1"
+    "budget.html": "5ce9d66f535d8d71233efce6b7d1461c6cf3bcbd4ddcb1c1f4d3dfa4493a54b1",
+    "proof_case.py": "cf2a9f60ca60696934ced53545f172087386025564ea608ad7679d30effc1a89",
+    "test_evidence.py": "45ca8c3b43097c732d50bdea4e22b7f499e567d89f113931620517f99d16ba71",
+    "veritas/paired_threshold.py": "05ffe0e95f69a8034c71e29d69872343d866f194858bf0c71828dee56f5b3721",
+    "tests/test_paired_threshold.py": "38564879a21a199192e037ebb56b50f7ac5bafaeb0845b9bbaeb7808553ff507",
+    "evidence/paired-threshold.json": "9bc6b22b066f220cd76ec1a025391b37b5f963a0a686cc69f3e8efc697665a69",
+    "PAIRED-THRESHOLD.md": "8fb395eb51422cd039dc4c80b91ad08d884894ae494c202adab81fdaf7f18a80",
+    "threshold.html": "8a6c674140b53f3e8757667a5f7da6e9c178fb748756011908042523ba21b416"
   },
   "checked": "2026-12-27",
   "expected": {
@@ -2800,6 +2811,88 @@
       "exports": 2,
       "scores": 180000,
       "sha256": "5ce9d66f535d8d71233efce6b7d1461c6cf3bcbd4ddcb1c1f4d3dfa4493a54b1"
+    },
+    "paired_threshold": {
+      "shared_rejections": 749,
+      "shared": 945,
+      "all": {
+        "comparisons": 264600,
+        "same_scores": 119472,
+        "changes": 14516,
+        "same_scores_changed": 114,
+        "origins": 20,
+        "example": {
+          "discordance_change": 2,
+          "subject": "economics",
+          "start": 120,
+          "end": 225,
+          "before_pairs": "AC BE DF GH IJ",
+          "after_pairs": "AD BE CF GH IJ",
+          "before": {
+            "fp": 159,
+            "int8": 134,
+            "both": 39,
+            "b": 120,
+            "c": 95,
+            "neither": 746,
+            "p": "0.0507261638244",
+            "reject": false
+          },
+          "after": {
+            "fp": 159,
+            "int8": 134,
+            "both": 40,
+            "b": 119,
+            "c": 94,
+            "neither": 747,
+            "p": "0.0499281127432",
+            "reject": true
+          }
+        }
+      },
+      "fixed_rows": {
+        "comparisons": 88200,
+        "same_scores": 39676,
+        "changes": 5049,
+        "same_scores_changed": 49,
+        "origins": 18,
+        "example": {
+          "discordance_change": 2,
+          "subject": "biology",
+          "start": 150,
+          "end": 123,
+          "before_pairs": "AC BG DE FH IJ",
+          "after_pairs": "AC BE DG FH IJ",
+          "before": {
+            "fp": 159,
+            "int8": 134,
+            "both": 39,
+            "b": 120,
+            "c": 95,
+            "neither": 746,
+            "p": "0.0507261638244",
+            "reject": false
+          },
+          "after": {
+            "fp": 159,
+            "int8": 134,
+            "both": 40,
+            "b": 119,
+            "c": 94,
+            "neither": 747,
+            "p": "0.0499281127432",
+            "reject": true
+          }
+        }
+      }
     }
+  },
+  "paired_threshold_scope": {
+    "checked": "2026-12-31",
+    "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/70de9e3948645a1be2de657f14d85c6d-Paper-Conference.pdf",
+    "prior": "https://github.com/amazon-science/LLM-Accuracy-Stats",
+    "baseline": "Correct counts by export and subject only. Identical margins leave some changed nominal decisions indistinguishable.",
+    "difference": "Reconstruct paired discordances on the same items and compute inclusive tails with integer arithmetic. Enumerate directed two-pair changes and the row-preserving subset.",
+    "limits": "Conditional, post hoc and dependent. The source-backed check requires DuckDB and the pinned MMLU-Pro data. The offline replay verifies the aggregate computation only."
   }
 }

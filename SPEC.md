@@ -771,3 +771,11 @@ The page and CLI may choose different equally good witnesses.
 离线页面自带两套归档的整数分数，切换题号、导出版本和预算时在浏览器枚举。
 默认第 79 题，最多拆四对。选五对可核验全集。命令行按 0、2、3、4 对输出，
 用 --json 查看精确分数。若最差值并列，图示和命令行可展示不同的等优见证。
+
+## Paired accuracy decisions · 保持总分的配对检验
+
+Post hoc analysis of the two public primary tables at 1608671a97cedf34f10f3128ad933fde2690bdc2. Compare matched FP32 baseline vs dynamic INT8 on the same 1,000 ten-option MMLU-Pro items. Reuse the canonical 945 layouts and exact score sums. First maximum wins. A common layout applies to every item in both exports. Change exactly two pairs on one subject only, keeping the other thirteen fixed. Count all directed changes and the subset preserving every label's row, then count changes to the nominal one-sided decision among those preserving every subject score on both exports.
+
+For b correct on FP32 only and c correct on INT8 only, compare the inclusive binomial tail with 1/20 by integers. No disagreements gives p = 1. Verify fixed item correctness on FP32 before inferring unchanged absolute scores from unchanged accuracy gaps. Require exact comparison of the shared counts and witnesses to pinned inputs. The offline replay uses aggregates only. A separate source-backed path must reconstruct them from public scores and the pinned test Parquet, with no printed answers, IDs or per-item results.
+
+比较两种报告方式对同一检验判断的区分能力。两份模型各自的分科正确数不足时，单独报告仅一方答对的两个计数。区分全部换组与每个选项批内行号保持不变的子集。网页只读汇总计数，原文档所列冻结主指标不变。换组的计数是事后敏感性检查，不用于择优检验。
