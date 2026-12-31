@@ -1,7 +1,7 @@
 """Independent exhaustive integer oracle over the original binary64 scores."""
 import hashlib
 import json
-from veritas import agreement_view, budget_view, layout_agreement, pair_budget
+from veritas import agreement_view, budget_view, layout_agreement, pair_budget, paired_threshold
 from veritas import adjacent_precision, job_overlap, split_replay, split_receipts, split_archive
 from veritas.fallback_witnesses import check as fallback_check
 from veritas.row_exchanges import replay as row_exchange_replay
@@ -368,6 +368,7 @@ def replay():
                 split_order=split_archive.compact(),
                 pair_budget={m: pair_budget.summary(m) for m in ("qwen", "fp")},
                 budget_view=budget_view.verify(),
+                paired_threshold=paired_threshold.replay(),
                 layout_agreement=layout_agreement.compact(),
                 agreement_view=agreement_view.verify(),
                 split_receipts=split_receipts.replay(),

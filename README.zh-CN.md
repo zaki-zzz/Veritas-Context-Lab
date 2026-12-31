@@ -4,6 +4,8 @@
 
 **[回放第 62 题](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62)** · [全部实验](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [离线使用](stability/README.md) · [English](README.md)
 
+**[两个模型的准确率都没变，配对检验会变吗？](https://zaki-zzz.github.io/Veritas-Context-Lab/threshold.html#zh)** 只改一科的两对搭档。[复算 264,600 次有方向的调整](PAIRED-THRESHOLD.md#中文)。
+
 在 Qwen INT8 校准集第 62 题中，固定九轮覆盖了所有两两组合，B 每轮都保持领先。把十个选项分成五对，共有 **945** 种分法，其中 **135** 种让 B 落败。点一个方块就能看到谁赢了。
 
 [![第 62 题的第 235 种配对中，C 超过了 B。这种配对不在固定九轮内。](62-zh.png)](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62)

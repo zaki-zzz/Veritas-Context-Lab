@@ -4,6 +4,8 @@
 
 **[Replay question 62](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62)** · [All experiments](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [Offline guide](stability/README.md) · [简体中文](README.zh-CN.md)
 
+**[Both accuracies stay fixed. Does the paired test?](https://zaki-zzz.github.io/Veritas-Context-Lab/threshold.html#en)** Change two pairs in one subject. [Count all 264,600 directed changes](PAIRED-THRESHOLD.md).
+
 On Qwen INT8 calibration question 62, B keeps the lead in all nine fixed rounds. Those rounds cover every pair. Across all **945** ways to group the ten options into five pairs, B loses **135** times. Select a square to see which option wins.
 
 [![Pairing 235 on question 62. C beats B outside the nine fixed rounds.](62-en.png)](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=en&item=62)
