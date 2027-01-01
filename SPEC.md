@@ -1,5 +1,74 @@
 # Decision stability · 批次决策稳定性
 
+## Can a positive margin travel? · 换环境后，原有正边距还成立吗？
+
+Frozen extension dated 2027-01-01, before collection of these Linux jobs.
+The [Windows primary results](PRIMARY.md), [calibration row reversals](ORDERED.md)
+and [earlier CPU study](CPU-REPEAT.md) are already known. No new
+questions, training, external registration or edits to the original lock.
+This is an independent execution of the published collector, not a new
+independent sample of questions or an outside replication.
+
+Run the two public Qwen exports from [evaluation v1](EVALUATION.md), each
+in three fresh Ubuntu 24.04 hosted jobs. Use the unchanged heldout
+collector and verify all 1,000 input commitments, 45 ordered-by-index
+pairs, repeat, solos and cache checks per job. The run codes primary,
+restart-1 and restart-2 label three independent runner allocations per
+export. CPU type can coincide. Do not assume the two exports share a
+machine. Record platform, CPU description, package versions, process
+identity, invocation and archive digest. No order or thread changes.
+No sharding, appending, filtering, replacement or pooling. Retain the
+failure stage and progress count of an incomplete job. Any new attempt
+needs a separate record. Keep the two Windows tables as the fixed source.
+
+For each item let a be the earliest winner in the five adjacent pairs
+on Windows. For a table T let g(T,a) be the smallest lead of a against
+any rival on any of the 945 matchings. Add stored binary64 components
+exactly. The primary denominator is all items with g(Windows,a) > 0.
+Count those with g(Linux,a) <= 0 separately for each job. Partition into
+strict loss and tie-only. Separately partition by whether the Linux
+adjacent winner differs. Report zero counts and both denominators.
+Also compute the same comparisons for all three forward Linux-to-Linux
+job pairs per export, using the first job of each pair as source. A
+single violation disproves unchanged portability for that fixed set.
+Zero violations are finite observations only.
+
+Secondary checks, for each job separately:
+
+1. Recompute the original within-job adjacent winner, strict losses,
+   nine-round misses, solo winner, and scheduled winners. Compare with
+   Windows item by item, including both directions of a missed-loss
+   change and the number of items with any changed scheduled winner.
+   Distinguish identical score tables, identical winner vectors and
+   identical totals. Use the original tie rule. No answer keys.
+2. For a Windows-positive item calculate the drift d = Linux minus Windows
+   on each endpoint score. Compare two post hoc sufficient bounds on
+   the new lead. Add to the Windows minimum either the least drift of a
+   minus the greatest rival drift (independent) or the least feasible
+   drift difference on a shared matching (joint). Require independent
+   <= joint <= measured Linux minimum. Count positive lower bounds and
+   conservative rejections against direct evaluation. Keep both even if
+   tied. These checks require both complete tables. They save no calls.
+3. Verify all decisions and minima against independent enumeration,
+   including constructed ties, changed leaders and unavailable edge
+   combinations. Do not use raw byte differences as evidence of a
+   changed decision. No accuracy, speed, CPU causation or novelty claim.
+
+[Abbas et al.](https://arxiv.org/abs/2611.32848) study measurement
+artifacts in quantized evaluation. [Serving-context classifiers](https://arxiv.org/abs/2610.09111)
+address margin stability. [Detent](https://arxiv.org/abs/2611.10611)
+targets batch-invariant serving. This test asks whether a fixed, already
+certified label remains strictly ahead over the same finite set when
+all scores are measured again. Environment, OS and hardware can vary together.
+
+以公开 Windows 得分表中相邻配对的首选为固定对象。只在原先对 945 种配对都
+严格领先的题目中，统计换环境后出现严格落败或最低领先值恰为零的数量。两种精度
+各用三台次云端 Linux 运行器，逐次报告同一批千题，不能算作六千道新题。
+另查首选变化、九轮漏检的双向变化，以及独立极值与可行组合给出的保守界。
+复测会重新采集完整分数，不能据此主张节省推理、改变正确率或归因于某款 CPU。
+
+## Fixed-table comparison · 固定分数表对照
+
 For even K ≥ 2, one target and exactly one measured score pair per edge i < j, return the minimum target lead over perfect matchings and one attaining matching. A lead of zero is a tie. A strict certificate requires a positive minimum. Add the reference and conditional components as exact values of the stored numbers. Input order must not change the witness.
 
 偶数 K、一个目标、每个 i < j 恰好一次测量。输出所有完美配对下目标的最小领先值及一个达到它的调度。零差距算并列。分数两部分按存储数值精确相加。打乱输入行不改变见证。

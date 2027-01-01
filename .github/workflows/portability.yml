@@ -1,0 +1,107 @@
+name: Replay public scores on hosted CPUs
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/guest-certificates]
+    paths:
+      - .github/workflows/portability.yml
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        export: [qwen, fp]
+        replicate: [primary, restart-1, restart-2]
+    env:
+      MODEL: ${{ matrix.export }}
+      REPLICATE: ${{ matrix.replicate }}
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install CPU inference and Parquet wheels
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: \
+            numpy==2.5.5 onnxruntime==1.32.0 tokenizers==1.0.1 duckdb==2.0.1 fsspec==2026.9.0
+      - name: Measure and verify the full frozen cohort
+        shell: bash
+        env:
+          QWEN_URL: https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e
+          SOURCE_URL: https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/replay.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          model="$work/model"
+          source="$work/test.parquet"
+          out="$RUNNER_TEMP/replay-$MODEL-$REPLICATE"
+          mkdir -- "$model" "$out"
+
+          # Never log redirect URLs, which may carry temporary signatures.
+          fetch_checked() {
+            local url=$1 dest=$2 bytes=$3 digest=$4
+            if ! curl -q --silent --fail --location --proto '=https' --proto-redir '=https' \
+              --connect-timeout 15 --max-time 420 --retry 2 --retry-max-time 480 \
+              --max-filesize "$bytes" --output "$dest" "$url"; then
+              echo "Download failed for ${dest##*/}" >&2
+              exit 1
+            fi
+            if [[ $(stat --format=%s -- "$dest") != "$bytes" ]]; then
+              echo "Size mismatch for ${dest##*/}" >&2
+              exit 1
+            fi
+            if ! printf '%s  %s\n' "$digest" "$dest" | sha256sum --check --status; then
+              echo "SHA-256 mismatch for ${dest##*/}" >&2
+              exit 1
+            fi
+          }
+
+          fetch_checked "$SOURCE_URL" "$source" 4144185 \
+            0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8
+          fetch_checked "$QWEN_URL/tokenizer.json" "$model/tokenizer.json" 7031673 \
+            a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf
+          if [[ "$MODEL" == fp ]]; then
+            fetch_checked "$QWEN_URL/onnx/model.onnx" "$model/model.onnx" 1993796793 \
+              373b18ccddcf62f765516663f957866ce8a63e885abd1d2878cc464c5f7e25d7
+          else
+            fetch_checked "$QWEN_URL/onnx/model_quantized.onnx" "$model/model_quantized.onnx" 512096557 \
+              41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100
+          fi
+          {
+            echo "scope=linux-extension"
+            echo "label=$MODEL/$REPLICATE"
+            echo "revision=$GITHUB_SHA"
+            echo "run=$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+            uname -srm
+            python -VV
+            python -m pip list --format=freeze | grep -Ei '^(numpy|onnxruntime|tokenizers|duckdb|fsspec)=='
+            LC_ALL=C lscpu | grep -E '^(Model name|Vendor ID|CPU\(s\)|Architecture):'
+            sha256sum evidence/evaluation-v1.json veritas/heldout.py
+          } | tee "$out/environment.txt"
+          python -B -m veritas.heldout collect --name "$MODEL" --run "$REPLICATE" \
+            --source "$source" --root "$model" --output "$work/process"
+          python -B -m veritas.heldout verify "$work/process" --export "$out/scores.jsonl" \
+            | tee "$out/verified.json"
+          test "$(wc -l < "$out/scores.jsonl")" -eq 1001
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: replay-${{ matrix.export }}-${{ matrix.replicate }}
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/replay-${{ matrix.export }}-${{ matrix.replicate }}/environment.txt
+            ${{ runner.temp }}/replay-${{ matrix.export }}-${{ matrix.replicate }}/scores.jsonl
+            ${{ runner.temp }}/replay-${{ matrix.export }}-${{ matrix.replicate }}/verified.json
