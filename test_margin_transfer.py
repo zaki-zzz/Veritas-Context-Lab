@@ -1,8 +1,10 @@
 import unittest
 from fractions import Fraction
 from pathlib import Path
+import json
 import design_gate
 from veritas.margin_transfer import compare, replay, summarize
+from veritas.row_exchanges import layout
 
 
 def table(base, changes=None):
@@ -13,6 +15,23 @@ def table(base, changes=None):
 
 
 class MarginTransferTest(unittest.TestCase):
+    def test_reported_minimum_round(self):
+        path = Path(__file__).resolve().parent / "transfer-data.js"
+        text = path.read_text(encoding="utf8").strip()
+        data = json.loads(text.removeprefix("const archives = ").removesuffix(";"))
+        item = next(r for r in data["items"] if r["item"] == 76)
+        table = {(i, j): (int(a), int(b)) for i, j, _, _, a, b in item["edges"]}
+        leads = []
+        for k in data["rounds"]:
+            scores = {}
+            for i, j in layout()[0][k]:
+                scores[i], scores[j] = table[i, j]
+            leads.append(scores.pop(8) - max(scores.values()))
+        self.assertEqual(leads.index(min(leads)) + 1, 6)
+        self.assertEqual(dict(round=leads.index(min(leads)) + 1,
+                              lead=str(Fraction(min(leads), int(item["unit"])))),
+                         replay("qwen", 76)["wheel_minimum"])
+
     def test_offline_page(self):
         root = Path(__file__).resolve().parent
         parser = design_gate.Page()

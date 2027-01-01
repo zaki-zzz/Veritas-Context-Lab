@@ -60,7 +60,8 @@ def compare(earlier, later):
     separate, joint = start + low - high, start + feasible
     require(separate <= joint <= end, "invalid lower bound")
     default = lead(t, initial, a)
-    sampled = min(default, *(lead(t, grid[k], a) for k in wheel))
+    rounds = [lead(t, grid[k], a) for k in wheel]
+    sampled = min(default, min(rounds))
     require(end <= sampled <= default, "sampled lead")
 
     def exact(x):
@@ -68,6 +69,7 @@ def compare(earlier, later):
 
     return dict(first=a, second=b, earlier=exact(start), later=exact(end),
                 adjacent=exact(default), with_rounds=exact(sampled),
+                wheel_minimum=dict(round=rounds.index(min(rounds)) + 1, lead=exact(min(rounds))),
                 separate=exact(separate), joint=exact(joint),
                 losses=sum(lead(t, m, a) < 0 for m in grid),
                 ties=sum(lead(t, m, a) == 0 for m in grid),

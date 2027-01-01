@@ -359,6 +359,7 @@ def replay():
             raise ValueError("paired Qwen totals disagree with enumeration")
     return dict(precision_jobs=precision_jobs(),
                 margin_transfer=margin_transfer.check(),
+                transfer_item_76=margin_transfer.replay("qwen", 76)["wheel_minimum"],
                 job_agreement={m: job_overlap.replay(m) for m in job_overlap.TAGS},
                 adjacent_history=adjacent_precision.contrast(*adjacent_precision.history()),
                 fallback_witnesses=fallback_check(),

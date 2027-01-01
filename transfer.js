@@ -90,17 +90,21 @@
     put("before",t("First run","第一次"));
     put("after",t("Second run","第二次"));
     put("wheel",t("Nine fixed rounds","固定九轮"));
-    el("round").replaceChildren(new Option(t("Choose round","选择轮次"),""),
+    const placeholder = new Option(t("Choose round","选择轮次"),"");
+    placeholder.disabled = true;
+    el("round").replaceChildren(placeholder,
       ...archives.rounds.map((k,i) => new Option(t("Round ","第 ") + (i+1) + t(""," 轮"),String(k))));
-    put("minimum",t("Smallest lead for " + label + " in nine rounds: ",
-                    "九轮中 " + label + " 的最小分差为 ") + decimal(rows[wheel].late) +
-      t(" · all 945: ","，全部配对为 ") + decimal(rows[worst].late));
+    const round = archives.rounds.indexOf(wheel) + 1;
+    put("minimum",t("Nine-round minimum (round " + round + ")  ",
+                    "九轮最低分差（第 " + round + " 轮）") + decimal(rows[wheel].late) +
+      t(" · All 945  "," · 全部配对最低分差 ") + decimal(rows[worst].late));
     put("more",t("Inspect the integer scores and calculation","查看整数分数与计算方法"));
     put("method",t("Each pair contributes two recorded scores. For each option, add the recorded reference and conditional terms exactly. The lead is the original choice’s score minus the best other score. Displayed leads are rounded to four decimals. The table uses exact numerators.",
       "每对提供两个选项的记录分数。每个选项的基准项与条件项按存储值精确相加。分差等于原首选分数减去其他选项中的最高分。展示保留四位小数，表内为精确整数分子。"));
     put("choice",t("Pair","配对"));
     put("earlier",t("First run","第一次"));
     put("later",t("Second run","第二次"));
+    el("exact").setAttribute("aria-label",t("Exact score numerators","精确分数的分子"));
     put("denominator",t("Common denominator  ","共同分母  ") + unit);
     put("scope",t("45 observed pairs per run · post hoc replay · no answer keys",
                   "每次运行记录 45 对 · 事后回放 · 未用答案标签"));

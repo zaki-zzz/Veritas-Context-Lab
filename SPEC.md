@@ -34,6 +34,9 @@ the same layout and label all displayed rounded margins.
 
 交互页覆盖 Qwen INT8 中首次严格领先且两次默认首选相同的全部六题。两轮
 共用同一配对，整数决定胜负，显示值四舍五入。投影内容由原始记录校验。
+标注九轮中首次达到最低值的轮次。只允许选择实际轮次，窄屏横向滚动查看完整分子。
+Label the first minimizing fixed round. Only actual rounds are selectable.
+Allow horizontal scrolling to read unbroken score numerators on narrow screens.
 
 ## Fixed-table comparison · 固定分数表对照
 

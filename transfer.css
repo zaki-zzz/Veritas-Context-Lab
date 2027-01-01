@@ -56,8 +56,9 @@ input { accent-color:var(--zz-accent-ink); width:100%; margin:0; height:44px }
 details { margin:14px 0; padding:14px 20px }
 summary { cursor:pointer }
 details p { margin-top:12px }
+#exact { max-width:100%; overflow-x:auto }
 table { width:100%; margin-top:12px; border-collapse:collapse }
-td,th { padding:6px; border-bottom:1px solid var(--zz-border); text-align:right; overflow-wrap:anywhere }
+td,th { padding:6px; border-bottom:1px solid var(--zz-border); text-align:right; white-space:nowrap }
 td { font:14px Consolas,monospace }
 td:first-child,th:first-child { text-align:left }
 footer { margin:15px 0 32px; display:flex; flex-wrap:wrap; gap:7px; justify-content:space-between }

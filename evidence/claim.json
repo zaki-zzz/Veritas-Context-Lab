@@ -46,12 +46,12 @@
     "https://fragilitymetrics.org/documentation.php"
   ],
   "inputs": {
-    "transfer.js": "e9349d97622e8556eba737c9ad6fc04f95d8f221cdeeefa4c14ba500f6fde7a0",
+    "transfer.js": "096795d7fcd59b953f1f873855b86ba0007da45a9eaf79ebb7b0d9729d73bd6a",
     "transfer-data.js": "9ce4385b5d01c228d2cde94707c87c05284f2b3c21a7cf02d077b603f582da1a",
-    "transfer.css": "d9f11cd070ac9b2bc490d4dd13cdc2c803209a3a10f4ef3971c21d50da485f40",
-    "transfer.html": "e3ffb07d13113f9b644f16bd9f820375e9cd31800865471a86feedb6d5a63ec1",
-    "test_margin_transfer.py": "29ce44d9c94da0b879721495b991b087524a64eec5563d2f6469977818ab797b",
-    "veritas/margin_transfer.py": "8f39bb5f2d6316090e9bbbf83d29101ffa0e130f9665dc45fa27edc967daae86",
+    "transfer.css": "ee5d473798d80222942f1ee4d2e32d6c93151cb268b2c232ec658a81c5ab2619",
+    "transfer.html": "271b7ceab3f62aaf4d251001d1cac50bf171a7d7f573ff6609a03a9264fec21e",
+    "test_margin_transfer.py": "bc98a2c8755f1ae850427535b4f20efa702a153823a4a46662955d57edfe5ea6",
+    "veritas/margin_transfer.py": "fed036d89d483ddf02fa2e0aecd8bc66e4662ae06b9600adde40dd5dad9d9d44",
     "veritas/row_exchanges.py": "fe512a2df0634e6680d113ef10c9f39a0210d51f0710f21a2301934d6c977364",
     "veritas/fallback_witnesses.py": "cdc1babd3ffe5ac6fe63bf4981693b402d5a212f2268eb0fdbfff6b784985f84",
     "fallback.html": "177df239bfb42280f6f0023af572b53d809ed1bf17dc038196cb63ca38ee8dd4",
@@ -139,7 +139,7 @@
     "tests/test_pair_budget.py": "a32ba369a15968ff218c312753cfe18db4bdd3b396a31dc3662e8278a97defa0",
     "tests/test_budget_view.py": "7a459929d844ebaaf40979262e26f34bc387153746a3031d25258a9fffbb4da8",
     "budget.html": "5ce9d66f535d8d71233efce6b7d1461c6cf3bcbd4ddcb1c1f4d3dfa4493a54b1",
-    "proof_case.py": "4cf956820005de6ab45c36bbc46448db7b890956501635df47f2a4bad3e3c2d2",
+    "proof_case.py": "3ab906203fe3cfd789538bb43e1289442964031deaa4e2ee25496e10b2f5df24",
     "test_evidence.py": "45ca8c3b43097c732d50bdea4e22b7f499e567d89f113931620517f99d16ba71",
     "veritas/paired_threshold.py": "05ffe0e95f69a8034c71e29d69872343d866f194858bf0c71828dee56f5b3721",
     "tests/test_paired_threshold.py": "38564879a21a199192e037ebb56b50f7ac5bafaeb0845b9bbaeb7808553ff507",
@@ -149,6 +149,10 @@
   },
   "checked": "2026-12-27",
   "expected": {
+    "transfer_item_76": {
+      "round": 6,
+      "lead": "87680740390085/1125899906842624"
+    },
     "margin_transfer": {
       "qwen": {
         "items": 200,
