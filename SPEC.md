@@ -1,5 +1,42 @@
 # Decision stability · 批次决策稳定性
 
+## Historical margin transfer · 两次校准中同一首选的最小领先值
+
+Post hoc check, 2027-01-01. [Abbas et al.](https://arxiv.org/abs/2611.32848)
+study quantized evaluation under batch changes. [Serving-context stability](https://arxiv.org/abs/2610.09111)
+discusses margin conditions. [Our earlier comparison](ORDERED.md) counts
+changes across jobs. Here the denominator is restricted to the earlier
+adjacent winners with **strictly positive** lead over every rival under
+all 945 pairings. Keep each such label fixed in the later forward table.
+Use the same 200 aligned calibration inputs per export. No model runs,
+answer keys, new holdout results, extrapolation or attribution to CPU type.
+
+On each complete pair of tables compare checking just the adjacent
+schedule, that schedule plus nine fixed rounds, and the exact minimum.
+The unit is missed nonpositive minima against exhaustive enumeration.
+Separate ties from strict losses. Check both conservative drift bounds
+and report false rejections among actual survivors. Show a feasible
+witness with exact arithmetic. Run `python -m veritas.margin_transfer`
+for totals or add `--model qwen --item 76` for one aligned pair.
+
+逐份导出回放两次校准的分数。分母只包含首次在 945 种配对下均严格领先的
+默认首选。固定这个选项，在后一次任务分别检查默认配对、默认加九轮、
+全部配对下的最小领先值。穷举核对并列、落败、漏检和两种保守界的误拒。
+这是事后分析，三个导出共用同一批题。只比较已有观测，不能推出正确率或因果。
+
+For the six earlier-positive Qwen INT8 items whose adjacent winner did
+not change, ship both integer endpoint tables in `transfer-data.js`.
+Generate the projection from the archived rows and compare it byte for
+byte after LF normalization. The bilingual offline page re-enumerates
+945 layouts using integer arithmetic. Each item opens at its default
+pairs and can jump to a minimum or a fixed round. Show both jobs on
+the same layout and label all displayed rounded margins.
+
+交互页覆盖 Qwen INT8 中首次严格领先且两次默认首选相同的全部六题。两轮
+共用同一配对，整数决定胜负，显示值四舍五入。投影内容由原始记录校验。
+
+## Fixed-table comparison · 固定分数表对照
+
 For even K ≥ 2, one target and exactly one measured score pair per edge i < j, return the minimum target lead over perfect matchings and one attaining matching. A lead of zero is a tie. A strict certificate requires a positive minimum. Add the reference and conditional components as exact values of the stored numbers. Input order must not change the witness.
 
 偶数 K、一个目标、每个 i < j 恰好一次测量。输出所有完美配对下目标的最小领先值及一个达到它的调度。零差距算并列。分数两部分按存储数值精确相加。打乱输入行不改变见证。

@@ -4,6 +4,8 @@
 
 **[回放第 62 题](https://zaki-zzz.github.io/Veritas-Context-Lab/stability/?lang=zh&item=62)** · [全部实验](https://zaki-zzz.github.io/Veritas-Context-Lab/results/) · [离线使用](stability/README.md) · [English](README.md)
 
+**[两次都选 I，换个搭档 J 能赢吗？](https://zaki-zzz.github.io/Veritas-Context-Lab/transfer.html?lang=zh&item=76)** 回放第 76 题，跳到最小分差。[为什么固定九轮漏掉全部 15 种反例](TRANSFER.md#中文)。
+
 **[两个模型的准确率都没变，配对检验会变吗？](https://zaki-zzz.github.io/Veritas-Context-Lab/threshold.html#zh)** 只改一科的两对搭档。[复算 264,600 次有方向的调整](PAIRED-THRESHOLD.md#中文)。
 
 在 Qwen INT8 校准集第 62 题中，固定九轮覆盖了所有两两组合，B 每轮都保持领先。把十个选项分成五对，共有 **945** 种分法，其中 **135** 种让 B 落败。点一个方块就能看到谁赢了。

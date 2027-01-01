@@ -1,7 +1,7 @@
 {
   "scope": "Frozen 80 synthetic questions x 3 exports, per-item strict losses for the adjacent-pair leader, K=10.",
   "overlap": "Measurements of quantization and batch context already exist. This repository already enumerates 945 schedules for K=10. Low-margin canonical recomputation was tested in Kasa et al. Appendix B.22.",
-  "difference": "Compare a single-target quadratic guard with complete edge coverage by round robin. Validate its exact margin and witness against all matchings. Mixed layouts are a separate post hoc comparison of both pure endpoints with every singleton/pair partition on two primary archives.",
+  "difference": "Compare a single-target quadratic guard with complete edge coverage by round robin. Validate its exact margin and witness against all matchings. Mixed layouts are a separate post hoc comparison of both pure endpoints with every singleton/pair partition on two primary archives. On earlier-positive calibration items, compare adjacent and nine-round checks of a fixed label against both a matching guard and exhaustive later-job replay.",
   "baseline": "Nine rotations of the wheel initially ordered 0 through 9",
   "method": "Exact single-target matching guard",
   "unit": "Missed strict losses across 240 item/export records",
@@ -46,6 +46,12 @@
     "https://fragilitymetrics.org/documentation.php"
   ],
   "inputs": {
+    "transfer.js": "e9349d97622e8556eba737c9ad6fc04f95d8f221cdeeefa4c14ba500f6fde7a0",
+    "transfer-data.js": "9ce4385b5d01c228d2cde94707c87c05284f2b3c21a7cf02d077b603f582da1a",
+    "transfer.css": "d9f11cd070ac9b2bc490d4dd13cdc2c803209a3a10f4ef3971c21d50da485f40",
+    "transfer.html": "e3ffb07d13113f9b644f16bd9f820375e9cd31800865471a86feedb6d5a63ec1",
+    "test_margin_transfer.py": "29ce44d9c94da0b879721495b991b087524a64eec5563d2f6469977818ab797b",
+    "veritas/margin_transfer.py": "8f39bb5f2d6316090e9bbbf83d29101ffa0e130f9665dc45fa27edc967daae86",
     "veritas/row_exchanges.py": "fe512a2df0634e6680d113ef10c9f39a0210d51f0710f21a2301934d6c977364",
     "veritas/fallback_witnesses.py": "cdc1babd3ffe5ac6fe63bf4981693b402d5a212f2268eb0fdbfff6b784985f84",
     "fallback.html": "177df239bfb42280f6f0023af572b53d809ed1bf17dc038196cb63ca38ee8dd4",
@@ -105,7 +111,7 @@
     "veritas/pair_run.py": "937e855741863ba9c32bbfc8eae42e45d209d03677d9e5fbcd64209efb41f24a",
     "veritas/adjacent_precision.py": "17a5152d424beb16a8c9d90750de00609543db4466f0fa8ea68bbd5a73d81891",
     ".github/workflows/adjacent-precision.yml": "947c9a838fad15ff5d21e19769dcf65f78f52df7043c19907e84720ef4ca91ee",
-    "veritas/job_overlap.py": "d6a9f1f9a07b2a85d101122b3685774a5be5247bf8645bdda8b041bbc5e7f22e",
+    "veritas/job_overlap.py": "549b7abe19da8011404dc83aab6d81c2b7389e690188fb04aadd757033be09a4",
     "evidence/adjacent-run.json": "27f1a3da65a2f4568bbb7b9be639c221b283afcf4b3a394fb7e3c3a4aedf7b01",
     "evidence/adjacent-1.json": "20c043a44930c8561a70bf2e6496503df91d0321c1c73c56c07c22477a6bc5d8",
     "evidence/adjacent-2.json": "8018d572617a274d90af767e5f605e6894eb4e91b41574a9330084245e25f93c",
@@ -133,7 +139,7 @@
     "tests/test_pair_budget.py": "a32ba369a15968ff218c312753cfe18db4bdd3b396a31dc3662e8278a97defa0",
     "tests/test_budget_view.py": "7a459929d844ebaaf40979262e26f34bc387153746a3031d25258a9fffbb4da8",
     "budget.html": "5ce9d66f535d8d71233efce6b7d1461c6cf3bcbd4ddcb1c1f4d3dfa4493a54b1",
-    "proof_case.py": "cf2a9f60ca60696934ced53545f172087386025564ea608ad7679d30effc1a89",
+    "proof_case.py": "4cf956820005de6ab45c36bbc46448db7b890956501635df47f2a4bad3e3c2d2",
     "test_evidence.py": "45ca8c3b43097c732d50bdea4e22b7f499e567d89f113931620517f99d16ba71",
     "veritas/paired_threshold.py": "05ffe0e95f69a8034c71e29d69872343d866f194858bf0c71828dee56f5b3721",
     "tests/test_paired_threshold.py": "38564879a21a199192e037ebb56b50f7ac5bafaeb0845b9bbaeb7808553ff507",
@@ -143,6 +149,51 @@
   },
   "checked": "2026-12-27",
   "expected": {
+    "margin_transfer": {
+      "qwen": {
+        "items": 200,
+        "earlier_positive": 96,
+        "retained": 3,
+        "strict_losses": 93,
+        "tie_only": 0,
+        "same_adjacent": 6,
+        "missed_adjacent": [
+          76,
+          104,
+          179
+        ],
+        "missed_with_rounds": [
+          76,
+          179
+        ],
+        "separate_rejections": 3,
+        "joint_rejections": 3
+      },
+      "fp": {
+        "items": 200,
+        "earlier_positive": 200,
+        "retained": 200,
+        "strict_losses": 0,
+        "tie_only": 0,
+        "same_adjacent": 200,
+        "missed_adjacent": [],
+        "missed_with_rounds": [],
+        "separate_rejections": 0,
+        "joint_rejections": 0
+      },
+      "smol": {
+        "items": 200,
+        "earlier_positive": 148,
+        "retained": 146,
+        "strict_losses": 2,
+        "tie_only": 0,
+        "same_adjacent": 146,
+        "missed_adjacent": [],
+        "missed_with_rounds": [],
+        "separate_rejections": 0,
+        "joint_rejections": 0
+      }
+    },
     "row_exchanges": {
       "schedules": 945,
       "classes": 42,

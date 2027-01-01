@@ -21,7 +21,7 @@ from veritas.llama_calibration import endpoint_check
 from veritas.llama_replay import replay as replay_llama
 from veritas.cpu_repeat import history as cpu_history
 from veritas.cpu_evidence import replay as cpu_evidence
-from veritas import orientation
+from veritas import orientation, margin_transfer
 from veritas.calibration_audit import require, validate_one
 from veritas.llama_replay import compare_rows
 from veritas.pair_audit import read as read_row
@@ -358,6 +358,7 @@ def replay():
         if counts["both"] + counts["qwen_only"] != int8[metric]:
             raise ValueError("paired Qwen totals disagree with enumeration")
     return dict(precision_jobs=precision_jobs(),
+                margin_transfer=margin_transfer.check(),
                 job_agreement={m: job_overlap.replay(m) for m in job_overlap.TAGS},
                 adjacent_history=adjacent_precision.contrast(*adjacent_precision.history()),
                 fallback_witnesses=fallback_check(),
