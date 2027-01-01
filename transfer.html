@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Veritas · Same choice, different margins</title>
+<link rel="stylesheet" href="transfer.css">
+<script defer src="transfer-data.js"></script>
+<script defer src="transfer.js"></script>
+</head>
+<body>
+<header><b>VERITAS <span>/</span> 02</b><span>Qwen2.5 · 0.5B · INT8</span><button id="lang" type="button">中文</button></header>
+<main>
+  <p class="eyebrow" id="intro"></p>
+  <h1 id="title"></h1>
+  <p id="story"></p>
+  <noscript>Enable JavaScript for offline replay. 离线回放需要 JavaScript。</noscript>
+  <nav id="items"></nav>
+  <div class="bench">
+    <section>
+      <h2 id="atlas"></h2>
+      <div class="counter"><strong id="losses"></strong><span id="caption"></span></div>
+      <p class="muted" id="legend"></p>
+      <canvas id="map" width="900" height="420"></canvas>
+      <div class="line"><label id="slot" for="slider"></label><output id="position" for="slider"></output></div>
+      <input type="range" id="slider" min="1" max="945" value="1">
+    </section>
+    <section>
+      <h2 id="trace"></h2>
+      <div class="buttons"><button id="worst" type="button"></button><button id="reset" type="button"></button></div>
+      <div class="pairs" id="pairs"></div>
+      <div id="summary" aria-live="polite" aria-atomic="true">
+        <div class="stat"><span id="before"></span><b id="gapA"></b><strong id="winA"></strong></div>
+        <div class="stat"><span id="after"></span><b id="gapB"></b><strong id="winB"></strong></div>
+        <p id="explain"></p>
+      </div>
+      <div class="line"><label for="round" id="wheel"></label><select id="round"></select></div>
+      <p class="muted" id="minimum"></p>
+    </section>
+  </div>
+  <details><summary id="more"></summary><p id="method"></p>
+    <div id="exact" role="region" tabindex="0">
+      <table><thead><tr><th id="choice"></th><th id="earlier"></th><th id="later"></th></tr></thead>
+      <tbody id="terms"></tbody></table>
+    </div>
+    <p id="denominator"></p>
+  </details>
+  <footer><span id="scope"></span><code id="command"></code></footer>
+</main>
+</body>
+</html>

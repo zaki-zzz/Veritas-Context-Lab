@@ -58,8 +58,8 @@ def analyze(earlier, later):
                 recovers_later=substitution if old[adjacent] != b else None)
 
 
-def replay(model, item=None):
-    require(item is None or 1 <= item <= 200, "item outside calibration")
+def aligned(model):
+    """Yield validated rows in cohort order, keeping the smaller index first."""
     root = Path(__file__).resolve().parents[1] / "evidence"
     def load(filename):
         first, *rows = (root / filename).read_bytes().splitlines()
@@ -72,14 +72,20 @@ def replay(model, item=None):
     core = {k: v for k, v in b.items() if k not in ("model", "schema", "cpu")}
     require(a["process"] != b["process"] and dict(a, process=b["process"]) == core,
             "unmatched historical jobs")
-    counts = Counter(dict.fromkeys(("already", "disjoint", "one_job", "both_jobs"), 0))
-    recovery = Counter(dict.fromkeys(("label_only", "newline_only", "both", "neither"), 0))
     for stamp, left, right in zip(b["tokens"], old, new, strict=True):
         baseline, block = read(left), read(right)
         validate_one(baseline, stamp, a["process"])
         check_row(block, stamp, b["process"])
-        result = analyze(baseline, block["forward"])
-        if stamp["index"] == item:
+        yield stamp["index"], baseline, block["forward"]
+
+
+def replay(model, item=None):
+    require(item is None or 1 <= item <= 200, "item outside calibration")
+    counts = Counter(dict.fromkeys(("already", "disjoint", "one_job", "both_jobs"), 0))
+    recovery = Counter(dict.fromkeys(("label_only", "newline_only", "both", "neither"), 0))
+    for index, baseline, forward in aligned(model):
+        result = analyze(baseline, forward)
+        if index == item:
             return dict(model=model, index=item, **result)
         counts[result["category"]] += 1
         counts["different_singletons"] += (result["category"] == "disjoint" and

@@ -1,0 +1,78 @@
+* { box-sizing:border-box }
+:root {
+  --zz-bg-stone:#f6f7f4;
+  --zz-surface:#ffffff;
+  --zz-surface-muted:#edf1ed;
+  --zz-pine:#142f2d;
+  --zz-ink:#142825;
+  --zz-ink-muted:#4b5e58;
+  --zz-lime:#d6eb83;
+  --zz-accent-ink:#155e4b;
+  --zz-rust-ink:#993609;
+  --zz-border:#cdd7d0;
+  --zz-border-strong:#9db0a5;
+  --zz-focus:#0052a6;
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--zz-ink); background:var(--zz-bg-stone); font-variant-numeric:tabular-nums;
+  text-autospace:normal; text-spacing-trim:space-first; }
+:lang(zh) { letter-spacing:0 }
+body,h1,h2,p { margin:0 }
+header,main { margin:auto; width:min(1100px,92%) }
+header,.line,nav,.buttons,.stat,.counter,.pairs { display:flex; align-items:center; gap:10px }
+header { border-bottom:1px solid var(--zz-border-strong); padding:10px 0; font-size:14px }
+header b { margin-right:auto }
+header b span { color:var(--zz-accent-ink) }
+button,select { min-height:44px; padding:7px 14px; cursor:pointer; font:inherit; font-weight:600;
+  color:inherit; border:1px solid var(--zz-border-strong); border-radius:6px; background:#fff }
+button:hover,select:hover { border-color:var(--zz-accent-ink); background:var(--zz-surface-muted) }
+button[aria-pressed="true"] { color:#fff; background:var(--zz-pine) }
+:focus-visible { outline:3px solid var(--zz-focus); outline-offset:3px }
+h1 { font-size:clamp(25px,3.1vw,39px); line-height:1.2; margin:6px 0 10px; text-wrap:balance }
+.eyebrow { font-size:13px; font-weight:700; color:var(--zz-accent-ink); margin-top:22px }
+#story { max-width:93ch }
+nav { margin:20px 0 14px; gap:7px; flex-wrap:wrap }
+nav button { min-width:68px }
+.bench { display:grid; grid-template-columns:1.2fr 1fr; gap:15px }
+section,details { background:#fff; border:1px solid var(--zz-border); padding:20px; border-radius:8px; min-width:0 }
+h2,summary { font-size:17px; font-weight:650 }
+h2 { border-bottom:1px solid var(--zz-border); padding-bottom:10px; margin-bottom:12px }
+.counter { align-items:baseline; gap:12px }
+.counter strong { font-size:32px; line-height:1.2; color:var(--zz-pine) }
+.muted,footer,#denominator { font-size:14px; color:var(--zz-ink-muted) }
+.muted { margin-top:6px }
+canvas { display:block; width:100%; height:auto; margin:13px 0; cursor:crosshair }
+.line { justify-content:space-between; font-size:14px; font-weight:600 }
+input { accent-color:var(--zz-accent-ink); width:100%; margin:0; height:44px }
+.buttons { flex-wrap:wrap }
+#worst { color:var(--zz-pine); border-color:#789446; background:var(--zz-lime) }
+#worst:hover { border-color:var(--zz-pine) }
+.pairs { gap:6px; margin:18px 0; font-family:Consolas,monospace; font-weight:700; font-size:19px }
+.pairs span { background:var(--zz-surface-muted); flex:1; text-align:center; padding:7px 0; border:1px solid var(--zz-border); border-radius:6px }
+.pairs .target { border-color:var(--zz-pine); background:var(--zz-pine); color:var(--zz-lime) }
+.stat { display:grid; grid-template-columns:1.1fr 1fr 1fr; border-bottom:1px solid var(--zz-border); padding:9px 0 }
+.stat b,.stat strong { text-align:right }
+#explain { min-height:3.7em; margin-top:12px; font-size:15px }
+.loss,#explain.loss { color:var(--zz-rust-ink) }
+details { margin:14px 0; padding:14px 20px }
+summary { cursor:pointer }
+details p { margin-top:12px }
+#exact { max-width:100%; overflow-x:auto }
+table { width:100%; margin-top:12px; border-collapse:collapse }
+td,th { padding:6px; border-bottom:1px solid var(--zz-border); text-align:right; white-space:nowrap }
+td { font:14px Consolas,monospace }
+td:first-child,th:first-child { text-align:left }
+footer { margin:15px 0 32px; display:flex; flex-wrap:wrap; gap:7px; justify-content:space-between }
+code { color:var(--zz-pine); overflow-wrap:anywhere }
+@media(max-width:850px) {
+  .bench { grid-template-columns:1fr }
+  section,details { padding:14px }
+  nav { display:grid; grid-template-columns:repeat(6,1fr); gap:4px }
+  nav button { padding:3px; min-width:0 }
+  header { font-size:12px; gap:6px }
+  #lang { padding:5px 9px }
+  .buttons { gap:6px }
+  .buttons button { padding:6px 9px; font-size:14px }
+  .stat { font-size:14px; gap:6px; grid-template-columns:1fr 1.1fr 1fr }
+  .pairs { margin:12px 0 }
+  td { font-size:12px; padding:5px 2px }
+}
